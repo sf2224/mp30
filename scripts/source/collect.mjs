@@ -78,21 +78,6 @@ for (const o of objects) {
 }
 meta.steps.push({ profiles: ok });
 
-// Logos: original featured image files
-let logos = 0;
-for (const o of objects) {
-  const fm = o._embedded?.["wp:featuredmedia"]?.[0];
-  const url = fm?.source_url;
-  if (!url) continue;
-  await sleep(400);
-  try {
-    const res = await fetch(url, { headers: { "user-agent": UA } });
-    if (!res.ok) continue;
-    const ext = (url.split(".").pop() || "img").split("?")[0].toLowerCase();
-    await writeFile(join(OUT, "logos", `${o.id}.${ext}`), Buffer.from(await res.arrayBuffer()));
-    logos++;
-  } catch {}
-}
-meta.steps.push({ logos });
+// Logos are downloaded by scripts/source/logos.mjs from the profile logo block (featured media is a cover, not a logo)
 await writeFile(join(OUT, "_meta.json"), JSON.stringify(meta, null, 2));
 console.log(JSON.stringify(meta, null, 2));
