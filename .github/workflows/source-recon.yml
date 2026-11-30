@@ -1,18 +1,19 @@
-name: source-recon
+name: source-sync
 on:
   push:
-    paths: ["scripts/source/recon.mjs", ".github/workflows/source-recon.yml"]
+    paths: ["scripts/source/collect.mjs", ".github/workflows/source-recon.yml"]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  recon:
+  collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/source/recon.mjs /tmp/cache
+      - run: node scripts/source/collect.mjs /tmp/cache
       - name: Store in source-cache branch
         run: |
           cd /tmp/cache
