@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { IconEthics, IconStandards, IconTransparency, WhiteListMark } from "@/components/icons";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Методологія", description: "Як експерти ІМІ та «Детектора медіа» оцінюють медіа для Мапи рекомендованих медіа." };
+
+const BLOCKS = [
+  {
+    key: "transparency", Icon: IconTransparency, title: "Прозорість та відповідальність", letter: "А",
+    lead: "Чи може аудиторія дізнатися, хто стоїть за медіа і як із ним зв'язатися.",
+    items: [
+      ["Контактна інформація", "Контакти для зв'язку з редакцією, зокрема щоб повідомити про помилку."],
+      ["Інформація про власника", "Власник (кінцевий бенефіціар), головний редактор і склад авторів."],
+      ["Редакційна політика", "Оприлюднені правила роботи: виправлення помилок, етичні стандарти, маркування реклами."],
+    ],
+  },
+  {
+    key: "standards", Icon: IconStandards, title: "Професійні стандарти", letter: "Б",
+    lead: "Як медіа працює з фактами. Для онлайн-медіа частка новин без порушень стандартів має становити щонайменше 85%.",
+    items: [
+      ["Авторство матеріалів", "У публікації зазначено ім'я та прізвище автора."],
+      ["Власний контент", "Не менше 20% власних новин і 80% власних великих матеріалів."],
+      ["Баланс", "Позиції сторін конфлікту представлені, звернення по коментар зафіксоване."],
+      ["Достовірність", "Кожен факт має джерело, яке можна перевірити."],
+      ["Відділення фактів від коментарів", "Оцінки журналіста не змішуються з фактами."],
+    ],
+  },
+  {
+    key: "ethics", Icon: IconEthics, title: "Журналістська етика", letter: "В",
+    lead: "Чи дотримується медіа базових етичних принципів.",
+    items: [
+      ["Маркування реклами", "Рекламні й партнерські матеріали чітко позначені."],
+      ["Матеріали з ознаками замовності", "Немає прихованої реклами під виглядом журналістики."],
+      ["Сексизм", "Немає дискримінації та стереотипів за ознакою статі чи гендеру."],
+      ["Контент, що шокує", "Чутливі матеріали марковані, без невиправданих сцен насильства."],
+      ["Мова ворожнечі", "Немає закликів до насильства чи дискримінації груп людей."],
+      ["Заборонена реклама", "Немає реклами, забороненої законодавством."],
+      ["Оцінка контексту", "Репутація видання та його роль у громаді."],
+    ],
+  },
+] as const;
+
+export default function MethodologyPage() {
+  const v = site.methodology.versions.at(-1)!;
+  return (
+    <article className="container prose-page">
+      <header className="prose-page__head">
+        <p className="eyebrow">Версія: {v.version} · остання редакція 15 вересня 2026</p>
+        <h1 className="display">Методологія</h1>
+        <p className="lead">
+          Мапа збирає регіональні та загальнонаціональні медіа, які працюють за журналістськими стандартами. Експерти Інституту масової інформації оцінюють онлайн-медіа, експерти «Детектора медіа» — телебачення й радіо.
+        </p>
+        <div className="prose-page__links">
+          <a className="btn btn--secondary" href={v.sourceUrl} target="_blank" rel="noopener">Повна методологія ІМІ <ArrowUpRight size={16} aria-hidden /></a>
+          <a className="btn btn--secondary" href={site.methodology.detectorMethodologyUrl} target="_blank" rel="noopener">Методологія «Детектора медіа» <ArrowUpRight size={16} aria-hidden /></a>
+        </div>
+      </header>
+
+      <section className="prose-section" aria-labelledby="stop">
+        <h2 id="stop" className="display">Стоп-критерій</h2>
+        <p>Медіа, на якому знайдено шкідливий контент, далі не оцінюють. Дослідники спираються на статті 36, 42 і 119 Закону України «Про медіа», Закон «Про рекламу», критерії GARM та Кодекс етики українського журналіста. Серед прикладів — виправдання російської агресії, пропаганда тероризму, заклики до порушення територіальної цілісності України.</p>
+      </section>
+
+      <section className="prose-section" aria-labelledby="blocks">
+        <h2 id="blocks" className="display">Три блоки, 15 індикаторів</h2>
+        <div className="method-blocks">
+          {BLOCKS.map((b) => (
+            <section key={b.key} className="method-block" aria-labelledby={`b-${b.key}`}>
+              <div className="method-block__head">
+                <span className="method-block__icon"><b.Icon size={28} /></span>
+                <div>
+                  <p className="method-block__letter">Блок {b.letter}</p>
+                  <h3 id={`b-${b.key}`} className="display">{b.title}</h3>
+                </div>
+              </div>
+              <p className="method-block__lead">{b.lead}</p>
+              <ol className="method-block__list">
+                {b.items.map(([t, d]) => (
+                  <li key={t}><strong>{t}</strong><span>{d}</span></li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+        <p className="muted">Короткий виклад. Чинне формулювання кожного індикатора та маркери порушень — у повній методології. Для радіо й телебачення застосовується методологія «Детектора медіа», тож набір індикаторів може відрізнятися.</p>
+      </section>
+
+      <section className="prose-section" aria-labelledby="levels">
+        <h2 id="levels" className="display">Рівні на картках медіа</h2>
+        <p>Картки показують три узагальнені показники: прозорість, стандарти й етику. Кожен має рівень — високий, середній, низький, «не оцінено» або «не застосовується».</p>
+        <p className="callout">Правило, за яким результати моніторингу переводяться в ці рівні, ще не затверджене аналітиками ІМІ. Поки його немає, на публічних картках показано «Оцінки показників уточнюються».</p>
+      </section>
+
+      <section className="prose-section" aria-labelledby="diff">
+        <h2 id="diff" className="display">Мапа і Білий список — різні інструменти</h2>
+        <div className="compare">
+          <div>
+            <h3 className="display">Мапа рекомендованих медіа</h3>
+            <ul>
+              <li>Регіональні та загальнонаціональні медіа всіх форматів</li>
+              <li>Медіа подають заявку під час набору</li>
+              <li>Поріг стандартів для онлайн-медіа — {site.config.onlineStandardsThreshold}%</li>
+              <li>Спільний проєкт ІМІ та «Детектора медіа»</li>
+            </ul>
+          </div>
+          <div className="compare--white">
+            <h3 className="display"><WhiteListMark size={24} /> Білий список ІМІ</h3>
+            <ul>
+              <li>50 найпопулярніших загальнонаціональних онлайн-медіа у вибірці</li>
+              <li>Глибинне оцінювання двічі на рік, з 2019 року</li>
+              <li>Поріг — {site.config.whiteListThreshold}% дотримання стандартів</li>
+              <li>Окрема методологія ІМІ</li>
+            </ul>
+          </div>
+        </div>
+        <p className="muted">Медіа може бути в обох переліках. Включення до Мапи не означає включення до Білого списку і навпаки. Національні онлайн-медіа з Мапи, які показали 95% і більше, долучають до наступного моніторингу Білого списку.</p>
+      </section>
+    </article>
+  );
+}

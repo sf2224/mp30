@@ -1,0 +1,421 @@
+{
+ "generatedAt": "2026-11-30T23:10:43.936Z",
+ "snapshot": "2026-11-30T22:41:54.284Z",
+ "issues": [],
+ "warnings": [
+  {
+   "id": "m-93",
+   "msg": "Невідомий канал «office@dii.dn.ua» пропущено"
+  },
+  {
+   "id": "m-93",
+   "msg": "Некоректне посилання «novostidnuatv»: @novostidnuatv"
+  },
+  {
+   "id": "m-93",
+   "msg": "Некоректне посилання «novostidnua»: @novostidnua"
+  },
+  {
+   "id": "m-93",
+   "msg": "Невідомий канал «novostidnua» пропущено"
+  },
+  {
+   "id": "m-93",
+   "msg": "Некоректне посилання «dnn»: @dnn"
+  },
+  {
+   "id": "m-99",
+   "msg": "Невідомий канал «editor@dyvys.info» пропущено"
+  },
+  {
+   "id": "m-103",
+   "msg": "Невідомий канал «inform.zp1@gmail.com» пропущено"
+  },
+  {
+   "id": "m-107",
+   "msg": "Невідомий канал «kagarlyk.city@gmail.com» пропущено"
+  },
+  {
+   "id": "m-280",
+   "msg": "Некоректне посилання «Сайт»: @uachernihivradio"
+  },
+  {
+   "id": "m-280",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-314",
+   "msg": "Некоректне посилання «Pinterest»: kramatorskpost"
+  },
+  {
+   "id": "m-336",
+   "msg": "Некоректне посилання «Pinterest»: 1kr_ua"
+  },
+  {
+   "id": "m-437",
+   "msg": "Некоректне посилання «Сайт»: ivano-frankivsk-region"
+  },
+  {
+   "id": "m-437",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-454",
+   "msg": "Некоректне посилання «Сайт»: mykolaiv-region"
+  },
+  {
+   "id": "m-454",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-455",
+   "msg": "Некоректне посилання «Сайт»: odesa-region"
+  },
+  {
+   "id": "m-455",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-466",
+   "msg": "Логотип відсутній"
+  },
+  {
+   "id": "m-643",
+   "msg": "Логотип відсутній"
+  },
+  {
+   "id": "m-673",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-678",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-705",
+   "msg": "Рік заснування взято з тексту «Було створено у 2002 році і проіснувало до 2005. У 2013 відновило свою діяльність.» → 2002"
+  },
+  {
+   "id": "m-705",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-711",
+   "msg": "Логотип відсутній"
+  },
+  {
+   "id": "m-715",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-734",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-758",
+   "msg": "Некоректне посилання «Сайт»: ivano-frankivsk-region"
+  },
+  {
+   "id": "m-758",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-760",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-850",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-905",
+   "msg": "Рік заснування взято з тексту «16 лютого 2021 рік» → 2021"
+  },
+  {
+   "id": "m-905",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-913",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-920",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1089",
+   "msg": "Рік заснування взято з тексту «01.01.2006» → 2006"
+  },
+  {
+   "id": "m-1089",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1098",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1123",
+   "msg": "Рік заснування взято з тексту «18.08.2003» → 2003"
+  },
+  {
+   "id": "m-1164",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1184",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1282",
+   "msg": "Некоректне посилання «сайт»: Данкор онлайн"
+  },
+  {
+   "id": "m-1282",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1302",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1323",
+   "msg": "Рік заснування взято з тексту «16 квітня 2010» → 2010"
+  },
+  {
+   "id": "m-1323",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-1330",
+   "msg": "Рік заснування не розпізнано: «23 червня 20222»"
+  },
+  {
+   "id": "m-1330",
+   "msg": "Сайт не вказано"
+  },
+  {
+   "id": "m-170,m-645",
+   "msg": "Спільний домен cbn.com.ua: можливо, кілька медіа однієї організації"
+  },
+  {
+   "id": "m-228,m-232,m-234,m-238,m-240,m-242,m-244,m-246,m-248,m-250,m-252,m-262,m-266,m-268,m-270,m-272,m-274,m-276,m-278",
+   "msg": "Спільний домен soundcloud.com: можливо, кілька медіа однієї організації"
+  },
+  {
+   "id": "m-370,m-420,m-424,m-425,m-427,m-428,m-430,m-431,m-433,m-435,m-439,m-441,m-456,m-457,m-458,m-460,m-462,m-463,m-466,m-467,m-468,m-615,m-731,m-735,m-736,m-738,m-739,m-740,m-742,m-743,m-744,m-745,m-746,m-747,m-748,m-750,m-751,m-752,m-754,m-755,m-756,m-757,m-759",
+   "msg": "Спільний домен suspilne.media: можливо, кілька медіа однієї організації"
+  },
+  {
+   "id": "m-1043,m-1277",
+   "msg": "Спільний домен novyny.live: можливо, кілька медіа однієї організації"
+  }
+ ],
+ "stats": {
+  "logosWritten": 324,
+  "sourceObjects": 327,
+  "listedOnSource": 317,
+  "activeOnMap": 317,
+  "inactive": 10,
+  "withLogo": 324,
+  "withWebsite": 304,
+  "withDescription": 273,
+  "withFoundedYear": 218
+ },
+ "checks": [
+  {
+   "check": "total",
+   "expected": 317,
+   "actual": 317,
+   "ok": true
+  },
+  {
+   "check": "online",
+   "expected": 258,
+   "actual": 258,
+   "ok": true
+  },
+  {
+   "check": "tv",
+   "expected": 27,
+   "actual": 27,
+   "ok": true
+  },
+  {
+   "check": "radio",
+   "expected": 23,
+   "actual": 23,
+   "ok": true
+  },
+  {
+   "check": "investigative",
+   "expected": 9,
+   "actual": 9,
+   "ok": true
+  },
+  {
+   "check": "regional",
+   "expected": 286,
+   "actual": 286,
+   "ok": true
+  },
+  {
+   "check": "national",
+   "expected": 31,
+   "actual": 31,
+   "ok": true
+  },
+  {
+   "check": "region:kyivska",
+   "expected": 39,
+   "actual": 39,
+   "ok": true
+  },
+  {
+   "check": "region:volynska",
+   "expected": 32,
+   "actual": 32,
+   "ok": true
+  },
+  {
+   "check": "region:odeska",
+   "expected": 20,
+   "actual": 20,
+   "ok": true
+  },
+  {
+   "check": "region:sumska",
+   "expected": 19,
+   "actual": 19,
+   "ok": true
+  },
+  {
+   "check": "region:donetska",
+   "expected": 16,
+   "actual": 16,
+   "ok": true
+  },
+  {
+   "check": "region:lvivska",
+   "expected": 16,
+   "actual": 16,
+   "ok": true
+  },
+  {
+   "check": "region:kharkivska",
+   "expected": 16,
+   "actual": 16,
+   "ok": true
+  },
+  {
+   "check": "region:rivnenska",
+   "expected": 13,
+   "actual": 13,
+   "ok": true
+  },
+  {
+   "check": "region:zakarpatska",
+   "expected": 12,
+   "actual": 12,
+   "ok": true
+  },
+  {
+   "check": "region:zaporizka",
+   "expected": 12,
+   "actual": 12,
+   "ok": true
+  },
+  {
+   "check": "region:khersonska",
+   "expected": 12,
+   "actual": 12,
+   "ok": true
+  },
+  {
+   "check": "region:poltavska",
+   "expected": 11,
+   "actual": 11,
+   "ok": true
+  },
+  {
+   "check": "region:chernihivska",
+   "expected": 11,
+   "actual": 11,
+   "ok": true
+  },
+  {
+   "check": "region:kirovohradska",
+   "expected": 10,
+   "actual": 10,
+   "ok": true
+  },
+  {
+   "check": "region:chernivetska",
+   "expected": 10,
+   "actual": 10,
+   "ok": true
+  },
+  {
+   "check": "region:dnipropetrovska",
+   "expected": 9,
+   "actual": 9,
+   "ok": true
+  },
+  {
+   "check": "region:luhanska",
+   "expected": 9,
+   "actual": 9,
+   "ok": true
+  },
+  {
+   "check": "region:mykolaivska",
+   "expected": 9,
+   "actual": 9,
+   "ok": true
+  },
+  {
+   "check": "region:vinnytska",
+   "expected": 8,
+   "actual": 8,
+   "ok": true
+  },
+  {
+   "check": "region:khmelnytska",
+   "expected": 8,
+   "actual": 8,
+   "ok": true
+  },
+  {
+   "check": "region:ivano-frankivska",
+   "expected": 6,
+   "actual": 6,
+   "ok": true
+  },
+  {
+   "check": "region:zhytomyrska",
+   "expected": 5,
+   "actual": 5,
+   "ok": true
+  },
+  {
+   "check": "region:cherkaska",
+   "expected": 5,
+   "actual": 5,
+   "ok": true
+  },
+  {
+   "check": "region:krym",
+   "expected": 5,
+   "actual": 5,
+   "ok": true
+  },
+  {
+   "check": "region:ternopilska",
+   "expected": 4,
+   "actual": 4,
+   "ok": true
+  }
+ ],
+ "allChecksPass": true
+}

@@ -1,0 +1,137 @@
+{
+ "period": {
+  "id": "wl-2026-1",
+  "label": "I півріччя 2026",
+  "publishedAt": "2026-06-19",
+  "sourceUrl": "https://imi.org.ua/monitorings/bilyj-spysok-imi-za-pershe-pivrichchya-2026-roku-uvijshly-18-media",
+  "count": 18
+ },
+ "media": [
+  {
+   "id": "wl-suspilne-novyny",
+   "name": "Суспільне Новини",
+   "domain": "suspilne.media",
+   "domainVerified": true,
+   "mapMediaId": "m-370"
+  },
+  {
+   "id": "wl-espreso",
+   "name": "Еспресо",
+   "domain": "espreso.tv",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-babel",
+   "name": "Бабель",
+   "domain": "babel.ua",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-radio-svoboda",
+   "name": "Радіо Свобода",
+   "domain": "radiosvoboda.org",
+   "domainVerified": true,
+   "mapMediaId": "m-258"
+  },
+  {
+   "id": "wl-hromadske",
+   "name": "hromadske",
+   "domain": "hromadske.ua",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-ukrainska-pravda",
+   "name": "Українська правда",
+   "domain": "pravda.com.ua",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-nv",
+   "name": "NV",
+   "domain": "nv.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-373"
+  },
+  {
+   "id": "wl-teksty",
+   "name": "Тексти",
+   "domain": "texty.org.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-701"
+  },
+  {
+   "id": "wl-lb-ua",
+   "name": "LB.ua",
+   "domain": "lb.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-915"
+  },
+  {
+   "id": "wl-ukrinform",
+   "name": "Укрінформ",
+   "domain": "ukrinform.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-471"
+  },
+  {
+   "id": "wl-graty",
+   "name": "Ґрати",
+   "domain": "graty.me",
+   "domainVerified": true,
+   "mapMediaId": "m-825"
+  },
+  {
+   "id": "wl-hromadske-radio",
+   "name": "Громадське радіо",
+   "domain": "hromadske.radio",
+   "domainVerified": false,
+   "mapMediaId": "m-705"
+  },
+  {
+   "id": "wl-ukrainskyi-tyzhden",
+   "name": "Український тиждень",
+   "domain": "tyzhden.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-599"
+  },
+  {
+   "id": "wl-zn-ua",
+   "name": "ZN.UA",
+   "domain": "zn.ua",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-rubryka",
+   "name": "Рубрика",
+   "domain": "rubryka.com",
+   "domainVerified": true,
+   "mapMediaId": "m-835"
+  },
+  {
+   "id": "wl-slovo-i-dilo",
+   "name": "Слово і Діло",
+   "domain": "slovoidilo.ua",
+   "domainVerified": false,
+   "mapMediaId": null
+  },
+  {
+   "id": "wl-novynarnia",
+   "name": "Новинарня",
+   "domain": "novynarnia.com",
+   "domainVerified": true,
+   "mapMediaId": "m-699"
+  },
+  {
+   "id": "wl-frontliner",
+   "name": "Frontliner",
+   "domain": "frontliner.com.ua",
+   "domainVerified": true,
+   "mapMediaId": "m-829"
+  }
+ ]
+}

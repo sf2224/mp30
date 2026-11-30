@@ -1,0 +1,95 @@
+/* Fonts: files are shipped as received. KyivType Sans is Freeware/NoDerivatives: do not convert or subset. */
+@font-face { font-family: "KyivType Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("./fonts/kyivtype-sans/KyivTypeSans-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("./fonts/overpass/overpass-imi-cyrillic-400.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("./fonts/overpass/overpass-imi-cyrillic-ext-400.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("./fonts/overpass/overpass-imi-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("./fonts/overpass/overpass-imi-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("./fonts/overpass/overpass-imi-cyrillic-600.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("./fonts/overpass/overpass-imi-cyrillic-ext-600.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("./fonts/overpass/overpass-imi-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("./fonts/overpass/overpass-imi-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Overpass Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"); size-adjust: 101.5%; ascent-override: 97%; descent-override: 28%; line-gap-override: 0%; }
+@font-face { font-family: "KyivType Sans Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Liberation Sans Bold"); size-adjust: 107.6%; ascent-override: 93%; descent-override: 18.6%; line-gap-override: 0%; }
+
+:root {
+  /* IMI brand */
+  --imi-blue: #405bff;
+  --imi-yellow: #f8c828;
+  --imi-peach: #ffe3d6;
+  --imi-red: #e74f38;
+  --imi-green: #017e5e;
+  --imi-purple: #7051df;
+  --imi-dark: #222222;
+
+  /* Neutrals: white pages, faint lavender raised surfaces */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8f7fc;
+  --surface-3: #f1eff8;
+  --line: rgb(34 34 34 / 0.08);
+  --line-strong: rgb(34 34 34 / 0.14);
+  --text: #222222;
+  --text-2: #4f4c5e;
+  --text-3: #6e6b7e;
+
+  /* Interaction */
+  --accent: #405bff;
+  --accent-hover: #3049f0;
+  --accent-press: #2438d6;
+  --accent-tint: #eef0ff;
+  --accent-tint-2: #dfe4ff;
+  --focus: 0 0 0 2px #ffffff, 0 0 0 4px #405bff;
+
+  /* Map identity, from the supplied SVG */
+  --map-0: #f4f1fb;
+  --map-1: #e7dff7;
+  --map-2: #d3c4f1;
+  --map-3: #b49ee4;
+  --map-4: #8f6fd4;
+  --map-outline: #b7a1e2;
+  --map-ring: #e9e3f7;
+  --map-deep: #663398;
+  --map-ink: #180f2a;
+
+  /* Gold: wave medallions and White List mark */
+  --gold: #f8c828;
+  --gold-soft: #ffe9a3;
+  --gold-deep: #a87912;
+  --gold-ink: #6e4f0b;
+  --champagne: #fff7df;
+  --gold-line: #e6d19a;
+
+  /* Assessment levels (always paired with text and a 3-step bar) */
+  --level-high: #017e5e;
+  --level-medium: #a87912;
+  --level-low: #c63d28;
+  --level-none: #9a97a8;
+
+  /* Type */
+  --font-display: "KyivType Sans", "KyivType Sans Fallback", "Overpass", system-ui, sans-serif;
+  --font-body: "Overpass", "Overpass Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-12: 0.75rem; --fs-13: 0.8125rem; --fs-14: 0.875rem; --fs-15: 0.9375rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-20: 1.25rem;
+  --fs-24: 1.5rem; --fs-32: 2rem; --fs-40: 2.5rem; --fs-56: 3.5rem;
+
+  /* Space: 4px grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px;
+  --gutter: clamp(16px, 4vw, 64px);
+
+  /* Radius (brief: small 12–16, cards 16–24, containers 24–32) */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgb(24 15 42 / 0.05);
+  --shadow-md: 0 8px 24px rgb(24 15 42 / 0.07);
+  --shadow-lg: 0 24px 64px rgb(24 15 42 / 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-1: 140ms; --d-2: 200ms; --d-3: 360ms;
+
+  --header-h: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-1: 0s; --d-2: 0s; --d-3: 0s; }
+}

@@ -1,0 +1,41 @@
+{
+ "whiteListUrl": "https://tomasmikkelson-arch.github.io/white/",
+ "whiteListResultsUrl": "https://imi.org.ua/monitorings/bilyj-spysok-imi-za-pershe-pivrichchya-2026-roku-uvijshly-18-media",
+ "imiUrl": "https://imi.org.ua/",
+ "detectorUrl": "https://detector.media/",
+ "legacyMapUrl": "https://map.detector.media/",
+ "reportEmail": "report@map.detector.media",
+ "copyrightYear": 2027,
+ "applications": {
+  "open": false,
+  "url": null,
+  "note": "Наступну хвилю моніторингу заплановано на весну 2027 року. Про набір ІМІ та «Детектор медіа» оголошують публічно."
+ },
+ "onlineStandardsThreshold": 85,
+ "whiteListThreshold": 95,
+ "whiteListLayerEnabled": false,
+ "historicalProfilesPublic": false,
+ "levels": {
+  "scale": [
+   "high",
+   "medium",
+   "low",
+   "not_assessed",
+   "not_applicable"
+  ],
+  "labels": {
+   "high": "Високий рівень",
+   "medium": "Середній рівень",
+   "low": "Низький рівень",
+   "not_assessed": "Не оцінено",
+   "not_applicable": "Не застосовується"
+  },
+  "approval": "Правило переведення результатів моніторингу в рівні ще не затверджене аналітиками ІМІ."
+ },
+ "admins": [
+  {
+   "github": "sf2224",
+   "role": "administrator"
+  }
+ ]
+}

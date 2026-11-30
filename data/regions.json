@@ -1,0 +1,252 @@
+[
+ {
+  "id": "vinnytska",
+  "slug": "vinnytska",
+  "name": "Вінницька область",
+  "shortName": "Вінницька",
+  "sourceLabel": "Вінницька обл.",
+  "locative": "у Вінницькій області",
+  "svgRegionId": "vinnytska",
+  "sortOrder": 1
+ },
+ {
+  "id": "volynska",
+  "slug": "volynska",
+  "name": "Волинська область",
+  "shortName": "Волинська",
+  "sourceLabel": "Волинська обл.",
+  "locative": "у Волинській області",
+  "svgRegionId": "volynska",
+  "sortOrder": 2
+ },
+ {
+  "id": "dnipropetrovska",
+  "slug": "dnipropetrovska",
+  "name": "Дніпропетровська область",
+  "shortName": "Дніпропетровська",
+  "sourceLabel": "Дніпропетровська обл.",
+  "locative": "у Дніпропетровській області",
+  "svgRegionId": "dnipropetrovska",
+  "sortOrder": 3
+ },
+ {
+  "id": "donetska",
+  "slug": "donetska",
+  "name": "Донецька область",
+  "shortName": "Донецька",
+  "sourceLabel": "Донецька обл.",
+  "locative": "у Донецькій області",
+  "svgRegionId": "donetska",
+  "sortOrder": 4
+ },
+ {
+  "id": "zhytomyrska",
+  "slug": "zhytomyrska",
+  "name": "Житомирська область",
+  "shortName": "Житомирська",
+  "sourceLabel": "Житомирська обл.",
+  "locative": "у Житомирській області",
+  "svgRegionId": "zhytomyrska",
+  "sortOrder": 5
+ },
+ {
+  "id": "zakarpatska",
+  "slug": "zakarpatska",
+  "name": "Закарпатська область",
+  "shortName": "Закарпатська",
+  "sourceLabel": "Закарпатська обл.",
+  "locative": "у Закарпатській області",
+  "svgRegionId": "zakarpatska",
+  "sortOrder": 6
+ },
+ {
+  "id": "zaporizka",
+  "slug": "zaporizka",
+  "name": "Запорізька область",
+  "shortName": "Запорізька",
+  "sourceLabel": "Запорізька обл.",
+  "locative": "у Запорізькій області",
+  "svgRegionId": "zaporizka",
+  "sortOrder": 7
+ },
+ {
+  "id": "ivano-frankivska",
+  "slug": "ivano-frankivska",
+  "name": "Івано-Франківська область",
+  "shortName": "Івано-Франківська",
+  "sourceLabel": "Івано-Франківська обл.",
+  "locative": "в Івано-Франківській області",
+  "svgRegionId": "ivano-frankivska",
+  "sortOrder": 8
+ },
+ {
+  "id": "kyivska",
+  "slug": "kyivska",
+  "name": "Київ і Київська область",
+  "shortName": "Київ і область",
+  "sourceLabel": "Київська обл.",
+  "locative": "у Києві та Київській області",
+  "svgRegionId": "kyivska",
+  "sortOrder": 9
+ },
+ {
+  "id": "kirovohradska",
+  "slug": "kirovohradska",
+  "name": "Кіровоградська область",
+  "shortName": "Кіровоградська",
+  "sourceLabel": "Кіровоградська обл.",
+  "locative": "у Кіровоградській області",
+  "svgRegionId": "kirovohradska",
+  "sortOrder": 10
+ },
+ {
+  "id": "luhanska",
+  "slug": "luhanska",
+  "name": "Луганська область",
+  "shortName": "Луганська",
+  "sourceLabel": "Луганська обл.",
+  "locative": "у Луганській області",
+  "svgRegionId": "luhanska",
+  "sortOrder": 11
+ },
+ {
+  "id": "lvivska",
+  "slug": "lvivska",
+  "name": "Львівська область",
+  "shortName": "Львівська",
+  "sourceLabel": "Львівська обл.",
+  "locative": "у Львівській області",
+  "svgRegionId": "lvivska",
+  "sortOrder": 12
+ },
+ {
+  "id": "mykolaivska",
+  "slug": "mykolaivska",
+  "name": "Миколаївська область",
+  "shortName": "Миколаївська",
+  "sourceLabel": "Миколаївська обл.",
+  "locative": "у Миколаївській області",
+  "svgRegionId": "mykolaivska",
+  "sortOrder": 13
+ },
+ {
+  "id": "odeska",
+  "slug": "odeska",
+  "name": "Одеська область",
+  "shortName": "Одеська",
+  "sourceLabel": "Одеська обл.",
+  "locative": "в Одеській області",
+  "svgRegionId": "odeska",
+  "sortOrder": 14
+ },
+ {
+  "id": "poltavska",
+  "slug": "poltavska",
+  "name": "Полтавська область",
+  "shortName": "Полтавська",
+  "sourceLabel": "Полтавська обл.",
+  "locative": "у Полтавській області",
+  "svgRegionId": "poltavska",
+  "sortOrder": 15
+ },
+ {
+  "id": "rivnenska",
+  "slug": "rivnenska",
+  "name": "Рівненська область",
+  "shortName": "Рівненська",
+  "sourceLabel": "Рівненська обл.",
+  "locative": "у Рівненській області",
+  "svgRegionId": "rivnenska",
+  "sortOrder": 16
+ },
+ {
+  "id": "sumska",
+  "slug": "sumska",
+  "name": "Сумська область",
+  "shortName": "Сумська",
+  "sourceLabel": "Сумська обл.",
+  "locative": "у Сумській області",
+  "svgRegionId": "sumska",
+  "sortOrder": 17
+ },
+ {
+  "id": "ternopilska",
+  "slug": "ternopilska",
+  "name": "Тернопільська область",
+  "shortName": "Тернопільська",
+  "sourceLabel": "Тернопільська обл.",
+  "locative": "у Тернопільській області",
+  "svgRegionId": "ternopilska",
+  "sortOrder": 18
+ },
+ {
+  "id": "kharkivska",
+  "slug": "kharkivska",
+  "name": "Харківська область",
+  "shortName": "Харківська",
+  "sourceLabel": "Харківська обл.",
+  "locative": "у Харківській області",
+  "svgRegionId": "kharkivska",
+  "sortOrder": 19
+ },
+ {
+  "id": "khersonska",
+  "slug": "khersonska",
+  "name": "Херсонська область",
+  "shortName": "Херсонська",
+  "sourceLabel": "Херсонська обл.",
+  "locative": "у Херсонській області",
+  "svgRegionId": "khersonska",
+  "sortOrder": 20
+ },
+ {
+  "id": "khmelnytska",
+  "slug": "khmelnytska",
+  "name": "Хмельницька область",
+  "shortName": "Хмельницька",
+  "sourceLabel": "Хмельницька обл.",
+  "locative": "у Хмельницькій області",
+  "svgRegionId": "khmelnytska",
+  "sortOrder": 21
+ },
+ {
+  "id": "cherkaska",
+  "slug": "cherkaska",
+  "name": "Черкаська область",
+  "shortName": "Черкаська",
+  "sourceLabel": "Черкаська обл.",
+  "locative": "у Черкаській області",
+  "svgRegionId": "cherkaska",
+  "sortOrder": 22
+ },
+ {
+  "id": "chernihivska",
+  "slug": "chernihivska",
+  "name": "Чернігівська область",
+  "shortName": "Чернігівська",
+  "sourceLabel": "Чернігівська обл.",
+  "locative": "у Чернігівській області",
+  "svgRegionId": "chernihivska",
+  "sortOrder": 23
+ },
+ {
+  "id": "chernivetska",
+  "slug": "chernivetska",
+  "name": "Чернівецька область",
+  "shortName": "Чернівецька",
+  "sourceLabel": "Чернівецька обл.",
+  "locative": "у Чернівецькій області",
+  "svgRegionId": "chernivetska",
+  "sortOrder": 24
+ },
+ {
+  "id": "krym",
+  "slug": "krym",
+  "name": "Автономна Республіка Крим",
+  "shortName": "АР Крим",
+  "sourceLabel": "АР Крим",
+  "locative": "в Автономній Республіці Крим",
+  "svgRegionId": "krym",
+  "sortOrder": 25
+ }
+]

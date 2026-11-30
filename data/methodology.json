@@ -1,0 +1,33 @@
+{
+ "versions": [
+  {
+   "id": "m-14",
+   "version": "14 індикаторів",
+   "title": "Методологія Мапи рекомендованих медіа (14 індикаторів)",
+   "applicableMediaTypes": [
+    "online",
+    "tv",
+    "radio",
+    "investigative"
+   ],
+   "sourceUrl": "https://imi.org.ua/monitorings/metodologiya-stvorennya-mapy-regionalnyh-yakisnyh-media-i51473",
+   "effectiveFrom": "2024-08-01",
+   "approvalStatus": "approved"
+  },
+  {
+   "id": "m-15",
+   "version": "15 індикаторів",
+   "title": "Методологія Мапи рекомендованих медіа (15 індикаторів)",
+   "applicableMediaTypes": [
+    "online",
+    "tv",
+    "radio",
+    "investigative"
+   ],
+   "sourceUrl": "https://imi.org.ua/monitorings/metodologiya-stvorennya-mapy-regionalnyh-yakisnyh-media-i51473",
+   "effectiveFrom": "2026-10-01",
+   "approvalStatus": "approved"
+  }
+ ],
+ "detectorMethodologyUrl": "https://detector.media/community/article/209034/2023-03-17-mapa-rekomendovanykh-media-metodologiya/"
+}

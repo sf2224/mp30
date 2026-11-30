@@ -11,3 +11,9 @@ test-results/
 *.log
 .DS_Store
 /tmp/
+src/generated/
+public/data/
+.worktrees/
+*.tmp.mjs
+next-env.d.ts
+*.tsbuildinfo
