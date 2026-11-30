@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { IconEthics, IconStandards, IconTransparency, WhiteListMark } from "@/components/icons";
 import { site } from "@/lib/site";
+import { Sep } from "@/components/ui/Sep";
 
 export const metadata: Metadata = { title: "Методологія", description: "Як експерти ІМІ та «Детектора медіа» оцінюють медіа для Мапи рекомендованих медіа." };
 
@@ -46,7 +47,7 @@ export default function MethodologyPage() {
   return (
     <article className="container prose-page">
       <header className="prose-page__head">
-        <p className="eyebrow">Версія: {v.version} · остання редакція 15 вересня 2026</p>
+        <p className="eyebrow">Версія: {v.version}<Sep />остання редакція 15 вересня 2026</p>
         <h1 className="display">Методологія</h1>
         <p className="lead">
           Мапа збирає регіональні та загальнонаціональні медіа, які працюють за журналістськими стандартами. Експерти Інституту масової інформації оцінюють онлайн-медіа, експерти «Детектора медіа» — телебачення й радіо.
