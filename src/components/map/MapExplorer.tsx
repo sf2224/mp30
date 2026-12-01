@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, MapTrifold, ListBullets, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, ListBullets } from "@phosphor-icons/react/dist/ssr";
 import { search } from "@/lib/search";
 import { SCALE, colorOf } from "@/lib/scale";
 import { fmt, MEDIA_TYPE_LABEL, plural } from "@/lib/text";
@@ -226,7 +226,7 @@ export function MapExplorer(props: {
   const nounFor = (n: number) => plural(n, "медіа", "медіа", "медіа");
 
   return (
-    <div className="explorer" data-view={view} data-ready={ready ? "true" : "false"}>
+    <div className="explorer" data-list={view === "list" || s.region || s.q ? "open" : "closed"} data-ready={ready ? "true" : "false"}>
       <style>{fillCss}</style>
 
       <div className="explorer__toolbar">
@@ -306,7 +306,6 @@ export function MapExplorer(props: {
               <>
                 <p className="explorer__region-name"><strong>{regionObj.name}</strong><span className="count-pill num">{counts[regionObj.id] ?? 0} {nounFor(counts[regionObj.id] ?? 0)}</span></p>
                 <button type="button" className="btn-line btn-line--sm" onClick={() => set("region", "")}>Усі регіони</button>
-                <button type="button" className="btn-ink btn-ink--sm explorer__show-list" onClick={() => setView("list")}>Показати список <ArrowRight size={16} weight="bold" aria-hidden /></button>
               </>
             ) : (
               <p className="explorer__hint">Натисніть на область, щоб побачити її медіа</p>
@@ -345,6 +344,7 @@ export function MapExplorer(props: {
               </span>
             </h2>
             <Select label="Сортування" hideLabel value={s.sort} options={sortOptions} onChange={(v) => set("sort", v as Sort)} className="explorer__sort" />
+            {view === "list" && !s.region && !s.q ? <button type="button" className="textbtn explorer__hide" onClick={() => setView("map")}>Сховати список</button> : null}
           </div>
           <div ref={listRef} className="explorer__list scroll-y" tabIndex={-1}>
             {whiteHits.length ? (
@@ -378,11 +378,14 @@ export function MapExplorer(props: {
         </section>
       </div>
 
-      <div className="explorer__mobile-switch">
-        <button type="button" className="btn-ink" onClick={() => setView(view === "map" ? "list" : "map")}>
-          {view === "map" ? <><ListBullets size={18} weight="bold" aria-hidden /> Список <span className="seg__n num">{results.length}</span></> : <><MapTrifold size={18} weight="bold" aria-hidden /> Мапа</>}
-        </button>
-      </div>
+      {/* Phones: the list sits under the map and opens by itself once a region is chosen or a search is typed */}
+      {view !== "list" && !s.region && !s.q ? (
+        <div className="explorer__mobile-switch">
+          <button type="button" className="btn-ink" onClick={() => setView("list")}>
+            <ListBullets size={18} weight="bold" aria-hidden /> Усі медіа списком <span className="seg__n num">{results.length}</span>
+          </button>
+        </div>
+      ) : null}
 
       <Dialog open={sheet} onClose={() => setSheet(false)} title="Фільтри" variant="sheet">
         <div className="sheet">

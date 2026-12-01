@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Про проєкт", description: "
 export default function AboutPage() {
   const waves = site.waves.slice().sort((a, b) => a.number - b.number);
   const app = site.config.applications;
+  const next = waves.find((w) => w.status === "planned");
   return (
     <article className="prose-page">
       <header className="prose-page__head">
@@ -57,20 +58,36 @@ export default function AboutPage() {
       <section className="prose-section" aria-labelledby="how">
         <h2 id="how" className="display">Як відбирають медіа</h2>
         <ol className="steps">
-          <li><strong>Заявка.</strong> Медіа реєструється на участь, коли ІМІ оголошує набір.</li>
-          <li><strong>Стоп-критерій.</strong> Аналітики перевіряють ресурс на шкідливий контент. Якщо він є, медіа далі не оцінюють.</li>
-          <li><strong>Оцінювання.</strong> 15 індикаторів у трьох блоках: прозорість, професійні стандарти, журналістська етика. Аналітики переглядають матеріали за конкретний місяць, у шостій хвилі це жовтень 2026 року.</li>
-          <li><strong>Публікація.</strong> Медіа, які пройшли оцінювання, з'являються на Мапі. Перелік оновлюється з кожною хвилею.</li>
+          {[
+            ["Заявка", "Медіа реєструється на участь, коли ІМІ оголошує набір."],
+            ["Стоп-критерій", "Аналітики перевіряють ресурс на шкідливий контент. Якщо він є, медіа далі не оцінюють."],
+            ["Оцінювання", "15 індикаторів у трьох блоках: прозорість, професійні стандарти, журналістська етика. Аналітики переглядають матеріали за конкретний місяць."],
+            ["Публікація", "Медіа, які пройшли оцінювання, з'являються на Мапі. Перелік оновлюється з кожною хвилею."],
+          ].map(([t, d], i) => (
+            <li key={t}>
+              <span className="steps__n" aria-hidden="true"><b>{i + 1}</b><i /></span>
+              <h3 className="display">{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
         </ol>
         <p><Link className="link" href="/methodology/">Докладніше про методологію</Link></p>
       </section>
 
       <section className="prose-section" aria-labelledby="apply">
         <h2 id="apply" className="display">Як потрапити на Мапу</h2>
-        <div className={`status-card${app.open ? " is-open" : ""}`}>
-          <p className="status-card__state">{app.open ? "Набір відкрито" : "Набір зараз закрито"}</p>
-          <p>{app.note}</p>
-          {app.open && app.url ? <a className="btn-ink" href={app.url} target="_blank" rel="noopener">Подати заявку <ArrowUpRight size={16} aria-hidden /></a> : null}
+        <div className={`apply${app.open ? " is-open" : ""}`}>
+          <div className="apply__main">
+            <p className="apply__state"><span className="apply__dot" aria-hidden="true" />{app.open ? "Набір відкрито" : "Набір зараз закрито"}</p>
+            <p className="apply__title display">{next ? `Наступна хвиля — ${next.periodLabel.toLowerCase()}` : "Наступну хвилю буде оголошено"}</p>
+            <p className="apply__text">{app.note}</p>
+            {app.open && app.url ? <a className="btn-white" href={app.url} target="_blank" rel="noopener">Подати заявку <ArrowUpRight size={16} weight="bold" aria-hidden /></a> : null}
+          </div>
+          <div className="apply__side">
+            <p>Щоб не пропустити набір, стежте за новинами ІМІ або напишіть нам</p>
+            <a className="btn-white" href={site.config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
+            <a className="btn-glass" href={`mailto:${site.config.reportEmail}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {site.config.reportEmail}</a>
+          </div>
         </div>
       </section>
 

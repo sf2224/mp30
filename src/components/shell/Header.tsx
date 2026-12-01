@@ -6,11 +6,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { LogoMark } from "./LogoMark";
 import { asset } from "@/lib/paths";
-import config from "@data/config.json";
 
-const NAV = [
+const NAV: { href: string; label: string; external?: boolean }[] = [
   { href: "/map/", label: "Мапа" },
-  { href: config.whiteListUrl, label: "Білий список", external: true },
   { href: "/methodology/", label: "Методологія" },
   { href: "/about/", label: "Про проєкт" },
 ];

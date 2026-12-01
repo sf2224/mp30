@@ -23,7 +23,6 @@ test("map: counts, region via URL, filters, empty state", async ({ page, isMobil
   await openMap(page, "?region=donetska&type=radio");
   await expect(page.locator("#results-h .sr-only")).not.toHaveText(/^16/);
   await openMap(page, "?q=zzzqqq");
-  if (isMobile) await page.locator(".explorer__mobile-switch button").click();
   await expect(page.getByText("За вашими фільтрами медіа не знайдено")).toBeVisible();
 });
 
@@ -48,7 +47,8 @@ test("map: region list is an equal alternative to the SVG", async ({ page }) => 
 
 test("profile drawer opens, traps Escape and returns focus", async ({ page, isMobile }) => {
   await openMap(page, "?region=volynska");
-  if (isMobile) await page.locator(".explorer__mobile-switch button").click();
+  // phones: choosing a region opens the list under the map without any extra tap
+  if (isMobile) await expect(page.locator(".explorer__mobile-switch")).toHaveCount(0);
   const btn = page.getByRole("button", { name: "Докладніше" }).first();
   await btn.click();
   const dialog = page.getByRole("dialog");
