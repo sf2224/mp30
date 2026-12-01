@@ -21,7 +21,7 @@ export function MediaCard({ m, regionName, onOpen }: { m: ClientItem; regionName
             {where ? <li className="tag tag--soft">{where}</li> : null}
             {m.wl ? (
               <li className="tag tag--gold" title="Медіа також входить до актуального Білого списку ІМІ">
-                <WhiteListMark size={16} /> Білий список
+                <WhiteListMark size={16} color="#a87912" /> Білий список
               </li>
             ) : null}
           </ul>

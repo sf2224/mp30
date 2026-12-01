@@ -10,7 +10,7 @@ test("home is two links: the Map and the White List", async ({ page }) => {
   await page.goto("/");
   const map = page.locator(".duo__pill--map");
   await expect(map).toBeVisible();
-  await expect(page.getByRole("link", { name: /Білий список ІМІ/ })).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("link", { name: /Список прозорих та відповідальних медіа/ })).toHaveAttribute("target", "_blank");
   await map.click();
   await expect(page).toHaveURL(/\/map\/$/);
 });

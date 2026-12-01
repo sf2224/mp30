@@ -26,8 +26,7 @@ export function Footer() {
             </ul>
           </nav>
           <p className="site-footer__copy">
-            <span className="site-footer__year display num">© {config.copyrightYear}</span>
-            <span>Інститут<br />масової інформації</span>
+            <span className="site-footer__year num"><span aria-hidden="true">©</span><span className="sr-only">Інститут масової інформації,</span> {config.copyrightYear}</span>
           </p>
         </div>
       </div>

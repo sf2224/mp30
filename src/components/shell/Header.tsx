@@ -89,7 +89,7 @@ export function Header() {
               </Link>
               <span className="brand-row__sep" aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="brand-row__eu" src={asset("/brand/eu.svg")!} alt="Фінансується Європейським Союзом" width={259} height={48} />
+              <img className="brand-row__eu" src={asset("/brand/eu.svg")!} alt="Фінансується Європейським Союзом" width={272} height={48} />
             </div>
             <nav className="nav" aria-label="Основна навігація">
               <div ref={nav} className="nav__pill" onPointerLeave={() => place("hov", null)}>

@@ -81,7 +81,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
           ) : null}
           {data.whiteList ? (
             <a className="tag tag--gold tag--link" href={ctx.whiteListUrl} target="_blank" rel="noopener" title="Медіа також входить до актуального Білого списку ІМІ">
-              <WhiteListMark size={18} /> Білий список ІМІ <ArrowUpRight size={14} weight="bold" aria-hidden />
+              <WhiteListMark size={18} color="#a87912" /> Білий список ІМІ <ArrowUpRight size={14} weight="bold" aria-hidden />
               <span className="sr-only">(нова вкладка)</span>
             </a>
           ) : null}

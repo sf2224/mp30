@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, ListBullets } from "@phosphor-icons/react/dist/ssr";
 import { search } from "@/lib/search";
@@ -351,7 +352,7 @@ export function MapExplorer(props: {
               <div className="white-hits">
                 {whiteHits.map((w) => (
                   <a key={w.id} className="white-hit" href={ctx.whiteListUrl} target="_blank" rel="noopener">
-                    <WhiteListMark size={36} />
+                    <WhiteListMark size={44} className="white-hit__mark" />
                     <span>
                       <strong>{w.name}</strong>
                       <span>Це медіа представлене в Білому списку ІМІ</span>
@@ -361,13 +362,19 @@ export function MapExplorer(props: {
                 ))}
               </div>
             ) : null}
-            {cards ?? (
+            {cards ?? (whiteHits.length ? (
+              <div className="empty">
+                <p className="empty__title display">На Мапі цього медіа немає</p>
+                <p>Воно є в Білому списку ІМІ. Це два різні переліки з різними правилами відбору</p>
+                <Link className="btn-line btn-line--sm" href="/why/">Чому медіа немає на Мапі</Link>
+              </div>
+            ) : (
               <div className="empty">
                 <p className="empty__title display">За вашими фільтрами медіа не знайдено</p>
                 <p>Спробуйте змінити параметри пошуку або переглянути всі регіони</p>
                 <button type="button" className="btn-line btn-line--sm" onClick={() => setS(DEFAULT)}>Скинути всі фільтри</button>
               </div>
-            )}
+            ))}
             {results.length ? (
               <div className="explorer__foot">
                 <button type="button" className="btn-line btn-line--sm" onClick={exportCsv}><DownloadSimple size={16} weight="bold" aria-hidden /> Завантажити вибірку (CSV)</button>

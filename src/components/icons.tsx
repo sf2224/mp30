@@ -30,20 +30,19 @@ export function IconEthics({ size = 24 }: P) {
 export const INDICATOR_ICON = { transparency: IconTransparency, standards: IconStandards, ethics: IconEthics } as const;
 
 /**
- * White List mark: a smooth gold rosette carrying the three dots of the IMI logo.
- * A rosette, not a coin: wave medallions are plain circles with a number, so the two never read as the same thing.
- * No crest, no text, no ribbon tails: nothing that imitates a state certificate.
+ * White List mark: the IMI tile with the letter M and the three dots cut out, so the gold
+ * background shows through them. One even-odd path, no ids, safe to repeat on a page.
  */
-const ROSETTE = "M50.00 8.50Q60.90 2.23 68.01 12.61Q80.55 11.69 82.45 24.13Q94.15 28.74 90.46 40.77Q99.00 50.00 90.46 59.23Q94.15 71.26 82.45 75.87Q80.55 88.31 68.01 87.39Q60.90 97.77 50.00 91.50Q39.10 97.77 31.99 87.39Q19.45 88.31 17.55 75.87Q5.85 71.26 9.54 59.23Q1.00 50.00 9.54 40.77Q5.85 28.74 17.55 24.13Q19.45 11.69 31.99 12.61Q39.10 2.23 50.00 8.50Z";
-export function WhiteListMark({ size = 20, title }: { size?: number; title?: string }) {
+const TILE = "M98.3 0H404a98.3 98.3 0 0 1 98.3 98.3V404a98.3 98.3 0 0 1-98.3 98.3H98.3A98.3 98.3 0 0 1 0 404V98.3A98.3 98.3 0 0 1 98.3 0Z";
+const M = "M330.4,201.9h64.4v207.7h-60.2v-132.7l-82.8,101.5h-3l-82.8-101.5v132.7h-58.5v-207.7h66.2l78,99.7,78.6-99.7h.1Z";
+const dot = (cx: number, cy: number) => `M${cx - 33.2} ${cy}a33.2 33.2 0 1 0 66.4 0a33.2 33.2 0 1 0-66.4 0Z`;
+export const IMI_CUT_PATH = [TILE, M, dot(140.7, 126), dot(251, 125.95), dot(361.5, 126)].join("");
+
+export function WhiteListMark({ size = 20, title, color = "#ffffff", className = "" }: { size?: number; title?: string; color?: string; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} className="wl-mark">
+    <svg width={size} height={size} viewBox="0 0 502.3 502.3" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} className={`wl-mark ${className}`}>
       {title ? <title>{title}</title> : null}
-      <path d={ROSETTE} fill="#f8c828" stroke="#a87912" strokeWidth={size < 32 ? 5 : 2.5} strokeLinejoin="round" />
-      <circle cx="50" cy="50" r="27" fill="#fff7df" stroke="#a87912" strokeOpacity="0.5" strokeWidth={size < 32 ? 3 : 1.5} />
-      <circle cx="37.5" cy="50" r="5.6" fill="#6e4f0b" />
-      <circle cx="50" cy="50" r="5.6" fill="#6e4f0b" />
-      <circle cx="62.5" cy="50" r="5.6" fill="#6e4f0b" />
+      <path d={IMI_CUT_PATH} fill={color} fillRule="evenodd" />
     </svg>
   );
 }
