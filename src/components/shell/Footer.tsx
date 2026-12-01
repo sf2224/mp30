@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Copyright, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import config from "@data/config.json";
 
 export function Footer() {
@@ -26,7 +26,7 @@ export function Footer() {
             </ul>
           </nav>
           <p className="site-footer__copy">
-            <span className="site-footer__year num"><span aria-hidden="true">©</span><span className="sr-only">Інститут масової інформації,</span> {config.copyrightYear}</span>
+            <span className="site-footer__year num"><Copyright size="1.05em" weight="bold" aria-hidden /><span className="sr-only">© Інститут масової інформації,</span>{config.copyrightYear}</span>
           </p>
         </div>
       </div>
