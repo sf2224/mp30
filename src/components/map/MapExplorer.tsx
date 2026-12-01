@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, ListBullets } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass, X, SlidersHorizontal, ArrowUpRight, ListBullets } from "@phosphor-icons/react/dist/ssr";
 import { search } from "@/lib/search";
 import { SCALE, colorOf } from "@/lib/scale";
 import { fmt, MEDIA_TYPE_LABEL, plural } from "@/lib/text";
@@ -177,21 +177,7 @@ export function MapExplorer(props: {
     return () => { alive = false; };
   }, [openSlug]);
 
-  const exportCsv = () => {
-    const esc = (v: string | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = [
-      ["Назва", "Тип", "Масштаб", "Область", "Населений пункт", "Сайт", "Білий список ІМІ"].map(esc).join(","),
-      ...results.map((m) => [m.name, MEDIA_TYPE_LABEL[m.type], m.coverage === "national" ? "Загальнонаціональне" : "Регіональне", m.region ? regionName.get(m.region)?.name : "", m.locality, m.site, m.wl ? "так" : ""].map(esc).join(",")),
-      "",
-      esc(`Мапа рекомендованих медіа, Інститут масової інформації. Хвиля ${props.waveNumber}, ${props.waveLabel}. Вибірку сформовано ${new Date().toLocaleDateString("uk-UA")}. Джерело: ${window.location.href}`),
-    ];
-    const blob = new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `recommended-media${s.region ? "-" + s.region : ""}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
+
 
   const regionOptions = [{ value: "", label: "Усі регіони", hint: String(base.length) }, ...regions.map((r) => ({ value: r.id, label: r.name, hint: String(counts[r.id] ?? 0) }))];
   const typeOptions = [{ value: "all", label: "Усі медіа", count: typeCounts.all }, ...TYPES.map((t) => ({ value: t, label: t === "investigative" ? "Центри розслідувань" : MEDIA_TYPE_LABEL[t], count: typeCounts[t] }))];
@@ -377,7 +363,6 @@ export function MapExplorer(props: {
             ))}
             {results.length ? (
               <div className="explorer__foot">
-                <button type="button" className="btn-line btn-line--sm" onClick={exportCsv}><DownloadSimple size={16} weight="bold" aria-hidden /> Завантажити вибірку (CSV)</button>
                 <p>Дані станом на {props.dataDate}</p>
               </div>
             ) : null}
