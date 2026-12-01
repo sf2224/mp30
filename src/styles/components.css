@@ -902,3 +902,4 @@ h1, h2, h3, .display { hyphens: manual; -webkit-hyphens: manual; text-wrap: bala
   .duo__figure { align-items: last baseline; }
   .duo__cap { padding-bottom: 0; }
 }
+.tag--gold { padding-inline: 12px; }
