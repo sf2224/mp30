@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LinkSimple, Check, EnvelopeSimple, Newspaper, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, LinkSimple, Check, EnvelopeSimple, Laptop, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
 import { WhiteListMark } from "@/components/icons";
 import type { Assessment, Media, Membership, Region, Wave } from "@/lib/schema";
 import { domainOf, formatDate, formatPeriod, INDICATOR, LEVEL_LABEL, MEDIA_TYPE_LABEL, plural, shortPeriod } from "@/lib/text";
@@ -52,7 +52,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
 
   const where = m.coverage === "national" ? "Загальнонаціональне" : region?.name ?? "Регіон уточнюється";
   const TONE = { transparency: "blue", standards: "violet", ethics: "green" } as const;
-  const TypeIcon = { online: Newspaper, tv: Television, radio: Radio, investigative: Detective }[m.mediaType] ?? Newspaper;
+  const TypeIcon = { online: Laptop, tv: Television, radio: Radio, investigative: Detective }[m.mediaType] ?? Laptop;
   const published = ctx.waves.filter((w) => w.status !== "planned").sort((x, y) => x.number - y.number);
   const inWaves = new Set(data.memberships.filter((x) => x.status === "included").map((x) => x.waveId));
   const years = m.foundedYear ? new Date().getFullYear() - m.foundedYear : null;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
-import { IconEthics, IconStandards, IconTransparency, WhiteListMark } from "@/components/icons";
+import { IconEthics, IconStandards, IconTransparency } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Методологія", description: "Як аналітики Інституту масової інформації оцінюють медіа для Мапи рекомендованих медіа." };
@@ -75,12 +75,10 @@ export default function MethodologyPage() {
         <div className="method-blocks">
           {BLOCKS.map((b) => (
             <section key={b.key} className={`method-block method-block--${b.key}`} aria-labelledby={`b-${b.key}`}>
+              <p className="method-block__letter">Блок {b.letter}</p>
               <div className="method-block__head">
-                <span className="method-block__icon"><b.Icon size={26} /></span>
-                <div>
-                  <p className="method-block__letter">Блок {b.letter}</p>
-                  <h3 id={`b-${b.key}`} className="display">{b.title}</h3>
-                </div>
+                <span className="method-block__icon"><b.Icon size={28} /></span>
+                <h3 id={`b-${b.key}`} className="display">{b.title}</h3>
               </div>
               <p className="method-block__lead">{b.lead}</p>
               <ol className="method-block__list">
@@ -113,7 +111,7 @@ export default function MethodologyPage() {
             </ul>
           </div>
           <div className="compare--white">
-            <h3 className="display"><WhiteListMark size={24} /> Білий список ІМІ</h3>
+            <h3 className="display">Білий список ІМІ</h3>
             <ul>
               <li>50 найпопулярніших загальнонаціональних онлайн-медіа у вибірці</li>
               <li>Глибинне оцінювання двічі на рік, з 2019 року</li>
