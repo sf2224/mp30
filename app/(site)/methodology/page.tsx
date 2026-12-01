@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { IconEthics, IconStandards, IconTransparency } from "@/components/icons";
 import { site } from "@/lib/site";
@@ -120,7 +121,7 @@ export default function MethodologyPage() {
             </ul>
           </div>
         </div>
-        <p className="muted">Медіа може бути в обох переліках. Включення до Мапи не означає включення до Білого списку і навпаки. Національні онлайн-медіа з Мапи, які показали 95% і більше, долучають до наступного моніторингу Білого списку.</p>
+        <p className="muted"><Link className="link" href="/why/">Чому медіа може не бути на Мапі</Link>. Медіа може бути в обох переліках. Включення до Мапи не означає включення до Білого списку і навпаки. Національні онлайн-медіа з Мапи, які показали 95% і більше, долучають до наступного моніторингу Білого списку.</p>
       </section>
     </article>
   );

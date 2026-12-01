@@ -17,15 +17,19 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <nav aria-label="Додаткова навігація">
-          <ul className="site-footer__links">
-            <li><a href={config.whiteListUrl} target="_blank" rel="noopener">Білий список ІМІ <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
-            <li><a href={config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
-            <li><Link href="/accessibility/">Доступність</Link></li>
-            <li><Link href="/privacy/">Конфіденційність</Link></li>
-          </ul>
-        </nav>
-        <p className="site-footer__copy">© Інститут масової інформації, {config.copyrightYear}</p>
+        <div className="site-footer__bottom">
+          <nav aria-label="Додаткова навігація">
+            <ul className="site-footer__links">
+              <li><Link href="/why/">Чому медіа немає на Мапі</Link></li>
+              <li><a href={config.whiteListUrl} target="_blank" rel="noopener">Білий список ІМІ <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
+              <li><a href={config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
+            </ul>
+          </nav>
+          <p className="site-footer__copy">
+            <span className="site-footer__year display num">© {config.copyrightYear}</span>
+            <span>Інститут<br />масової інформації</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
