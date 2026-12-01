@@ -62,7 +62,7 @@ test("profile drawer opens, traps Escape and returns focus", async ({ page, isMo
 test("media page works by direct URL", async ({ page }) => {
   await page.goto("/media/nv/");
   await expect(page.getByRole("heading", { level: 1, name: "NV" })).toBeVisible();
-  await expect(page.getByText("Білий список ІМІ").first()).toBeVisible();
+  await expect(page.locator("main").getByText("Білий список ІМІ").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Історія участі в Мапі" })).toBeVisible();
 });
 

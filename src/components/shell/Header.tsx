@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { List, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import config from "@data/config.json";
 import { LogoMark } from "./LogoMark";
 import { asset } from "@/lib/paths";
 
@@ -29,11 +30,25 @@ export function Header() {
   const brand = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
+  const menu = useRef<HTMLDivElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const t = window.setTimeout(() => menu.current?.querySelector<HTMLElement>("[data-first]")?.focus(), 380);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); burger.current?.focus(); return; }
+      if (e.key !== "Tab" || !menu.current) return;
+      const els = [...menu.current.querySelectorAll<HTMLElement>("a[href], button")];
+      const first = els[0], last = els[els.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => { window.clearTimeout(t); root.style.overflow = prev; window.removeEventListener("keydown", onKey); };
   }, [open]);
   useEffect(() => {
     const el = sentinel.current;
@@ -113,33 +128,51 @@ export function Header() {
                 </ul>
               </div>
             </nav>
-            <button className="round hdr__menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
-              {open ? <X size={20} weight="bold" aria-hidden /> : <List size={20} weight="bold" aria-hidden />}
-              <span className="sr-only">{open ? "Закрити меню" : "Відкрити меню"}</span>
+            <button ref={burger} className="round hdr__menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(true)}>
+              <span className="burger" aria-hidden="true"><i /><i /><i /></span>
+              <span className="sr-only">Відкрити меню</span>
             </button>
           </div>
-          {open ? (
-            <div id="mobile-nav" className="mnav">
-              <ul>
-                {NAV.map((n, i) => (
-                  <li key={n.label} style={{ ["--i" as string]: i }}>
-                    {n.external ? (
-                      <a href={n.href} className="mnav__gold" target="_blank" rel="noopener">
-                        {n.label}
-                        <span className="sr-only">(відкриється в новій вкладці)</span>
-                      </a>
-                    ) : (
-                      <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>
-                        {n.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </div>
       </header>
+
+      {/* Phones and tablets: full-screen blue menu that grows out of the burger button */}
+      <div ref={menu} id="mobile-nav" className={`mmenu${open ? " is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Меню" aria-hidden={!open} inert={!open}>
+        <div className="mmenu__wrap">
+          <div className="mmenu__bar">
+            <Link href="/" className="brand mmenu__brand" aria-label="Мапа рекомендованих медіа, головна сторінка" onClick={() => setOpen(false)}>
+              <LogoMark height={40} />
+            </Link>
+            <button type="button" className="round mmenu__close" onClick={() => { setOpen(false); burger.current?.focus(); }}>
+              <span className="burger is-x" aria-hidden="true"><i /><i /><i /></span>
+              <span className="sr-only">Закрити меню</span>
+            </button>
+          </div>
+          <nav aria-label="Основна навігація" className="mmenu__nav">
+            <ul>
+              {[...NAV, { href: "/why/", label: "Чому медіа немає на Мапі" }].map((n, i) => (
+                <li key={n.label} style={{ ["--i" as string]: i }}>
+                  <Link href={n.href} data-first={i === 0 ? "" : undefined} aria-current={isActive(n.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+                    <span>{n.label}</span>
+                    <ArrowRight size={24} weight="bold" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mmenu__foot" style={{ ["--i" as string]: 5 }}>
+            <div className="mmenu__links">
+              <a className="mmenu__wl" href={config.whiteListUrl} target="_blank" rel="noopener">Білий список ІМІ <ArrowUpRight size={16} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
+              <a className="btn-glass" href={config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
+            </div>
+            <a className="mmenu__mail" href={`mailto:${config.reportEmail}`}><EnvelopeSimple size={18} weight="bold" aria-hidden /> {config.reportEmail}</a>
+            <span className="mmenu__eu">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/brand/eu.svg")!} alt="Фінансується Європейським Союзом" width={204} height={36} />
+            </span>
+          </div>
+        </div>
+      </div>
     </>
   );
 }

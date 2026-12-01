@@ -317,6 +317,14 @@ export function MapExplorer(props: {
               ))}
             </ul>
           </details>
+          {/* Phones: show the whole list under the map; with a region or a search it opens by itself */}
+          {!s.region && !s.q ? (
+            <button type="button" className="explorer__all" aria-expanded={view === "list"} onClick={() => setView(view === "list" ? "map" : "list")}>
+              <ListBullets size={20} weight="bold" aria-hidden />
+              <span>{view === "list" ? "Сховати список медіа" : "Усі медіа списком"}</span>
+              {view !== "list" ? <span className="explorer__all-n num">{results.length}</span> : null}
+            </button>
+          ) : null}
         </section>
 
         <section className="explorer__panel" aria-labelledby="results-h">
@@ -331,7 +339,6 @@ export function MapExplorer(props: {
               </span>
             </h2>
             <Select label="Сортування" hideLabel value={s.sort} options={sortOptions} onChange={(v) => set("sort", v as Sort)} className="explorer__sort" />
-            {view === "list" && !s.region && !s.q ? <button type="button" className="textbtn explorer__hide" onClick={() => setView("map")}>Сховати список</button> : null}
           </div>
           <div ref={listRef} className="explorer__list scroll-y" tabIndex={-1}>
             {whiteHits.length ? (
@@ -370,14 +377,7 @@ export function MapExplorer(props: {
         </section>
       </div>
 
-      {/* Phones: the list sits under the map and opens by itself once a region is chosen or a search is typed */}
-      {view !== "list" && !s.region && !s.q ? (
-        <div className="explorer__mobile-switch">
-          <button type="button" className="btn-ink" onClick={() => setView("list")}>
-            <ListBullets size={18} weight="bold" aria-hidden /> Усі медіа списком <span className="seg__n num">{results.length}</span>
-          </button>
-        </div>
-      ) : null}
+
 
       <Dialog open={sheet} onClose={() => setSheet(false)} title="Фільтри" variant="sheet">
         <div className="sheet">

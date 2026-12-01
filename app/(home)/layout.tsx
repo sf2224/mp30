@@ -1,4 +1,5 @@
 import { MotionGate } from "@/components/MotionGate";
+import { Tilt } from "@/components/Tilt";
 
 /** The home page is only the two pills: no header, no footer. */
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
@@ -6,6 +7,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
     <>
       <main id="main" tabIndex={-1}>{children}</main>
       <MotionGate />
+      <Tilt selector=".duo__pill" />
     </>
   );
 }

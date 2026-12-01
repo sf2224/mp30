@@ -26,8 +26,11 @@ export function Segmented({ legend, value, options, onChange, size = "md" }: { l
     };
     sync();
     requestAnimationFrame(() => el.classList.add("is-live"));
+    // Labels change width when fonts load or text is enlarged, so watch each of them, not only the group
     const ro = new ResizeObserver(sync);
     ro.observe(el);
+    el.querySelectorAll("label").forEach((l) => ro.observe(l));
+    document.fonts?.ready.then(sync).catch(() => {});
     return () => ro.disconnect();
   }, [value, options.map((o) => `${o.label}${o.count ?? ""}`).join("|")]);
 
