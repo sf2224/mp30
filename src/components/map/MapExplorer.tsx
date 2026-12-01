@@ -263,7 +263,7 @@ export function MapExplorer(props: {
               <svg className="ua-map__overlay" viewBox="0 0 1000 679" aria-hidden="true">
                 <defs>
                   <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
-                    <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#1b1060" floodOpacity=".35" />
+                    <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#0e1640" floodOpacity=".35" />
                   </filter>
                 </defs>
                 {hover && hover !== s.region && pathD(hover) ? <path key={`h-${hover}`} d={pathD(hover)!} className="ua-map__hover" /> : null}

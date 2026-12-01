@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="prose-section" aria-labelledby="who">
         <h2 id="who" className="display">Інститут масової інформації</h2>
         <p>ІМІ — медійна громадська організація, що працює з 1996 року. Інститут захищає права журналістів, аналізує медіасферу, протидіє пропаганді й дезінформації та документує злочини Росії проти медіа. Партнер організації «Репортери без кордонів», член міжнародної мережі IFEX.</p>
-        <dl className="stats">
+        <dl className="stats stats--mono">
           <div className="stat stat--violet"><dt>Рік заснування ІМІ</dt><dd><span className="stat__big display num">1996</span></dd></div>
           <div className="stat stat--blue"><dt>Барометр свободи слова</dt><dd><span className="stat__big display num">1998</span><span className="stat__sub">щомісячний моніторинг порушень</span></dd></div>
           <div className="stat stat--gold"><dt>Білий список ІМІ</dt><dd><span className="stat__big display num">2019</span><span className="stat__sub">оновлюється двічі на рік</span></dd></div>

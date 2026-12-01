@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   icons: { icon: asset("/brand/imi.svg")! },
 };
 
-export const viewport: Viewport = { themeColor: "#f2f1f7", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#f1f3f9", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

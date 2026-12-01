@@ -22,19 +22,19 @@
   --imi-dark: #222222;
 
   /* Surfaces: cool light page, white sheets, soft "paper" for controls */
-  --page: #f2f1f7;
-  --paper: #ebe9f3;
-  --paper-2: #e2dfee;
+  --page: #f1f3f9;
+  --paper: #e8ebf5;
+  --paper-2: #dde2f0;
   --bg: var(--page);
   --surface: #ffffff;
-  --surface-2: #f7f6fb;
-  --surface-3: #ebe9f3;
+  --surface-2: #f6f7fb;
+  --surface-3: #e8ebf5;
   --line: rgb(34 34 34 / 0.08);
   --line-strong: rgb(34 34 34 / 0.14);
   --text: #222222;
-  --text-2: #4a4858;
-  --text-3: #686579;
-  --ink: #16151d;
+  --text-2: #464a5c;
+  --text-3: #636879;
+  --ink: #14161f;
 
   /* Interaction */
   --accent: #405bff;
@@ -45,23 +45,23 @@
   --focus: 0 0 0 3px #ffffff, 0 0 0 5px #405bff;
 
   /* Brand surfaces */
-  --grad-map: radial-gradient(80% 70% at 85% 95%, rgb(140 112 255 / 0.55), transparent 70%), radial-gradient(60% 60% at 10% 0%, rgb(255 255 255 / 0.10), transparent 60%), linear-gradient(150deg, #7b5cf0 0%, #6849de 34%, #4e31bd 72%, #3a2394 100%);
-  --grad-gold: radial-gradient(70% 70% at 90% 100%, rgb(255 240 180 / 0.9), transparent 70%), linear-gradient(150deg, #ffd84d 0%, #f8c828 45%, #f0b71b 100%);
-  --grad-blue: radial-gradient(70% 90% at 80% 100%, rgb(110 140 255 / 0.55), transparent 70%), linear-gradient(150deg, #4f69ff 0%, #405bff 32%, #2c3fd6 70%, #1f2c9e 100%);
+  --grad-map: #405bff;
+  --grad-gold: linear-gradient(135deg, #f3c623 0%, #f8d24a 22%, #fde58a 40%, #f8c828 58%, #e9b116 80%, #f6cf3e 100%);
+  --grad-blue: #405bff;
   --on-brand: #ffffff;
   --on-brand-2: #f1eeff;
 
   /* Map identity */
-  --map-0: #eeeaf8;
-  --map-1: #dcd2f5;
-  --map-2: #c1aeef;
-  --map-3: #9c82e4;
-  --map-4: #7051df;
-  --map-outline: #b7a1e2;
-  --map-ring: #e4ddf6;
-  --map-deep: #5b3fc9;
-  --map-ink: #180f2a;
-  --map-select: #405bff;
+  --map-0: #eef1ff;
+  --map-1: #d4dbff;
+  --map-2: #a9b7ff;
+  --map-3: #7a8fff;
+  --map-4: #405bff;
+  --map-outline: #a6b3ff;
+  --map-ring: #dfe4ff;
+  --map-deep: #2c3fd6;
+  --map-ink: #0e1640;
+  --map-select: #1b2a8c;
 
   /* Gold */
   --gold: #f8c828;

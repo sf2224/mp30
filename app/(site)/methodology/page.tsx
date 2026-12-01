@@ -58,7 +58,7 @@ export default function MethodologyPage() {
         </div>
       </header>
 
-      <dl className="stats" aria-label="Методологія в цифрах">
+      <dl className="stats stats--mono" aria-label="Методологія в цифрах">
         <div className="stat stat--violet"><dt>Індикаторів у трьох блоках</dt><dd><span className="stat__big display num">15</span></dd></div>
         <div className="stat stat--gold"><dt>Новин без порушень стандартів</dt><dd><span className="stat__big display num">{site.config.onlineStandardsThreshold}%</span><span className="stat__sub">щонайменше, для онлайн-медіа</span></dd></div>
         <div className="stat stat--blue"><dt>Власних новин</dt><dd><span className="stat__big display num">20%</span><span className="stat__sub">і 80% власних великих матеріалів</span></dd></div>
