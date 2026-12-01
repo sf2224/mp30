@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Доступність" };
 
 export default function AccessibilityPage() {
   return (
-    <article className="container prose-page">
+    <article className="prose-page">
       <header className="prose-page__head">
         <h1 className="display">Доступність</h1>
         <p className="lead">Ми прагнемо, щоб Мапою могли користуватися всі, зокрема люди, які працюють із клавіатурою, програмами екранного доступу чи збільшеним текстом. Орієнтир — WCAG 2.2 рівня AA.</p>

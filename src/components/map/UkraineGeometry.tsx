@@ -2,22 +2,22 @@ import geo from "@data/geo/ukraine.json";
 import regions from "@data/regions.json";
 
 const NAME = new Map(regions.map((r) => [r.id, r.name]));
+// Intro order: regions rise from the centre of the country outwards
+const ORDER = new Map(
+  [...geo.regions]
+    .sort((a, b) => Math.hypot(a.cx - 500, a.cy - 340) - Math.hypot(b.cx - 500, b.cy - 340))
+    .map((r, i) => [r.id, i]),
+);
 
 /**
- * The supplied map geometry, unchanged: 25 region paths, white internal borders,
- * the purple outer outline and the four concentric rings. Rendered on the server so
- * the ~160 KB of path data lives in HTML, not in the JavaScript bundle.
- * Media-hub markers, their labels and the old legend from the source files are not included.
+ * The supplied map geometry: 25 region paths with white internal borders and the outer outline.
+ * Rendered on the server so the ~160 KB of path data lives in HTML, not in the JavaScript bundle.
+ * The supplied concentric circles are replaced by the animated RingLayers around the map.
  */
-export function UkraineGeometry({ idPrefix = "r" }: { idPrefix?: string }) {
+export function UkraineGeometry({ idPrefix = "r", interactive = true }: { idPrefix?: string; interactive?: boolean }) {
   const s = geo.style;
   return (
-    <svg className="ua-map__svg" viewBox={geo.viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="false" role="group" aria-label="Мапа областей України">
-      <g className="ua-map__rings" aria-hidden="true">
-        {geo.circles.map((c) => (
-          <circle key={c.r} cx={c.cx} cy={c.cy} r={c.r} fill="none" stroke={s.circleStroke} strokeWidth={s.circleStrokeWidth} />
-        ))}
-      </g>
+    <svg className="ua-map__svg" viewBox={geo.viewBox} preserveAspectRatio="xMidYMid meet" role={interactive ? "group" : undefined} aria-label={interactive ? "Мапа областей України" : undefined} aria-hidden={interactive ? undefined : true}>
       <g className="ua-map__regions">
         {geo.regions.map((r) => (
           <path
@@ -26,16 +26,17 @@ export function UkraineGeometry({ idPrefix = "r" }: { idPrefix?: string }) {
             data-region={r.id}
             d={r.d}
             className="ua-map__region"
+            style={{ ["--i" as string]: ORDER.get(r.id) }}
             stroke={s.regionStroke}
             strokeWidth={s.regionStrokeWidth}
             strokeLinejoin="round"
-            tabIndex={0}
-            role="button"
-            aria-label={NAME.get(r.id)}
+            tabIndex={interactive ? 0 : undefined}
+            role={interactive ? "button" : undefined}
+            aria-label={interactive ? NAME.get(r.id) : undefined}
           />
         ))}
       </g>
-      <path className="ua-map__outline" d={geo.outline} fill="none" stroke={s.outlineStroke} strokeWidth={s.outlineStrokeWidth} strokeLinejoin="round" aria-hidden="true" />
+      <path className="ua-map__outline" d={geo.outline} pathLength={1} fill="none" stroke={s.outlineStroke} strokeWidth={s.outlineStrokeWidth} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" />
     </svg>
   );
 }

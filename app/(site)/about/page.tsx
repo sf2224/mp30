@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { WaveMedal } from "@/components/WaveMedal";
-import { Sep } from "@/components/ui/Sep";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/text";
 
@@ -12,7 +11,7 @@ export default function AboutPage() {
   const waves = site.waves.slice().sort((a, b) => a.number - b.number);
   const app = site.config.applications;
   return (
-    <article className="container prose-page">
+    <article className="prose-page">
       <header className="prose-page__head">
         <h1 className="display">Про проєкт</h1>
         <p className="lead">
@@ -33,9 +32,10 @@ export default function AboutPage() {
             <li key={w.id} className={w.status === "planned" ? "is-planned" : undefined}>
               <WaveMedal number={w.number} status={w.status === "planned" ? "pending" : "included"} size={48} />
               <div>
-                <p className="about-waves__title">{w.title}<Sep />{w.periodLabel}</p>
+                <p className="about-waves__title display">{w.title}</p>
+                <p className="about-waves__period">{w.periodLabel}</p>
                 <p className="about-waves__meta">
-                  {w.status === "planned" ? "Заплановано" : <>{w.officialCount} медіа<Sep />результати {formatDate(w.publishedAt, w.publishedAtPrecision)}</>}
+                  {w.status === "planned" ? <span className="tag tag--soft">Заплановано</span> : <><span className="tag tag--ink num">{w.officialCount} медіа</span><span className="tag tag--soft">Результати {formatDate(w.publishedAt, w.publishedAtPrecision)}</span></>}
                 </p>
                 {w.sourceUrl ? <a className="link about-waves__src" href={w.sourceUrl} target="_blank" rel="noopener">Офіційна публікація</a> : null}
               </div>
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <div className={`status-card${app.open ? " is-open" : ""}`}>
           <p className="status-card__state">{app.open ? "Набір відкрито" : "Набір зараз закрито"}</p>
           <p>{app.note}</p>
-          {app.open && app.url ? <a className="btn btn--primary" href={app.url} target="_blank" rel="noopener">Подати заявку <ArrowUpRight size={16} aria-hidden /></a> : null}
+          {app.open && app.url ? <a className="btn-ink" href={app.url} target="_blank" rel="noopener">Подати заявку <ArrowUpRight size={16} aria-hidden /></a> : null}
         </div>
       </section>
 

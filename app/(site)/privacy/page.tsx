@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Конфіденційність" };
 
 export default function PrivacyPage() {
   return (
-    <article className="container prose-page">
+    <article className="prose-page">
       <header className="prose-page__head">
         <h1 className="display">Конфіденційність</h1>
         <p className="lead">Публічна частина сайту не використовує файли cookie, не має облікових записів користувачів і не підключає сторонні системи аналітики.</p>

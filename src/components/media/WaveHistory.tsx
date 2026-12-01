@@ -1,6 +1,5 @@
 "use client";
 
-import { Sep } from "@/components/ui/Sep";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { WaveMedal } from "@/components/WaveMedal";
@@ -38,9 +37,9 @@ export function WaveHistory({ waves, memberships, currentWaveId, demo }: { waves
   }, [openId]);
 
   return (
-    <section className="history" aria-labelledby={`${uid}-t`} ref={root}>
+    <section className="pblock pblock--gold history" aria-labelledby={`${uid}-t`} ref={root}>
       <div className="history__head">
-        <h3 id={`${uid}-t`} className="display history__title">Історія участі в Мапі</h3>
+        <h3 id={`${uid}-t`} className="pblock__title display">Історія участі в Мапі</h3>
         <p className="history__sub">Історія включення медіа до Мапи за результатами незалежного експертного оцінювання</p>
         {isDemo ? <p className="demo-tag">Демонстраційні дані</p> : null}
       </div>
@@ -67,14 +66,15 @@ export function WaveHistory({ waves, memberships, currentWaveId, demo }: { waves
                 aria-controls={`${uid}-${c.wave.id}`}
                 onClick={() => setOpenId(open ? null : c.wave.id)}
               >
-                <WaveMedal number={c.wave.number} status={c.status} size={60} />
+                <WaveMedal number={c.wave.number} status={c.status} size={64} />
                 <span className="sr-only">{`${c.wave.title}, ${c.wave.periodLabel}: ${STATUS_TEXT[c.status]}`}</span>
               </button>
               <span className="history__year num" aria-hidden="true">{c.wave.year}</span>
               <span className="history__period" aria-hidden="true">{c.wave.periodLabel.replace(/\s*\d{4}$/, "").replace(" півріччя", " півр.") || "рік"}</span>
               {open ? (
                 <div id={`${uid}-${c.wave.id}`} className="history__pop" role="dialog" aria-label={c.wave.title}>
-                  <p className="history__pop-title display">{c.wave.title}<Sep />{c.wave.periodLabel}</p>
+                  <p className="history__pop-title display">{c.wave.title}</p>
+                  <p className="history__pop-sub">{c.wave.periodLabel}</p>
                   <dl>
                     {period ? (<><dt>Період моніторингу</dt><dd>{period}</dd></>) : null}
                     <dt>Результати оприлюднено</dt>

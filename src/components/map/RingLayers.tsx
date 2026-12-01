@@ -1,18 +1,19 @@
 /**
- * Decorative dashed arcs that slowly turn in opposite directions around the map centre.
- * Each layer is its own square SVG rotated as a whole element, so the browser composites
- * the motion on the GPU and never repaints the map. Paused off-screen and with reduced motion.
- * Square viewBox centred on the map's ring centre (500, 340) so rotation has no visible seam.
+ * Clean dashed rings with round caps that turn slowly in opposite directions and "breathe".
+ * Each layer is its own square SVG rotated as a whole element, so the browser composites the
+ * motion on the GPU and never repaints the map. Colour comes from currentColor.
+ * The square viewBox is centred on the map's ring centre (500, 340), so rotation has no seam.
+ * Motion pauses off-screen (data-paused) and is off with reduced motion.
  */
-export function RingLayers({ animate = true }: { animate?: boolean }) {
+export function RingLayers() {
   return (
-    <div className="ua-rings" aria-hidden="true" data-animate={animate ? "on" : "off"}>
-      <svg className="ua-rings__layer ua-rings__layer--a" viewBox="-60 -220 1120 1120">
-        <circle cx="500" cy="340" r="280" fill="none" stroke="#d9cdf3" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="150 290 60 380 220 659" />
+    <div className="ua-rings" aria-hidden="true">
+      <svg className="ua-rings__layer ua-rings__layer--a" viewBox="-40 -200 1080 1080">
+        <circle cx="500" cy="340" r="300" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="280 56 72 56 420 56 140 56 560 189" />
+        <circle cx="500" cy="340" r="520" fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="0.1 18.05" />
       </svg>
-      <svg className="ua-rings__layer ua-rings__layer--b" viewBox="-60 -220 1120 1120">
-        <circle cx="500" cy="340" r="400" fill="none" stroke="#ddd3f4" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="0.1 9" />
-        <circle cx="500" cy="340" r="520" fill="none" stroke="#e4dcf6" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="260 520 120 1366" />
+      <svg className="ua-rings__layer ua-rings__layer--b" viewBox="-40 -200 1080 1080">
+        <circle cx="500" cy="340" r="410" fill="none" stroke="currentColor" strokeOpacity=".8" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="460 70 120 70 640 90 300 90 620 116" />
       </svg>
     </div>
   );

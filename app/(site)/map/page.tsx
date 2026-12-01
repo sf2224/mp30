@@ -15,16 +15,13 @@ export default function MapPage() {
   const period = formatPeriod(currentWave.periodStart, currentWave.periodEnd);
   return (
     <div className="map-page">
-      <header className="container map-page__head">
-        <div>
-          <h1 className="display map-page__title">Мапа рекомендованих медіа</h1>
-          <p className="map-page__lead">Знаходьте якісні українські медіа за регіоном, форматом та результатами експертного моніторингу</p>
-        </div>
-        <dl className="map-stats">
-          <div><dt>Рекомендованих медіа</dt><dd className="display num">{fmt(s.total)}</dd></div>
-          <div><dt>{plural(s.regionsCovered, "Регіон", "Регіони", "Регіонів")} охоплено</dt><dd className="display num">{s.regionsCovered}</dd></div>
-          <div><dt>Останній моніторинг</dt><dd className="map-stats__text">{period ?? currentWave.periodLabel}<span>результати {formatDate(currentWave.publishedAt, currentWave.publishedAtPrecision)}</span></dd></div>
-        </dl>
+      <header className="map-head">
+        <h1 className="display map-head__title">Мапа рекомендованих медіа</h1>
+        <ul className="map-head__facts" aria-label="Коротко про Мапу">
+          <li><b className="display num">{fmt(s.total)}</b> {plural(s.total, "медіа", "медіа", "медіа")}</li>
+          <li><b className="display num">{s.regionsCovered}</b> {plural(s.regionsCovered, "регіон", "регіони", "регіонів")}</li>
+          <li className="map-head__wave"><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}</li>
+        </ul>
       </header>
       <MapExplorer
         items={mediaIndex}

@@ -18,11 +18,13 @@ export function Metric({ k, level, full = false }: { k: IndicatorKey; level: Lev
   const Icon = INDICATOR_ICON[k];
   const name = full ? INDICATOR[k].full : INDICATOR[k].short;
   return (
-    <div className={`metric metric--${level}`}>
-      <Icon size={full ? 24 : 20} className="metric__icon" />
+    <div className={`metric metric--${level}${full ? " metric--full" : ""}`}>
+      <span className="metric__icon"><Icon size={full ? 24 : 18} /></span>
       <span className="metric__name">{name}</span>
-      <LevelBar level={level} />
-      <span className="metric__level">{full ? LEVEL_LABEL[level] : LEVEL_SHORT[level]}</span>
+      <span className="metric__row">
+        <LevelBar level={level} />
+        <span className="metric__level">{full ? LEVEL_LABEL[level] : LEVEL_SHORT[level]}</span>
+      </span>
       <span className="sr-only">{`${INDICATOR[k].full}: ${LEVEL_LABEL[level]}`}</span>
     </div>
   );
@@ -32,10 +34,12 @@ export function MetricsRow({ levels }: { levels: [Level, Level, Level] | null })
   if (!levels) {
     return (
       <div className="metrics metrics--pending">
-        {(["transparency", "standards", "ethics"] as const).map((k) => {
-          const Icon = INDICATOR_ICON[k];
-          return <Icon key={k} size={18} />;
-        })}
+        <span className="metrics__icons" aria-hidden="true">
+          {(["transparency", "standards", "ethics"] as const).map((k) => {
+            const Icon = INDICATOR_ICON[k];
+            return <span key={k}><Icon size={16} /></span>;
+          })}
+        </span>
         <span>Оцінки показників уточнюються</span>
       </div>
     );

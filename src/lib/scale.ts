@@ -6,11 +6,11 @@
  * inside the supplied SVG's lavender family.
  */
 export const SCALE = [
-  { min: 0, max: 0, label: "0", color: "var(--map-0)", hex: "#f4f1fb" },
-  { min: 1, max: 4, label: "1–4", color: "var(--map-1)", hex: "#e7dff7" },
-  { min: 5, max: 9, label: "5–9", color: "var(--map-2)", hex: "#d3c4f1" },
-  { min: 10, max: 19, label: "10–19", color: "var(--map-3)", hex: "#b49ee4" },
-  { min: 20, max: Infinity, label: "20+", color: "var(--map-4)", hex: "#8f6fd4" },
+  { min: 0, max: 0, label: "0", color: "var(--map-0)", hex: "#eeeaf8" },
+  { min: 1, max: 4, label: "1–4", color: "var(--map-1)", hex: "#dcd2f5" },
+  { min: 5, max: 9, label: "5–9", color: "var(--map-2)", hex: "#c1aeef" },
+  { min: 10, max: 19, label: "10–19", color: "var(--map-3)", hex: "#9c82e4" },
+  { min: 20, max: Infinity, label: "20+", color: "var(--map-4)", hex: "#7051df" },
 ] as const;
 
 export function binOf(count: number): number {

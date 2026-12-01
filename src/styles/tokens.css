@@ -21,49 +21,64 @@
   --imi-purple: #7051df;
   --imi-dark: #222222;
 
-  /* Neutrals: white pages, faint lavender raised surfaces */
-  --bg: #ffffff;
+  /* Surfaces: cool light page, white sheets, soft "paper" for controls */
+  --page: #f2f1f7;
+  --paper: #ebe9f3;
+  --paper-2: #e2dfee;
+  --bg: var(--page);
   --surface: #ffffff;
-  --surface-2: #f8f7fc;
-  --surface-3: #f1eff8;
+  --surface-2: #f7f6fb;
+  --surface-3: #ebe9f3;
   --line: rgb(34 34 34 / 0.08);
   --line-strong: rgb(34 34 34 / 0.14);
   --text: #222222;
-  --text-2: #4f4c5e;
-  --text-3: #6e6b7e;
+  --text-2: #4a4858;
+  --text-3: #686579;
+  --ink: #16151d;
 
   /* Interaction */
   --accent: #405bff;
   --accent-hover: #3049f0;
   --accent-press: #2438d6;
-  --accent-tint: #eef0ff;
+  --accent-tint: #eceeff;
   --accent-tint-2: #dfe4ff;
-  --focus: 0 0 0 2px #ffffff, 0 0 0 4px #405bff;
+  --focus: 0 0 0 3px #ffffff, 0 0 0 5px #405bff;
 
-  /* Map identity, from the supplied SVG */
-  --map-0: #f4f1fb;
-  --map-1: #e7dff7;
-  --map-2: #d3c4f1;
-  --map-3: #b49ee4;
-  --map-4: #8f6fd4;
+  /* Brand surfaces */
+  --grad-map: radial-gradient(80% 70% at 85% 95%, rgb(140 112 255 / 0.55), transparent 70%), radial-gradient(60% 60% at 10% 0%, rgb(255 255 255 / 0.10), transparent 60%), linear-gradient(150deg, #7b5cf0 0%, #6849de 34%, #4e31bd 72%, #3a2394 100%);
+  --grad-gold: radial-gradient(70% 70% at 90% 100%, rgb(255 240 180 / 0.9), transparent 70%), linear-gradient(150deg, #ffd84d 0%, #f8c828 45%, #f0b71b 100%);
+  --grad-blue: radial-gradient(70% 90% at 80% 100%, rgb(110 140 255 / 0.55), transparent 70%), linear-gradient(150deg, #4f69ff 0%, #405bff 32%, #2c3fd6 70%, #1f2c9e 100%);
+  --on-brand: #ffffff;
+  --on-brand-2: #f1eeff;
+
+  /* Map identity */
+  --map-0: #eeeaf8;
+  --map-1: #dcd2f5;
+  --map-2: #c1aeef;
+  --map-3: #9c82e4;
+  --map-4: #7051df;
   --map-outline: #b7a1e2;
-  --map-ring: #e9e3f7;
-  --map-deep: #663398;
+  --map-ring: #e4ddf6;
+  --map-deep: #5b3fc9;
   --map-ink: #180f2a;
+  --map-select: #405bff;
 
-  /* Gold: wave medallions and White List mark */
+  /* Gold */
   --gold: #f8c828;
   --gold-soft: #ffe9a3;
   --gold-deep: #a87912;
-  --gold-ink: #6e4f0b;
+  --gold-ink: #6b4d06;
   --champagne: #fff7df;
   --gold-line: #e6d19a;
 
-  /* Assessment levels (always paired with text and a 3-step bar) */
+  /* Levels: tinted tiles with ink text, colour is never the only signal */
   --level-high: #017e5e;
-  --level-medium: #a87912;
-  --level-low: #c63d28;
-  --level-none: #9a97a8;
+  --level-high-bg: #e2f3ec;
+  --level-medium: #9a6c00;
+  --level-medium-bg: #fff1c9;
+  --level-low: #c2402b;
+  --level-low-bg: #fde5df;
+  --level-none: #8d8aa0;
 
   /* Type */
   --font-display: "KyivType Sans", "KyivType Sans Fallback", "Overpass", system-ui, sans-serif;
@@ -71,23 +86,25 @@
   --fs-12: 0.75rem; --fs-13: 0.8125rem; --fs-14: 0.875rem; --fs-15: 0.9375rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-20: 1.25rem;
   --fs-24: 1.5rem; --fs-32: 2rem; --fs-40: 2.5rem; --fs-56: 3.5rem;
 
-  /* Space: 4px grid */
+  /* Space */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px;
-  --gutter: clamp(16px, 4vw, 64px);
+  --gutter: clamp(12px, 1.6vw, 24px);
+  --inner: clamp(20px, 3.2vw, 48px);
 
-  /* Radius (brief: small 12–16, cards 16–24, containers 24–32) */
-  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+  /* Radius: pills for controls, 24 cards, 40 sheets, 56 hero blocks */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 40px; --r-2xl: 56px; --r-pill: 999px;
 
   /* Depth */
   --shadow-sm: 0 1px 2px rgb(24 15 42 / 0.05);
-  --shadow-md: 0 8px 24px rgb(24 15 42 / 0.07);
-  --shadow-lg: 0 24px 64px rgb(24 15 42 / 0.14);
+  --shadow-md: 0 1px 2px rgb(24 15 42 / 0.05), 0 12px 28px -14px rgb(24 15 42 / 0.22);
+  --shadow-lg: 0 30px 80px -20px rgb(24 15 42 / 0.35);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --d-1: 140ms; --d-2: 200ms; --d-3: 360ms;
+  --spring: cubic-bezier(0.3, 1.25, 0.45, 1);
+  --d-1: 160ms; --d-2: 260ms; --d-3: 480ms;
 
-  --header-h: 64px;
+  --header-h: 96px;
 }
 
 @media (prefers-reduced-motion: reduce) {

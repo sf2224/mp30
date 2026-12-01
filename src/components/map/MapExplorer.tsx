@@ -1,8 +1,7 @@
 "use client";
 
-import { Sep } from "@/components/ui/Sep";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, MapTrifold, ListBullets } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass, X, SlidersHorizontal, DownloadSimple, ArrowUpRight, MapTrifold, ListBullets, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { search } from "@/lib/search";
 import { SCALE, colorOf } from "@/lib/scale";
 import { fmt, MEDIA_TYPE_LABEL, plural } from "@/lib/text";
@@ -12,7 +11,6 @@ import { Select } from "@/components/ui/Select";
 import { Segmented } from "@/components/ui/Segmented";
 import { Dialog } from "@/components/ui/Dialog";
 import { WhiteListMark } from "@/components/icons";
-import { WaveStamp } from "@/components/WaveMedal";
 import { MediaCard } from "@/components/media/MediaCard";
 import { ProfileBody, type ProfileContext, type ProfileData } from "@/components/media/ProfileBody";
 import type { ClientItem } from "@/components/media/types";
@@ -48,6 +46,29 @@ function writeUrl(s: State, media: string | null) {
   window.history.replaceState(null, "", `${window.location.pathname}${qs ? "?" + qs : ""}`);
 }
 
+/** Number that rolls to its new value (≈0.5 s, ease-out). Instant with reduced motion. */
+function useRolling(target: number) {
+  const [v, setV] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(target); from.current = target; return; }
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / 520);
+      const e = 1 - Math.pow(1 - k, 3);
+      const n = Math.round(a + (target - a) * e);
+      setV(n);
+      from.current = n;
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return v;
+}
+
 export function MapExplorer(props: {
   items: ClientItem[];
   whiteOnly: WhiteOnly[];
@@ -67,7 +88,7 @@ export function MapExplorer(props: {
   const [profileError, setProfileError] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [view, setView] = useState<"map" | "list">("map");
-  const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const regionName = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
@@ -118,27 +139,18 @@ export function MapExplorer(props: {
     ? `${fmt(results.length)} ${plural(results.length, "медіа", "медіа", "медіа")} ${regionObj.locative}`
     : `${fmt(results.length)} ${plural(results.length, "рекомендоване медіа", "рекомендовані медіа", "рекомендованих медіа")}`;
 
-  // Map interaction via event delegation on the server-rendered geometry
+  // Map interaction via event delegation on the server-rendered geometry.
+  // Hover state changes only when the pointer crosses into another region, never on every move.
   const regionFrom = (t: EventTarget | null) => (t instanceof Element ? t.closest<SVGPathElement>("[data-region]")?.dataset.region ?? null : null);
-  const select = (id: string | null) => setS((p) => ({ ...p, region: id && p.region !== id ? id : id === null ? "" : p.region === id ? "" : id }));
-  const onMapClick = (e: React.MouseEvent) => { const id = regionFrom(e.target); if (id) { select(id); if (window.matchMedia("(max-width: 899px)").matches) document.getElementById("region-details")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
+  const select = (id: string) => setS((p) => ({ ...p, region: p.region === id ? "" : id }));
+  const onMapClick = (e: React.MouseEvent) => { const id = regionFrom(e.target); if (id) select(id); };
   const onMapKey = (e: React.KeyboardEvent) => { const id = regionFrom(e.target); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(id); } };
-  const toLocal = (x: number, y: number) => { const r = stageRef.current!.getBoundingClientRect(); return { x: x - r.left, y: y - r.top }; };
-  const onMove = (e: React.PointerEvent) => {
+  const onOver = (e: React.PointerEvent) => {
     if (e.pointerType === "touch") return;
     const id = regionFrom(e.target);
-    if (!id) { if (hover) setHover(null); return; }
-    const p = toLocal(e.clientX, e.clientY);
-    setHover({ id, ...p });
+    setHover((h) => (h === id ? h : id));
   };
-  const onFocus = (e: React.FocusEvent) => {
-    const id = regionFrom(e.target);
-    if (!id || !stageRef.current) return;
-    const svg = stageRef.current.querySelector("svg.ua-map__svg")!.getBoundingClientRect();
-    const st = stageRef.current.getBoundingClientRect();
-    const a = anchors[id]!;
-    setHover({ id, x: svg.left - st.left + (a.cx / 1000) * svg.width, y: svg.top - st.top + (a.cy / 679) * svg.height });
-  };
+  const onFocus = (e: React.FocusEvent) => { const id = regionFrom(e.target); if (id) setHover(id); };
 
   // Keep aria-pressed on paths in sync and pause ring motion off-screen
   useEffect(() => {
@@ -148,22 +160,9 @@ export function MapExplorer(props: {
       if (r) p.setAttribute("aria-label", `${r.name}: ${counts[r.id] ?? 0} ${plural(counts[r.id] ?? 0, "медіа", "медіа", "медіа")}`);
     });
   }, [s.region, counts, regionName]);
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rings = el.querySelector<HTMLElement>(".ua-rings");
-    const io = new IntersectionObserver(([en]) => rings?.setAttribute("data-paused", String(!en?.isIntersecting)));
-    io.observe(el);
-    const vis = () => rings?.setAttribute("data-paused", String(document.hidden));
-    document.addEventListener("visibilitychange", vis);
-    return () => { io.disconnect(); document.removeEventListener("visibilitychange", vis); };
-  }, []);
-
   const fillCss = useMemo(() => {
-    let css = Object.entries(counts).map(([id, n]) => `.explorer [data-region="${id}"]{fill:${colorOf(n)}}`).join("");
-    if (s.region) css += `.explorer .ua-map__region:not([data-region="${s.region}"]){opacity:.72}`;
-    return css;
-  }, [counts, s.region]);
+    return Object.entries(counts).map(([id, n]) => `.explorer [data-region="${id}"]{fill:${colorOf(n)}}`).join("");
+  }, [counts]);
 
   // Profile drawer
   useEffect(() => {
@@ -197,7 +196,7 @@ export function MapExplorer(props: {
   const typeOptions = [{ value: "all", label: "Усі медіа", count: typeCounts.all }, ...TYPES.map((t) => ({ value: t, label: t === "investigative" ? "Центри розслідувань" : MEDIA_TYPE_LABEL[t], count: typeCounts[t] }))];
   const scopeOptions = [{ value: "all", label: "Усі", count: scopeCounts.all }, { value: "regional", label: "Регіональні", count: scopeCounts.regional }, { value: "national", label: "Загальнонаціональні", count: scopeCounts.national }];
   const sortOptions = (Object.keys(SORT_LABEL) as Sort[]).map((k) => ({ value: k, label: SORT_LABEL[k] }));
-  const hoverRegion = hover ? regionName.get(hover.id) : undefined;
+  const hoverRegion = hover ? regionName.get(hover) : undefined;
   // Outline paths for hover and selection are read from the server-rendered geometry, not bundled twice
   const pathD = (id: string) => (ready && typeof document !== "undefined" ? document.getElementById(`r-${id}`)?.getAttribute("d") ?? null : null);
 
@@ -207,92 +206,124 @@ export function MapExplorer(props: {
   if (s.type !== "all") chips.push({ key: "t", label: MEDIA_TYPE_LABEL[s.type], clear: () => set("type", "all") });
   if (s.scope !== "all") chips.push({ key: "s", label: s.scope === "national" ? "Загальнонаціональні" : "Регіональні", clear: () => set("scope", "all") });
 
+  const shown = useRolling(results.length);
+  const listKey = `${s.region}|${s.type}|${s.scope}|${s.sort}`;
+  const cards = useMemo(
+    () =>
+      results.length ? (
+        <ul className="cards" key={listKey}>
+          {results.map((m, i) => (
+            <li key={m.id} style={i < 14 ? { ["--i" as string]: i } : undefined} className={i < 14 ? "is-cascade" : undefined}>
+              <MediaCard m={m} regionName={m.region ? regionName.get(m.region)?.name ?? null : null} onOpen={setOpenSlug} />
+            </li>
+          ))}
+        </ul>
+      ) : null,
+    [results, listKey, regionName],
+  );
+  const pin = (id: string) => ({ left: `${anchors[id]!.cx / 10}%`, top: `${(anchors[id]!.cy / 679) * 100}%` });
+  const edge = (id: string) => (anchors[id]!.cx < 170 ? "l" : anchors[id]!.cx > 830 ? "r" : undefined);
+  const nounFor = (n: number) => plural(n, "медіа", "медіа", "медіа");
+
   return (
     <div className="explorer" data-view={view} data-ready={ready ? "true" : "false"}>
       <style>{fillCss}</style>
 
       <div className="explorer__toolbar">
-        <div className="container explorer__toolbar-inner">
-          <div className="search-field explorer__search">
-            <MagnifyingGlass size={18} aria-hidden className="search-field__icon" />
-            <label htmlFor="map-q" className="sr-only">Знайти медіа</label>
-            <input id="map-q" type="search" placeholder="Знайти медіа" autoComplete="off" spellCheck={false} value={s.q} onChange={(e) => set("q", e.target.value.slice(0, 80))} />
-            {s.q ? <button type="button" className="icon-btn icon-btn--sm" onClick={() => set("q", "")}><X size={16} aria-hidden /><span className="sr-only">Очистити пошук</span></button> : null}
-          </div>
-          <div className="explorer__types">
-            <Segmented legend="Тип медіа" value={s.type} options={typeOptions} onChange={(v) => set("type", v as State["type"])} variant="chips" />
-          </div>
-          <div className="explorer__desk-filters">
-            <Select label="Тип медіа" hideLabel value={s.type} options={typeOptions.map((o) => ({ value: o.value, label: o.label, hint: String(o.count) }))} onChange={(v) => set("type", v as State["type"])} className="explorer__type" />
-            <Segmented legend="Масштаб діяльності" value={s.scope} options={scopeOptions} onChange={(v) => set("scope", v as State["scope"])} />
-            <Select label="Оберіть область" hideLabel value={s.region} options={regionOptions} onChange={(v) => set("region", v)} className="explorer__region" />
-          </div>
-          <button type="button" className="btn btn--secondary explorer__more" onClick={() => setSheet(true)} aria-haspopup="dialog">
-            <SlidersHorizontal size={18} aria-hidden /> Фільтри
-            {s.scope !== "all" || s.region || s.sort !== "az" ? <span className="dot" aria-label="активні" /> : null}
-          </button>
+        <div className="search">
+          <MagnifyingGlass size={20} weight="bold" aria-hidden className="search__icon" />
+          <label htmlFor="map-q" className="sr-only">Знайти медіа</label>
+          <input id="map-q" type="search" placeholder="Знайти медіа" autoComplete="off" spellCheck={false} value={s.q} onChange={(e) => set("q", e.target.value.slice(0, 80))} />
+          {s.q ? <button type="button" className="search__clear" onClick={() => set("q", "")}><X size={16} weight="bold" aria-hidden /><span className="sr-only">Очистити пошук</span></button> : null}
         </div>
-        {chips.length ? (
-          <div className="container explorer__chips" aria-label="Активні фільтри">
-            {chips.map((c) => (
-              <button key={c.key} type="button" className="filter-chip" onClick={c.clear}>
-                {c.label}
-                <X size={12} aria-hidden />
-                <span className="sr-only">Прибрати фільтр</span>
-              </button>
-            ))}
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => setS(DEFAULT)}>Скинути всі фільтри</button>
-          </div>
-        ) : null}
+        <div className="explorer__types">
+          <Segmented legend="Тип медіа" value={s.type} options={typeOptions} onChange={(v) => set("type", v as State["type"])} />
+        </div>
+        <div className="explorer__desk-filters">
+          <Segmented legend="Масштаб діяльності" value={s.scope} options={scopeOptions} onChange={(v) => set("scope", v as State["scope"])} />
+          <Select label="Оберіть область" hideLabel value={s.region} options={regionOptions} onChange={(v) => set("region", v)} className="explorer__region" />
+          {filtersActive ? (
+            <button type="button" className="btn-line explorer__reset" onClick={() => setS(DEFAULT)}>
+              <X size={16} weight="bold" aria-hidden /> Скинути фільтри
+            </button>
+          ) : null}
+        </div>
+        <button type="button" className="btn-line explorer__more" onClick={() => setSheet(true)} aria-haspopup="dialog">
+          <SlidersHorizontal size={18} weight="bold" aria-hidden /> Фільтри
+          {s.scope !== "all" || s.region || s.sort !== "az" ? <span className="dot" aria-label="активні" /> : null}
+        </button>
       </div>
+      {chips.length ? (
+        <div className="explorer__chips" aria-label="Активні фільтри">
+          {chips.map((c) => (
+            <button key={c.key} type="button" className="fchip" onClick={c.clear}>
+              {c.label}
+              <span className="fchip__x"><X size={12} weight="bold" aria-hidden /></span>
+              <span className="sr-only">Прибрати фільтр</span>
+            </button>
+          ))}
+          <button type="button" className="textbtn" onClick={() => setS(DEFAULT)}>Скинути всі</button>
+        </div>
+      ) : null}
 
-      <div className="explorer__switch container">
-        <Segmented legend="Вигляд" value={view} options={[{ value: "map", label: "Мапа" }, { value: "list", label: `Список (${results.length})` }]} onChange={(v) => setView(v as "map" | "list")} />
-      </div>
-
-      <div className="explorer__work container">
+      <div className="explorer__work">
         <section className="explorer__map" aria-labelledby="map-h">
           <h2 id="map-h" className="sr-only">Мапа областей</h2>
-          <div ref={stageRef} className="explorer__stage" onPointerMove={onMove} onPointerLeave={() => setHover(null)} onClick={onMapClick} onKeyDown={onMapKey} onFocus={onFocus} onBlur={() => setHover(null)}>
-            <div className="ua-map" data-selected={s.region || undefined}>
+          <div ref={stageRef} className="stage" onPointerOver={onOver} onPointerLeave={() => setHover(null)} onClick={onMapClick} onKeyDown={onMapKey} onFocus={onFocus} onBlur={() => setHover(null)}>
+            <div className="ua-map" data-selected={s.region || undefined} data-motion>
               <RingLayers />
               {props.children}
               <svg className="ua-map__overlay" viewBox="0 0 1000 679" aria-hidden="true">
-                {hover && hover.id !== s.region && pathD(hover.id) ? <path d={pathD(hover.id)!} className="ua-map__hover" /> : null}
-                {s.region && pathD(s.region) ? <path d={pathD(s.region)!} className="ua-map__selected" /> : null}
+                <defs>
+                  <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#1b1060" floodOpacity=".35" />
+                  </filter>
+                </defs>
+                {hover && hover !== s.region && pathD(hover) ? <path key={`h-${hover}`} d={pathD(hover)!} className="ua-map__hover" /> : null}
+                {s.region && pathD(s.region) ? <path key={`s-${s.region}`} d={pathD(s.region)!} className="ua-map__selected" filter="url(#lift)" /> : null}
               </svg>
+              {s.region && anchors[s.region] ? (
+                <span key={`p-${s.region}`} className="pin" style={pin(s.region)} data-edge={edge(s.region)} aria-hidden="true">
+                  <span className="pin__pulse" />
+                  <span className="pin__dot" />
+                  <span className="pin__label">
+                    {regionObj?.shortName ?? regionObj?.name}
+                    <span className="pin__n num">{counts[s.region] ?? 0}</span>
+                  </span>
+                </span>
+              ) : null}
+              {hover && hover !== s.region && hoverRegion && anchors[hover] ? (
+                <span key={`t-${hover}`} className="tip" style={pin(hover)} data-edge={edge(hover)} role="presentation">
+                  {hoverRegion.shortName}
+                  <span className="tip__n num">{counts[hover] ?? 0}</span>
+                </span>
+              ) : null}
             </div>
-            {hover && hoverRegion ? (
-              <div className="map-tip" style={{ left: hover.x, top: hover.y }} role="presentation">
-                <strong>{hoverRegion.name}</strong>
-                <span className="num">{counts[hover.id] ?? 0} {plural(counts[hover.id] ?? 0, "рекомендоване медіа", "рекомендовані медіа", "рекомендованих медіа")}{filtersActive && !s.region ? " за фільтрами" : ""}</span>
-              </div>
-            ) : null}
           </div>
 
           <div id="region-details" className="explorer__region-bar">
             {regionObj ? (
               <>
-                <p className="explorer__region-name"><strong>{regionObj.name}</strong><Sep /><span className="num">{counts[regionObj.id] ?? 0}</span> {plural(counts[regionObj.id] ?? 0, "медіа", "медіа", "медіа")}</p>
-                <button type="button" className="btn btn--secondary btn--sm" onClick={() => set("region", "")}>Усі регіони</button>
-                <button type="button" className="btn btn--primary btn--sm explorer__show-list" onClick={() => setView("list")}>Показати список</button>
+                <p className="explorer__region-name"><strong>{regionObj.name}</strong><span className="count-pill num">{counts[regionObj.id] ?? 0} {nounFor(counts[regionObj.id] ?? 0)}</span></p>
+                <button type="button" className="btn-line btn-line--sm" onClick={() => set("region", "")}>Усі регіони</button>
+                <button type="button" className="btn-ink btn-ink--sm explorer__show-list" onClick={() => setView("list")}>Показати список <ArrowRight size={16} weight="bold" aria-hidden /></button>
               </>
             ) : (
-              <p className="explorer__hint">Оберіть область, щоб переглянути рекомендовані медіа</p>
+              <p className="explorer__hint">Натисніть на область, щоб побачити її медіа</p>
             )}
           </div>
 
           <div className="legend" aria-label="Легенда мапи">
             <ul className="legend__scale">
               {SCALE.map((b) => (
-                <li key={b.label}><span className="legend__swatch" style={{ background: b.color }} />{b.label}</li>
+                <li key={b.label}><span className="legend__swatch" style={{ background: b.color }} /><span className="num">{b.label}</span></li>
               ))}
             </ul>
-            <p className="legend__note">Колір області відображає кількість рекомендованих медіа, а не оцінку їхньої якості. Порожня область за фільтрами не означає, що якісних медіа в регіоні немає.</p>
+            <p className="legend__note">Колір показує кількість рекомендованих медіа в області, а не їхню якість</p>
           </div>
 
           <details className="region-list">
-            <summary>Список областей</summary>
+            <summary>Усі області списком</summary>
             <ul>
               <li><button type="button" aria-pressed={!s.region} onClick={() => set("region", "")}>Усі регіони <span className="num">{base.length}</span></button></li>
               {regions.map((r) => (
@@ -304,45 +335,42 @@ export function MapExplorer(props: {
 
         <section className="explorer__panel" aria-labelledby="results-h">
           <div className="explorer__panel-head">
-            <h2 id="results-h" className="display explorer__count" aria-live="polite">{heading}</h2>
-            <div className="explorer__panel-sub">
-              <WaveStamp number={props.waveNumber} label={props.waveLabel} />
-              <Select label="Сортування" hideLabel value={s.sort} options={sortOptions} onChange={(v) => set("sort", v as Sort)} className="explorer__sort" />
-            </div>
+            <h2 id="results-h" className="explorer__count" aria-live="polite">
+              <span className="sr-only">{heading}</span>
+              <span aria-hidden="true" className="explorer__count-v">
+                <span className="display num explorer__count-n">{fmt(shown)}</span>
+                <span className="explorer__count-t">
+                  {regionObj ? <>{nounFor(results.length)} <b>{regionObj.locative}</b></> : plural(results.length, "рекомендоване медіа", "рекомендовані медіа", "рекомендованих медіа")}
+                </span>
+              </span>
+            </h2>
+            <Select label="Сортування" hideLabel value={s.sort} options={sortOptions} onChange={(v) => set("sort", v as Sort)} className="explorer__sort" />
           </div>
           <div ref={listRef} className="explorer__list scroll-y" tabIndex={-1}>
             {whiteHits.length ? (
               <div className="white-hits">
                 {whiteHits.map((w) => (
                   <a key={w.id} className="white-hit" href={ctx.whiteListUrl} target="_blank" rel="noopener">
-                    <WhiteListMark size={28} />
+                    <WhiteListMark size={36} />
                     <span>
                       <strong>{w.name}</strong>
                       <span>Це медіа представлене в Білому списку ІМІ</span>
                     </span>
-                    <ArrowUpRight size={16} aria-hidden />
+                    <span className="go go--sm go--ink"><ArrowUpRight size={16} weight="bold" aria-hidden /></span>
                   </a>
                 ))}
               </div>
             ) : null}
-            {results.length ? (
-              <ul className="cards">
-                {results.map((m) => (
-                  <li key={m.id}>
-                    <MediaCard m={m} regionName={m.region ? regionName.get(m.region)?.name ?? null : null} onOpen={setOpenSlug} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
+            {cards ?? (
               <div className="empty">
                 <p className="empty__title display">За вашими фільтрами медіа не знайдено</p>
                 <p>Спробуйте змінити параметри пошуку або переглянути всі регіони</p>
-                <button type="button" className="btn btn--secondary btn--sm" onClick={() => setS(DEFAULT)}>Скинути всі фільтри</button>
+                <button type="button" className="btn-line btn-line--sm" onClick={() => setS(DEFAULT)}>Скинути всі фільтри</button>
               </div>
             )}
             {results.length ? (
               <div className="explorer__foot">
-                <button type="button" className="btn btn--ghost btn--sm" onClick={exportCsv}><DownloadSimple size={16} aria-hidden /> Завантажити вибірку (CSV)</button>
+                <button type="button" className="btn-line btn-line--sm" onClick={exportCsv}><DownloadSimple size={16} weight="bold" aria-hidden /> Завантажити вибірку (CSV)</button>
                 <p>Дані станом на {props.dataDate}</p>
               </div>
             ) : null}
@@ -350,9 +378,9 @@ export function MapExplorer(props: {
         </section>
       </div>
 
-      <div className="explorer__mobile-switch" aria-hidden={false}>
-        <button type="button" className="btn btn--gold" onClick={() => setView(view === "map" ? "list" : "map")}>
-          {view === "map" ? <><ListBullets size={18} aria-hidden /> Список ({results.length})</> : <><MapTrifold size={18} aria-hidden /> Мапа</>}
+      <div className="explorer__mobile-switch">
+        <button type="button" className="btn-ink" onClick={() => setView(view === "map" ? "list" : "map")}>
+          {view === "map" ? <><ListBullets size={18} weight="bold" aria-hidden /> Список <span className="seg__n num">{results.length}</span></> : <><MapTrifold size={18} weight="bold" aria-hidden /> Мапа</>}
         </button>
       </div>
 
@@ -361,7 +389,7 @@ export function MapExplorer(props: {
           <h2 className="display sheet__title">Фільтри</h2>
           <div className="sheet__group">
             <p className="sheet__label">Масштаб діяльності</p>
-            <Segmented legend="Масштаб діяльності" value={s.scope} options={scopeOptions} onChange={(v) => set("scope", v as State["scope"])} variant="chips" />
+            <Segmented legend="Масштаб діяльності" value={s.scope} options={scopeOptions} onChange={(v) => set("scope", v as State["scope"])} />
           </div>
           <div className="sheet__group">
             <Select label="Регіон" value={s.region} options={regionOptions} onChange={(v) => set("region", v)} />
@@ -370,8 +398,8 @@ export function MapExplorer(props: {
             <Select label="Сортування" value={s.sort} options={sortOptions} onChange={(v) => set("sort", v as Sort)} />
           </div>
           <div className="sheet__actions">
-            <button type="button" className="btn btn--secondary" onClick={() => setS({ ...DEFAULT, q: s.q })}>Скинути</button>
-            <button type="button" className="btn btn--primary" onClick={() => setSheet(false)}>Показати {results.length}</button>
+            <button type="button" className="btn-line" onClick={() => setS({ ...DEFAULT, q: s.q })}>Скинути</button>
+            <button type="button" className="btn-ink" onClick={() => setSheet(false)}>Показати {results.length}</button>
           </div>
         </div>
       </Dialog>

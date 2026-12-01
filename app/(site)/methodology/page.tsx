@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { IconEthics, IconStandards, IconTransparency, WhiteListMark } from "@/components/icons";
 import { site } from "@/lib/site";
-import { Sep } from "@/components/ui/Sep";
 
 export const metadata: Metadata = { title: "Методологія", description: "Як експерти ІМІ та «Детектора медіа» оцінюють медіа для Мапи рекомендованих медіа." };
 
@@ -45,16 +44,16 @@ const BLOCKS = [
 export default function MethodologyPage() {
   const v = site.methodology.versions.at(-1)!;
   return (
-    <article className="container prose-page">
+    <article className="prose-page">
       <header className="prose-page__head">
-        <p className="eyebrow">Версія: {v.version}<Sep />остання редакція 15 вересня 2026</p>
+        <ul className="tags"><li className="tag tag--ink">Версія {v.version}</li><li className="tag tag--soft">Остання редакція 15 вересня 2026</li></ul>
         <h1 className="display">Методологія</h1>
         <p className="lead">
           Мапа збирає регіональні та загальнонаціональні медіа, які працюють за журналістськими стандартами. Експерти Інституту масової інформації оцінюють онлайн-медіа, експерти «Детектора медіа» — телебачення й радіо.
         </p>
         <div className="prose-page__links">
-          <a className="btn btn--secondary" href={v.sourceUrl} target="_blank" rel="noopener">Повна методологія ІМІ <ArrowUpRight size={16} aria-hidden /></a>
-          <a className="btn btn--secondary" href={site.methodology.detectorMethodologyUrl} target="_blank" rel="noopener">Методологія «Детектора медіа» <ArrowUpRight size={16} aria-hidden /></a>
+          <a className="btn-line" href={v.sourceUrl} target="_blank" rel="noopener">Повна методологія ІМІ <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
+          <a className="btn-line" href={site.methodology.detectorMethodologyUrl} target="_blank" rel="noopener">Методологія «Детектора медіа» <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
         </div>
       </header>
 
@@ -67,9 +66,9 @@ export default function MethodologyPage() {
         <h2 id="blocks" className="display">Три блоки, 15 індикаторів</h2>
         <div className="method-blocks">
           {BLOCKS.map((b) => (
-            <section key={b.key} className="method-block" aria-labelledby={`b-${b.key}`}>
+            <section key={b.key} className={`method-block method-block--${b.key}`} aria-labelledby={`b-${b.key}`}>
               <div className="method-block__head">
-                <span className="method-block__icon"><b.Icon size={28} /></span>
+                <span className="method-block__icon"><b.Icon size={26} /></span>
                 <div>
                   <p className="method-block__letter">Блок {b.letter}</p>
                   <h3 id={`b-${b.key}`} className="display">{b.title}</h3>

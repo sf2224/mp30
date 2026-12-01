@@ -27,10 +27,10 @@ export default async function MediaPage({ params }: { params: Promise<{ slug: st
   if (!m) notFound();
   const region = m.primaryRegionId ? regionById.get(m.primaryRegionId) : undefined;
   return (
-    <div className="container media-page">
+    <div className="media-page">
       <nav className="crumbs" aria-label="Навігаційний ланцюжок">
-        <Link href={region && m.coverage !== "national" ? `/map/?region=${region.id}` : "/map/"} className="crumbs__back">
-          <ArrowLeft size={16} aria-hidden /> {region && m.coverage !== "national" ? region.name : "Мапа"}
+        <Link href={region && m.coverage !== "national" ? `/map/?region=${region.id}` : "/map/"} className="btn-line btn-line--sm">
+          <ArrowLeft size={16} weight="bold" aria-hidden /> {region && m.coverage !== "national" ? region.name : "Мапа"}
         </Link>
       </nav>
       <ProfileBody

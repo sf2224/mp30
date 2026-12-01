@@ -32,21 +32,3 @@ export function WaveMedal({ number, status, size = 64 }: { number: number; statu
     </svg>
   );
 }
-
-/** The signature stamp: "Хвиля 6 · II півр. 2026" with a small ringed number. */
-export function WaveStamp({ number, label, tone = "ink" }: { number: number; label: string; tone?: "ink" | "gold" }) {
-  return (
-    <span className={`wave-stamp wave-stamp--${tone}`}>
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-        <circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="0.1 2.2" strokeLinecap="round" />
-        <circle cx="10" cy="10" r="6.75" fill="none" stroke="currentColor" strokeWidth="1" />
-        <text x="10" y="10.6" textAnchor="middle" dominantBaseline="central" fontFamily="KyivType Sans, KyivType Sans Fallback, sans-serif" fontWeight="700" fontSize="8.5" fill="currentColor">
-          {number}
-        </text>
-      </svg>
-      <span>Хвиля {number}</span>
-      <span aria-hidden="true" className="wave-stamp__sep">·</span>
-      <span>{label}</span>
-    </span>
-  );
-}

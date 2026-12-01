@@ -1,20 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "@phosphor-icons/react/dist/ssr";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
- * Modal dialog used as a side drawer (desktop), full-screen sheet (mobile) or bottom sheet.
+ * Modal dialog: a centred popup (full-screen sheet on phones) or a bottom sheet.
+ * Opens with a spring scale-in and closes with a short fade before it unmounts.
  * Focus is trapped inside, Escape closes, focus returns to the element that opened it.
  */
-export function Dialog({ open, onClose, title, children, variant = "drawer", labelledBy }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; variant?: "drawer" | "sheet"; labelledBy?: string }) {
+export function Dialog({ open, onClose, title, children, variant = "modal", labelledBy }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; variant?: "modal" | "sheet"; labelledBy?: string }) {
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  const [mounted, setMounted] = useState(open);
+  const [closing, setClosing] = useState(false);
+  const last = useRef<React.ReactNode>(children);
+  if (open) last.current = children;
+
+  useEffect(() => {
+    if (open) { setMounted(true); setClosing(false); return; }
+    if (!mounted) return;
+    const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setClosing(true);
+    const t = window.setTimeout(() => { setMounted(false); setClosing(false); }, quick ? 0 : 200);
+    return () => window.clearTimeout(t);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!open) return;
@@ -40,16 +54,16 @@ export function Dialog({ open, onClose, title, children, variant = "drawer", lab
     };
   }, [open]);
 
-  if (!open || typeof document === "undefined") return null;
+  if (!mounted || typeof document === "undefined") return null;
   return createPortal(
-    <div className={`dialog dialog--${variant}`} role="presentation">
+    <div className={`dialog dialog--${variant}${closing ? " is-closing" : ""}`} role="presentation">
       <div className="dialog__backdrop" onClick={onClose} />
       <div ref={panel} className="dialog__panel" role="dialog" aria-modal="true" aria-label={labelledBy ? undefined : title} aria-labelledby={labelledBy} tabIndex={-1}>
-        <button type="button" className="icon-btn dialog__close" onClick={onClose} data-autofocus>
-          <X size={20} aria-hidden />
+        <button type="button" className="round dialog__close" onClick={onClose} data-autofocus>
+          <X size={20} weight="bold" aria-hidden />
           <span className="sr-only">Закрити</span>
         </button>
-        {children}
+        {open ? children : last.current}
       </div>
     </div>,
     document.body,
