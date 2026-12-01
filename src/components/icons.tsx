@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import { Eye, SealCheck, Scales } from "@phosphor-icons/react/dist/ssr";
 
 /**
  * Original icons for the three assessment indicators and the two gold marks.
@@ -15,39 +16,15 @@ function Svg({ size = 24, title, children, ...rest }: P & { children: React.Reac
   );
 }
 
-/** Прозорість: an eye inside open viewfinder corners — information in plain sight. */
-export function IconTransparency(p: P) {
-  return (
-    <Svg {...p}>
-      <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" />
-      <path d="M6.5 12s2-3.5 5.5-3.5 5.5 3.5 5.5 3.5-2 3.5-5.5 3.5S6.5 12 6.5 12Z" />
-      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
-    </Svg>
-  );
+/* Indicator icons: Phosphor duotone, one family with the rest of the interface. */
+export function IconTransparency({ size = 24 }: P) {
+  return <Eye size={size} weight="duotone" aria-hidden />;
 }
-
-/** Стандарти: a news page with a verification tick — checked, accurate reporting. */
-export function IconStandards(p: P) {
-  return (
-    <Svg {...p}>
-      <path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5Z" />
-      <path d="M14 3.5V8h4.5" />
-      <path d="M8.5 11.5h4M8.5 8.5h2.5" />
-      <path d="m9 16 2 2 4-4.5" />
-    </Svg>
-  );
+export function IconStandards({ size = 24 }: P) {
+  return <SealCheck size={size} weight="duotone" aria-hidden />;
 }
-
-/** Етика: balanced scales — responsibility and fairness. */
-export function IconEthics(p: P) {
-  return (
-    <Svg {...p}>
-      <path d="M12 4v16M8.5 20h7" />
-      <path d="M5 7.5h14" />
-      <circle cx="12" cy="5" r="1" />
-      <path d="M5 7.5 2.75 13a2.25 2.25 0 0 0 4.5 0L5 7.5ZM19 7.5 16.75 13a2.25 2.25 0 0 0 4.5 0L19 7.5Z" />
-    </Svg>
-  );
+export function IconEthics({ size = 24 }: P) {
+  return <Scales size={size} weight="duotone" aria-hidden />;
 }
 
 export const INDICATOR_ICON = { transparency: IconTransparency, standards: IconStandards, ethics: IconEthics } as const;

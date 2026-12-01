@@ -63,7 +63,7 @@ export function Dialog({ open, onClose, title, children, variant = "modal", labe
           <X size={20} weight="bold" aria-hidden />
           <span className="sr-only">Закрити</span>
         </button>
-        {open ? children : last.current}
+        <div className="dialog__scroll">{open ? children : last.current}</div>
       </div>
     </div>,
     document.body,

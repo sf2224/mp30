@@ -17,3 +17,4 @@ public/data/
 *.tmp.mjs
 next-env.d.ts
 *.tsbuildinfo
+public/logos-round/

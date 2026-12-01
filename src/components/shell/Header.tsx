@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { List, X, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { LogoMark } from "./LogoMark";
+import { asset } from "@/lib/paths";
 import config from "@data/config.json";
 
 const NAV = [
@@ -58,6 +59,7 @@ export function Header() {
     const ul = nav.current;
     if (!ul) return;
     if (!a) { ul.classList.remove(cls === "ind" ? "has-ind" : "has-hov"); return; }
+    if (cls === "hov") ul.toggleAttribute("data-gold", a.hasAttribute("data-gold"));
     ul.style.setProperty(`--${cls}-x`, `${a.offsetLeft}px`);
     ul.style.setProperty(`--${cls}-w`, `${a.offsetWidth}px`);
     ul.classList.add(cls === "ind" ? "has-ind" : "has-hov");
@@ -83,9 +85,14 @@ export function Header() {
         <div className="top__wrap">
           <span className="top__glass" aria-hidden="true" />
           <div className="hdr">
-            <Link ref={brand} href="/" className="brand" aria-label="Мапа рекомендованих медіа, головна сторінка">
-              <LogoMark height={48} />
-            </Link>
+            <div className="brand-row">
+              <Link ref={brand} href="/" className="brand" aria-label="Мапа рекомендованих медіа, головна сторінка">
+                <LogoMark height={48} />
+              </Link>
+              <span className="brand-row__sep" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="brand-row__eu" src={asset("/brand/eu.svg")!} alt="Фінансується Європейським Союзом" width={259} height={48} />
+            </div>
             <nav className="nav" aria-label="Основна навігація">
               <div ref={nav} className="nav__pill" onPointerLeave={() => place("hov", null)}>
                 <span className="nav__ind" aria-hidden="true" />
@@ -94,10 +101,8 @@ export function Header() {
                 {NAV.map((n) => (
                   <li key={n.label}>
                     {n.external ? (
-                      <a href={n.href} className="nav__link" target="_blank" rel="noopener" onPointerEnter={(e) => place("hov", e.currentTarget)}>
-                        <span className="nav__gold" aria-hidden="true" />
+                      <a href={n.href} className="nav__link nav__link--gold" data-gold="" target="_blank" rel="noopener" onPointerEnter={(e) => place("hov", e.currentTarget)}>
                         {n.label}
-                        <ArrowUpRight size={14} weight="bold" aria-hidden />
                         <span className="sr-only">(відкриється в новій вкладці)</span>
                       </a>
                     ) : (
@@ -121,9 +126,9 @@ export function Header() {
                 {NAV.map((n, i) => (
                   <li key={n.label} style={{ ["--i" as string]: i }}>
                     {n.external ? (
-                      <a href={n.href} target="_blank" rel="noopener">
-                        <span className="nav__gold" aria-hidden="true" />
-                        {n.label} <ArrowUpRight size={16} weight="bold" aria-hidden />
+                      <a href={n.href} className="mnav__gold" target="_blank" rel="noopener">
+                        {n.label}
+                        <span className="sr-only">(відкриється в новій вкладці)</span>
                       </a>
                     ) : (
                       <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>

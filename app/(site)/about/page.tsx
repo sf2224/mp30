@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { WaveMedal } from "@/components/WaveMedal";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/text";
 
-export const metadata: Metadata = { title: "Про проєкт", description: "Мета, історія та процедура відбору Мапи рекомендованих медіа." };
+export const metadata: Metadata = { title: "Про проєкт", description: "Мапа рекомендованих медіа — проєкт Інституту масової інформації: мета, історія та відбір медіа." };
 
 export default function AboutPage() {
   const waves = site.waves.slice().sort((a, b) => a.number - b.number);
@@ -15,14 +15,24 @@ export default function AboutPage() {
       <header className="prose-page__head">
         <h1 className="display">Про проєкт</h1>
         <p className="lead">
-          Мапа рекомендованих медіа робить видимими незалежні та відповідальні українські редакції і допомагає людям знаходити достовірні джерела інформації у своєму регіоні.
+          Мапа рекомендованих медіа — проєкт Інституту масової інформації. На ній зібрані регіональні та загальнонаціональні редакції, які пройшли експертне оцінювання ІМІ. Мапа допомагає знайти надійні джерела новин у своїй громаді й робить помітними незалежні місцеві медіа.
         </p>
+        <div className="prose-page__links">
+          <a className="btn-ink" href={`mailto:${site.config.reportEmail}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {site.config.reportEmail}</a>
+          <a className="btn-line" href={site.config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
+        </div>
       </header>
 
       <section className="prose-section" aria-labelledby="who">
-        <h2 id="who" className="display">Хто створює Мапу</h2>
-        <p>Мапу у 2023 році запустили громадські організації «Інститут масової інформації» та «Детектор медіа». Експерти ІМІ оцінюють онлайн-медіа, експерти «Детектора медіа» — телеканали й радіо. Мапою користуються читачі, громадські організації, міжнародні партнери, рекламодавці та донори.</p>
-        <p className="muted">Формулювання ролей партнерів, донорів і логотипи в новій версії погоджуються з ІМІ перед публікацією.</p>
+        <h2 id="who" className="display">Інститут масової інформації</h2>
+        <p>ІМІ — медійна громадська організація, що працює з 1996 року. Інститут захищає права журналістів, аналізує медіасферу, протидіє пропаганді й дезінформації та документує злочини Росії проти медіа. Партнер організації «Репортери без кордонів», член міжнародної мережі IFEX.</p>
+        <dl className="stats">
+          <div className="stat stat--violet"><dt>Рік заснування ІМІ</dt><dd><span className="stat__big display num">1996</span></dd></div>
+          <div className="stat stat--blue"><dt>Барометр свободи слова</dt><dd><span className="stat__big display num">1998</span><span className="stat__sub">щомісячний моніторинг порушень</span></dd></div>
+          <div className="stat stat--gold"><dt>Білий список ІМІ</dt><dd><span className="stat__big display num">2019</span><span className="stat__sub">оновлюється двічі на рік</span></dd></div>
+          <div className="stat stat--peach"><dt>Регіонів із представниками ІМІ</dt><dd><span className="stat__big display num">20</span><span className="stat__sub">і мережа хабів «Медіабаза»</span></dd></div>
+        </dl>
+        <p>ІМІ запустив Мапу у 2023 році разом із партнером, ГО «Детектор медіа». Аналітики ІМІ оцінюють онлайн-медіа, телеканали й радіо оцінюють експерти партнера. Мапою користуються читачі, громадські організації, міжнародні партнери, рекламодавці та донори.</p>
       </section>
 
       <section className="prose-section" aria-labelledby="history">
@@ -47,9 +57,9 @@ export default function AboutPage() {
       <section className="prose-section" aria-labelledby="how">
         <h2 id="how" className="display">Як відбирають медіа</h2>
         <ol className="steps">
-          <li><strong>Заявка.</strong> Медіа самостійно реєструється на участь, коли ІМІ та «Детектор медіа» публічно оголошують набір.</li>
-          <li><strong>Перевірка на шкідливий контент.</strong> Медіа з таким контентом далі не оцінюють.</li>
-          <li><strong>Експертне оцінювання.</strong> 15 індикаторів у трьох блоках: прозорість, професійні стандарти, журналістська етика. Вибірка охоплює конкретний місяць, у шостій хвилі — жовтень 2026 року.</li>
+          <li><strong>Заявка.</strong> Медіа реєструється на участь, коли ІМІ оголошує набір.</li>
+          <li><strong>Стоп-критерій.</strong> Аналітики перевіряють ресурс на шкідливий контент. Якщо він є, медіа далі не оцінюють.</li>
+          <li><strong>Оцінювання.</strong> 15 індикаторів у трьох блоках: прозорість, професійні стандарти, журналістська етика. Аналітики переглядають матеріали за конкретний місяць, у шостій хвилі це жовтень 2026 року.</li>
           <li><strong>Публікація.</strong> Медіа, які пройшли оцінювання, з'являються на Мапі. Перелік оновлюється з кожною хвилею.</li>
         </ol>
         <p><Link className="link" href="/methodology/">Докладніше про методологію</Link></p>
@@ -66,13 +76,12 @@ export default function AboutPage() {
 
       <section className="prose-section" aria-labelledby="report" id="report">
         <h2 className="display" id="report-h">Повідомити про неточність</h2>
-        <p>Якщо на сторінці медіа неправильне посилання, логотип, назва чи інші дані, напишіть на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>. Вкажіть назву медіа та що саме потрібно виправити. Канал призначений лише для виправлення даних, а не для відгуків про якість медіа.</p>
+        <p>Якщо на сторінці медіа неправильне посилання, логотип, назва чи інші дані, напишіть ІМІ на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>. Вкажіть назву медіа і що саме потрібно виправити.</p>
       </section>
 
       <section className="prose-section" aria-labelledby="limits">
         <h2 id="limits" className="display">Що означає рекомендація</h2>
         <p>Включення до Мапи означає, що медіа в період моніторингу дотримувалося професійних стандартів на рівні, визначеному методологією. Це не гарантує достовірності кожної окремої публікації.</p>
-        <p><a className="link" href={site.config.legacyMapUrl} target="_blank" rel="noopener">Чинна версія Мапи на map.detector.media</a></p>
       </section>
     </article>
   );

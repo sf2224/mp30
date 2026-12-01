@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LinkSimple, Check, Flag } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, LinkSimple, Check, EnvelopeSimple, Newspaper, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
 import { WhiteListMark } from "@/components/icons";
 import type { Assessment, Media, Membership, Region, Wave } from "@/lib/schema";
-import { COVERAGE_LABEL, domainOf, formatDate, formatPeriod, LEVEL_LABEL, MEDIA_TYPE_LABEL, shortPeriod } from "@/lib/text";
+import { domainOf, formatDate, formatPeriod, INDICATOR, LEVEL_LABEL, MEDIA_TYPE_LABEL, plural, shortPeriod } from "@/lib/text";
 import { BASE } from "@/lib/paths";
 import { MediaLogo } from "./MediaLogo";
-import { LevelBar, Metric } from "./Metric";
+import { Gauge, LevelBar } from "./Metric";
+import { INDICATOR_ICON } from "@/components/icons";
 import { WaveHistory } from "./WaveHistory";
 
 export type ProfileData = {
@@ -51,16 +52,17 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
 
   const where = m.coverage === "national" ? "Загальнонаціональне" : region?.name ?? "Регіон уточнюється";
   const TONE = { transparency: "blue", standards: "violet", ethics: "green" } as const;
+  const TypeIcon = { online: Newspaper, tv: Television, radio: Radio, investigative: Detective }[m.mediaType] ?? Newspaper;
+  const published = ctx.waves.filter((w) => w.status !== "planned").sort((x, y) => x.number - y.number);
+  const inWaves = new Set(data.memberships.filter((x) => x.status === "included").map((x) => x.waveId));
+  const years = m.foundedYear ? new Date().getFullYear() - m.foundedYear : null;
+  const tally = a ? { high: a.indicators.filter((x) => x.level === "high").length, medium: a.indicators.filter((x) => x.level === "medium").length, low: a.indicators.filter((x) => x.level === "low").length, total: a.indicators.length } : null;
 
   return (
     <div className={`profile${asPage ? " profile--page" : ""}`}>
       <header className={`pblock pblock--hero pblock--${m.mediaType}`}>
-        <svg className="pblock__rings" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="160 34 40 34 220 34 90 34 200 94" />
-          <circle cx="200" cy="200" r="192" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="0.1 14" />
-        </svg>
         <div className="pblock__hero-top">
-          <span className="pblock__logo"><MediaLogo src={m.logo} name={m.name} size={asPage ? 104 : 88} /></span>
+          <span className="pblock__logo"><MediaLogo src={m.logo} name={m.name} size={asPage ? 112 : 96} /></span>
           <div className="pblock__titles">
             {asPage ? <h1 id={headingId} className="display profile__name">{m.name}</h1> : <h2 id={headingId} className="display profile__name">{m.name}</h2>}
             <ul className="tags tags--light" aria-label="Про медіа">
@@ -74,7 +76,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
           {m.mapStatus === "active" ? (
             <span className="tag tag--wave">
               <span className="tag__n num">{wave.number}</span>
-              На Мапі з хвилею {wave.number}, {shortPeriod(wave.periodLabel)}
+              Хвиля {wave.number}, {shortPeriod(wave.periodLabel)}
             </span>
           ) : null}
           {data.whiteList ? (
@@ -87,7 +89,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
         <div className="profile__actions">
           {m.websiteUrl ? (
             <a className="btn-white" href={m.websiteUrl} target="_blank" rel="noopener nofollow">
-              Перейти на сайт <ArrowUpRight size={18} weight="bold" aria-hidden />
+              {domain ?? "Перейти на сайт"} <ArrowUpRight size={18} weight="bold" aria-hidden />
               <span className="sr-only">(нова вкладка)</span>
             </a>
           ) : null}
@@ -103,59 +105,91 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
         <p className="pblock pblock--notice">Медіа було представлене в попередніх хвилях Мапи рекомендованих медіа, але не входить до актуального переліку</p>
       ) : null}
 
-      <div className="profile__grid">
-        <dl className="pblock pblock--facts">
-          <div><dt>Тип медіа</dt><dd>{MEDIA_TYPE_LABEL[m.mediaType]}</dd></div>
-          <div><dt>Масштаб</dt><dd>{m.coverage ? COVERAGE_LABEL[m.coverage] : "Уточнюється"}</dd></div>
-          <div><dt>Регіон</dt><dd>{region?.name ?? "Не вказано"}</dd></div>
-          {m.foundedYear ? <div><dt>Рік заснування</dt><dd className="num">{m.foundedYear}</dd></div> : null}
-          {domain ? <div className="pblock__wide"><dt>Сайт</dt><dd><a className="link" href={m.websiteUrl!} target="_blank" rel="noopener nofollow">{domain}</a></dd></div> : null}
-        </dl>
-
-        {m.description ? (
-          <div className="pblock pblock--desc">
-            <h3 className="pblock__title display">Про редакцію</h3>
-            {m.description.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
+      <dl className="stats">
+        {m.foundedYear ? (
+          <div className="stat stat--violet">
+            <dt>Рік заснування</dt>
+            <dd><span className="stat__big display num">{m.foundedYear}</span>{years && years > 0 ? <span className="stat__sub">{years} {plural(years, "рік", "роки", "років")} роботи</span> : null}</dd>
           </div>
         ) : null}
-      </div>
+        <div className="stat stat--gold">
+          <dt>Хвилі на Мапі</dt>
+          <dd>
+            <span className="stat__big display num">{inWaves.size}<small>/{published.length}</small></span>
+            <span className="stat__dots" aria-hidden="true">{published.map((w) => <i key={w.id} className={inWaves.has(w.id) ? "is-on" : undefined} />)}</span>
+          </dd>
+        </div>
+        <div className="stat stat--blue">
+          <dt>Тип медіа</dt>
+          <dd><span className="stat__icon"><TypeIcon size={26} weight="duotone" aria-hidden /></span><span className="stat__text">{MEDIA_TYPE_LABEL[m.mediaType]}</span></dd>
+        </div>
+        <div className="stat stat--peach">
+          <dt>{m.coverage === "national" ? "Масштаб" : "Регіон"}</dt>
+          <dd>
+            <span className="stat__icon">{m.coverage === "national" ? <GlobeHemisphereEast size={26} weight="duotone" aria-hidden /> : <MapPin size={26} weight="duotone" aria-hidden />}</span>
+            <span className="stat__text">{m.coverage === "national" ? "Уся Україна" : region?.name ?? "Не вказано"}</span>
+          </dd>
+        </div>
+      </dl>
+
+      {m.description ? (
+        <div className="pblock pblock--desc">
+          <h3 className="pblock__title display">Про редакцію</h3>
+          {m.description.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+      ) : null}
 
       <section className="pblock pblock--plain" aria-labelledby={`${headingId}-a`}>
         <div className="pblock__head">
           <h3 id={`${headingId}-a`} className="pblock__title display">Результати оцінювання</h3>
           {isDemoAssessment ? <p className="demo-tag">Демонстраційні дані</p> : null}
         </div>
-        {a ? (
-          <div className="assess">
-            {(["transparency", "standards", "ethics"] as const).map((k) => {
-              const items = a.indicators.filter((x) => x.group === k);
-              return (
-                <div key={k} className={`assess__block assess__block--${TONE[k]}`}>
-                  <Metric k={k} level={a[k]} full />
-                  {items.length ? (
-                    <ul className="assess__list">
-                      {items.map((x) => (
-                        <li key={x.key}>
-                          <span>{x.label}</span>
-                          <span className="assess__lvl"><LevelBar level={x.level} />{LEVEL_LABEL[x.level]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <>
-            <div className="assess">
-              {(["transparency", "standards", "ethics"] as const).map((k) => (
-                <div key={k} className={`assess__block assess__block--${TONE[k]}`}><Metric k={k} level="not_assessed" full /></div>
-              ))}
+        {tally && tally.total ? (
+          <div className="tally">
+            <p className="tally__head">
+              <span className="tally__big display num">{tally.high}<small>/{tally.total}</small></span>
+              <span>{plural(tally.total, "індикатор", "індикатори", "індикаторів")} на високому рівні</span>
+            </p>
+            <div className="tally__bar" aria-hidden="true">
+              {(["high", "medium", "low"] as const).map((k) => tally[k] ? <span key={k} className={`tally__seg tally__seg--${k}`} style={{ flexGrow: tally[k] }} /> : null)}
             </div>
-            <p className="assess__note">Деталізовані результати за показниками ще не імпортовані. Включення до Мапи означає, що медіа пройшло експертне оцінювання за методологією{method ? ` ${method.version}` : ""}.</p>
-          </>
-        )}
+            <ul className="tally__legend">
+              <li><i className="tally__dot tally__dot--high" />Високий <b className="num">{tally.high}</b></li>
+              <li><i className="tally__dot tally__dot--medium" />Середній <b className="num">{tally.medium}</b></li>
+              <li><i className="tally__dot tally__dot--low" />Низький <b className="num">{tally.low}</b></li>
+            </ul>
+          </div>
+        ) : null}
+        <div className="assess">
+          {(["transparency", "standards", "ethics"] as const).map((k) => {
+            const items = a ? a.indicators.filter((x) => x.group === k) : [];
+            const level = a ? a[k] : "not_assessed";
+            const Icon = INDICATOR_ICON[k];
+            return (
+              <div key={k} className={`assess__block assess__block--${TONE[k]}`}>
+                <div className="assess__top">
+                  <Gauge level={level} size={96}><Icon size={36} /></Gauge>
+                  <div className="assess__titles">
+                    <p className="assess__name display">{INDICATOR[k].full}</p>
+                    <p className={`assess__pill assess__pill--${level}`}>{LEVEL_LABEL[level]}</p>
+                  </div>
+                </div>
+                <span className="sr-only">{`${INDICATOR[k].full}: ${LEVEL_LABEL[level]}`}</span>
+                {items.length ? (
+                  <ul className="assess__list">
+                    {items.map((x) => (
+                      <li key={x.key}>
+                        <span className="assess__label">{x.label}</span>
+                        <span className="assess__lvl"><LevelBar level={x.level} /><span>{LEVEL_LABEL[x.level]}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+        {!a ? <p className="assess__note">Деталізовані результати за показниками ще не імпортовані. Включення до Мапи означає, що медіа пройшло експертне оцінювання ІМІ за методологією{method ? ` ${method.version}` : ""}.</p> : null}
       </section>
 
       <WaveHistory waves={ctx.waves} memberships={data.memberships} currentWaveId={ctx.currentWaveId} demo={ctx.demo} />
@@ -180,12 +214,11 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
           <dl className="minifacts">
             <div><dt>Хвиля</dt><dd>{(assessedWave ?? wave).title}, {(assessedWave ?? wave).periodLabel}</dd></div>
             <div><dt>Період оцінювання</dt><dd>{formatPeriod((assessedWave ?? wave).periodStart, (assessedWave ?? wave).periodEnd) ?? "Уточнюється"}</dd></div>
-            <div><dt>Версія методології</dt><dd>{method ? <a className="link" href={method.sourceUrl} target="_blank" rel="noopener">{method.version}</a> : "Уточнюється"}</dd></div>
-            <div><dt>Джерело</dt><dd>Експертний моніторинг ІМІ та «Детектора медіа»</dd></div>
+            <div><dt>Методологія</dt><dd>{method ? <a className="link" href={method.sourceUrl} target="_blank" rel="noopener">ІМІ, {method.version}</a> : "Уточнюється"}</dd></div>
             <div><dt>Профіль оновлено</dt><dd>{formatDate(m.updatedAt)}</dd></div>
           </dl>
           <a className="btn-line btn-line--sm" href={`mailto:${ctx.reportEmail}?subject=${encodeURIComponent("Неточність у профілі: " + m.name)}&body=${encodeURIComponent(url + "\n\n")}`}>
-            <Flag size={16} weight="bold" aria-hidden /> Повідомити про неточність
+            <EnvelopeSimple size={16} weight="bold" aria-hidden /> Повідомити про неточність
           </a>
         </section>
       </div>

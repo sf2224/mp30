@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Конфіденційність" };
 
@@ -14,8 +15,8 @@ export default function PrivacyPage() {
         <p>Лише публічну інформацію про редакції: назву, тип, регіон, населений пункт, сайт і сторінки в соцмережах. Точні адреси редакцій, приватні контакти та службові нотатки аналітиків не публікуються, щоб не наражати журналістів на небезпеку.</p>
       </section>
       <section className="prose-section">
-        <h2 className="display">Пілотна версія</h2>
-        <p>Текст політики конфіденційності для запуску погоджується з ІМІ.</p>
+        <h2 className="display">Контакти</h2>
+        <p>Сайт веде Інститут масової інформації. Питання щодо даних на сайті надсилайте на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>.</p>
       </section>
     </article>
   );

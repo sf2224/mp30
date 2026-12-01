@@ -14,7 +14,7 @@ export default function AccessibilityPage() {
         <h2 className="display">Що вже передбачено</h2>
         <ul className="bullets">
           <li>Кожну область можна обрати клавіатурою (Tab, Enter) або зі списку областей під мапою.</li>
-          <li>Колір області доповнено числом у підказці та в списку, а рівні показників — текстом і шкалою з трьох поділок.</li>
+          <li>Колір області доповнено числом у підказці та в списку, а рівні показників підписані текстом поруч із кільцевою шкалою.</li>
           <li>Діалоги утримують фокус, закриваються клавішею Escape і повертають фокус туди, звідки їх відкрили.</li>
           <li>Анімація вимикається, якщо в системі ввімкнено зменшення руху.</li>
           <li>Текст масштабується без втрати змісту, сторінки працюють від 320 px завширшки.</li>
@@ -22,7 +22,7 @@ export default function AccessibilityPage() {
       </section>
       <section className="prose-section">
         <h2 className="display">Зворотний зв'язок</h2>
-        <p>Якщо щось не працює, напишіть на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>.</p>
+        <p>Якщо щось не працює, напишіть Інституту масової інформації на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>.</p>
       </section>
     </article>
   );

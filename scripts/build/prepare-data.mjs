@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { MediaSchema, RegionSchema, WavesFileSchema, MembershipSchema, AssessmentSchema, WhiteListFileSchema } from "../../src/lib/schema.ts";
 import { z } from "zod";
+import { roundLogos } from "./round-logos.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const DEMO = process.env.DEMO === "1";
@@ -60,7 +61,8 @@ const current = wavesFile.currentWaveId;
 const assessmentOf = new Map(approved.filter((a) => a.waveId === current).map((a) => [a.mediaId, a]));
 const wlByMedia = new Map(whitelist.media.filter((w) => w.mapMediaId).map((w) => [w.mapMediaId, w]));
 const PUBLIC_FIELDS = ["id", "slug", "name", "alternativeNames", "description", "websiteUrl", "logo", "cover", "mediaType", "coverage", "primaryRegionId", "locality", "foundedYear", "editorialPolicyUrl", "ownershipInfoUrl", "contactsUrl", "advertisingPolicyUrl", "correctionsPolicyUrl", "publicSocialLinks", "sourceAddedAt", "updatedAt", "mapStatus"];
-const pick = (m) => Object.fromEntries(PUBLIC_FIELDS.map((k) => [k, m[k]]));
+const round = await roundLogos(ROOT, pub.map((m) => m.logo));
+const pick = (m) => ({ ...Object.fromEntries(PUBLIC_FIELDS.map((k) => [k, m[k]])), logo: m.logo ? round.get(m.logo) ?? m.logo : null });
 
 const site = {
   generatedAt: new Date().toISOString(),

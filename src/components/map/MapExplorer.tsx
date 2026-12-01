@@ -182,7 +182,7 @@ export function MapExplorer(props: {
       ["Назва", "Тип", "Масштаб", "Область", "Населений пункт", "Сайт", "Білий список ІМІ"].map(esc).join(","),
       ...results.map((m) => [m.name, MEDIA_TYPE_LABEL[m.type], m.coverage === "national" ? "Загальнонаціональне" : "Регіональне", m.region ? regionName.get(m.region)?.name : "", m.locality, m.site, m.wl ? "так" : ""].map(esc).join(",")),
       "",
-      esc(`Мапа рекомендованих медіа ІМІ та «Детектора медіа». Хвиля ${props.waveNumber}, ${props.waveLabel}. Вибірку сформовано ${new Date().toLocaleDateString("uk-UA")}. Джерело: ${window.location.href}`),
+      esc(`Мапа рекомендованих медіа, Інститут масової інформації. Хвиля ${props.waveNumber}, ${props.waveLabel}. Вибірку сформовано ${new Date().toLocaleDateString("uk-UA")}. Джерело: ${window.location.href}`),
     ];
     const blob = new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");

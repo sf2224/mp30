@@ -4,12 +4,12 @@
  "imiUrl": "https://imi.org.ua/",
  "detectorUrl": "https://detector.media/",
  "legacyMapUrl": "https://map.detector.media/",
- "reportEmail": "report@map.detector.media",
+ "reportEmail": "info@imi.org.ua",
  "copyrightYear": 2027,
  "applications": {
   "open": false,
   "url": null,
-  "note": "Наступну хвилю моніторингу заплановано на весну 2027 року. Про набір ІМІ та «Детектор медіа» оголошують публічно."
+  "note": "Наступну хвилю моніторингу заплановано на весну 2027 року. Про початок набору ІМІ повідомить на imi.org.ua."
  },
  "onlineStandardsThreshold": 85,
  "whiteListThreshold": 95,

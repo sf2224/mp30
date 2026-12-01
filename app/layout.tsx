@@ -6,7 +6,7 @@ import { asset } from "@/lib/paths";
 
 export const metadata: Metadata = {
   title: { default: "Мапа рекомендованих медіа — ІМІ", template: "%s — Мапа рекомендованих медіа" },
-  description: "Якісні регіональні та загальнонаціональні медіа України за результатами експертного моніторингу Інституту масової інформації та «Детектора медіа».",
+  description: "Якісні регіональні та загальнонаціональні медіа України за результатами експертного моніторингу Інституту масової інформації.",
   // Pilot build: keep it out of search engines until IMI approves the launch
   robots: { index: false, follow: false },
   icons: { icon: asset("/brand/imi.svg")! },

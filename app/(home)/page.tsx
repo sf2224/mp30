@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { UkraineGeometry } from "@/components/map/UkraineGeometry";
 import { RingLayers } from "@/components/map/RingLayers";
-import { WhiteListMark } from "@/components/icons";
 import { site, stats } from "@/lib/site";
 import { fmt, plural } from "@/lib/text";
 
@@ -43,13 +42,18 @@ export default function Home() {
 
         <a href={site.config.whiteListUrl} className="duo__pill duo__pill--white" target="_blank" rel="noopener">
           <span className="duo__visual duo__visual--white" aria-hidden="true">
-            <span className="duo__seal" data-motion>
-              <svg className="duo__seal-rings" viewBox="0 0 600 600">
-                <circle cx="300" cy="300" r="220" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="190 40 50 40 300 40 120 40 360 202" />
-                <circle cx="300" cy="300" r="286" fill="none" stroke="currentColor" strokeOpacity=".6" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 16" />
-              </svg>
-              <span className="duo__seal-mark"><WhiteListMark size={240} /></span>
-            </span>
+            <svg className="duo__imi" viewBox="0 0 502.3 502.3" role="presentation">
+              <defs>
+                <mask id="imi-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="502.3" height="502.3">
+                  <rect width="502.3" height="502.3" rx="98.3" fill="#fff" />
+                  <path d="M330.4,201.9h64.4v207.7h-60.2v-132.7l-82.8,101.5h-3l-82.8-101.5v132.7h-58.5v-207.7h66.2l78,99.7,78.6-99.7h.1Z" fill="#000" />
+                  <circle cx="140.7" cy="126" r="33.2" fill="#000" />
+                  <circle cx="251" cy="125.95" r="33.2" fill="#000" />
+                  <circle cx="361.5" cy="126" r="33.2" fill="#000" />
+                </mask>
+              </defs>
+              <rect width="502.3" height="502.3" rx="98.3" fill="#fff" mask="url(#imi-cut)" />
+            </svg>
           </span>
           <span className="duo__body">
             <span className="duo__title display">Білий список ІМІ</span>
