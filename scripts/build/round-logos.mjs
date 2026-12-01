@@ -68,8 +68,8 @@ export async function analyse(src) {
   return { mode: "fit", meta, bg, cx: cx * k, cy: cy * k, dmax: dmax * k, disc };
 }
 
-async function roundOne(src, out, depth = 0) {
-  const r = await analyse(src);
+async function roundOne(src, out, depth = 0, forceCover = false) {
+  const r = forceCover ? { mode: "cover" } : await analyse(src);
   if (r.mode === "tile" && depth === 0) {
     const m = Math.round(Math.min(r.meta.width, r.meta.height) * 0.1);
     const inner = await sharp(src).extract({ left: m, top: m, width: r.meta.width - 2 * m, height: r.meta.height - 2 * m }).png().toBuffer();
@@ -102,7 +102,8 @@ export async function roundLogos(root, logos) {
       const h = createHash("sha1").update(VERSION).update(await readFile(src)).digest("hex").slice(0, 8);
       const name = basename(p).replace(/\.\w+$/, "") + "-" + h + ".webp";
       const out = join(outDir, name);
-      if (!(await stat(out).catch(() => null))) await roundOne(src, out);
+      // files named *-cover.* are already framed by hand: fill the circle with them as they are
+      if (!(await stat(out).catch(() => null))) await roundOne(src, out, 0, /-cover\.\w+$/.test(p));
       map.set(p, "/logos-round/" + name);
     } catch (e) {
       console.warn("round-logos: kept original for", p, e.message);
