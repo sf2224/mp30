@@ -1,74 +1,94 @@
-// Prepares each media logo for a circular frame, so no white fields show around it.
-// The logo's own background colour fills the whole circle; the mark is trimmed and scaled to sit
-// inside the circle with its corners clear. Full-bleed artwork (photos, patterns) fills the circle.
-// Output: public/logos-round/<name>.webp (generated, gitignored). Returns Map<srcPath, outPath>.
+// Prepares each media logo for a circular frame, starting from the original file every time.
+// 1. Find the logo's own background colour from its border (transparent logos get white, or dark if the mark is white).
+// 2. Find every pixel of the mark itself and its farthest point from the mark's centre.
+// 3. Scale the original so that farthest point sits just inside the circle, on a circle filled with that background:
+//    nothing of the mark is cut, and there are no white fields around it.
+//    Round logos (a disc with a mark inside) are scaled to fill the circle edge to edge.
+//    Photos and patterned artwork without a plain background fill the circle (cover).
+// Output: public/logos-round/<name>-<hash>.webp (generated, gitignored). Returns Map<srcPath, outPath>.
 import sharp from "sharp";
-import { mkdir, readdir, stat } from "node:fs/promises";
+import { mkdir, stat, readFile } from "node:fs/promises";
 import { join, basename } from "node:path";
+import { createHash } from "node:crypto";
 
 const SIZE = 256;
+const VERSION = "v5";
+const A = 320; // analysis size
 
-function borderStats(data, w, h, ch) {
-  const px = [];
-  const at = (x, y) => { const i = (y * w + x) * ch; return [data[i], data[i + 1], data[i + 2], ch === 4 ? data[i + 3] : 255]; };
-  for (let x = 0; x < w; x++) { px.push(at(x, 0), at(x, h - 1)); }
-  for (let y = 1; y < h - 1; y++) { px.push(at(0, y), at(w - 1, y)); }
-  const med = [0, 1, 2, 3].map((k) => { const v = px.map((p) => p[k]).sort((a, b) => a - b); return v[v.length >> 1]; });
-  const clear = px.filter((p) => p[3] < 40).length / px.length;
-  const close = px.filter((p) => Math.abs(p[0] - med[0]) + Math.abs(p[1] - med[1]) + Math.abs(p[2] - med[2]) < 36 && Math.abs(p[3] - med[3]) < 40).length;
-  return { med, share: close / px.length, clear };
-}
+const hex = ([r, g, b]) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 
-const hex = ([r, g, b]) => "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+export async function analyse(src) {
+  const meta = await sharp(src).metadata();
+  const { data, info } = await sharp(src).ensureAlpha().resize(A, A, { fit: "inside" }).raw().toBuffer({ resolveWithObject: true });
+  const w = info.width, h = info.height;
+  const at = (x, y) => { const i = (y * w + x) * 4; return [data[i], data[i + 1], data[i + 2], data[i + 3]]; };
+  const border = [];
+  for (let x = 0; x < w; x++) border.push(at(x, 0), at(x, h - 1));
+  for (let y = 1; y < h - 1; y++) border.push(at(0, y), at(w - 1, y));
+  const clearShare = border.filter((p) => p[3] < 40).length / border.length;
 
-async function meanLuma(img) {
-  const { data, info } = await img.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  let s = 0, n = 0;
-  for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 128) { s += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]; n++; }
-  return n ? s / n / 255 : 0.5;
-}
-
-async function roundOne(src, out) {
-  const base = sharp(src).ensureAlpha();
-  const { data, info } = await base.clone().raw().toBuffer({ resolveWithObject: true });
-  const outer = borderStats(data, info.width, info.height, 4);
-
-  let bg, fit = "contain", trimmed;
-  if (outer.clear >= 0.5) {
-    // transparent background: trim transparency, pick a backdrop that contrasts with the mark
-    trimmed = sharp(await base.clone().trim({ threshold: 1 }).png().toBuffer());
-    bg = (await meanLuma(trimmed)) > 0.72 ? "#222222" : "#ffffff";
-  } else if (outer.share >= 0.3) {
-    // uniform background: trim it away; if what's left is a solid tile, its colour becomes the backdrop
-    bg = hex(outer.med);
-    trimmed = sharp(await base.clone().flatten({ background: bg }).trim({ background: bg, threshold: 18 }).png().toBuffer());
-    const t = await trimmed.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const inner = borderStats(t.data, t.info.width, t.info.height, 4);
-    if (inner.share >= 0.7) {
-      bg = hex(inner.med);
-      // shave the tile's own rim so its rounded corners don't show inside the circle
-      const m = Math.round(Math.min(t.info.width, t.info.height) * 0.04);
-      if (t.info.width > 4 * m && t.info.height > 4 * m) trimmed = sharp(await trimmed.clone().extract({ left: m, top: m, width: t.info.width - 2 * m, height: t.info.height - 2 * m }).png().toBuffer());
-    }
+  let bg, transparent = false;
+  if (clearShare >= 0.5) {
+    transparent = true;
+    // white parts of the mark would vanish on white: if there are more light than dark pixels, use a dark circle
+    let light = 0, dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 128) { const l = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255; if (l > 0.86) light++; else if (l < 0.35) dark++; }
+    bg = light > dark && light > 0 ? [34, 34, 34] : [255, 255, 255];
   } else {
-    fit = "cover";
+    const med = [0, 1, 2].map((k) => { const v = border.map((p) => p[k]).sort((a, b) => a - b); return v[v.length >> 1]; });
+    const near = border.filter((p) => Math.abs(p[0] - med[0]) + Math.abs(p[1] - med[1]) + Math.abs(p[2] - med[2]) < 48).length / border.length;
+    if (near < 0.45) return { mode: "cover", meta };
+    bg = med;
   }
 
-  if (fit === "cover") {
-    await sharp(src).resize(SIZE, SIZE, { fit: "cover", position: "centre" }).flatten({ background: "#ffffff" }).webp({ quality: 86 }).toFile(out);
+  const isMark = (x, y) => {
+    const [r, g, b, a] = at(x, y);
+    if (transparent) return a > 60;
+    if (a < 60) return false;
+    return Math.abs(r - bg[0]) + Math.abs(g - bg[1]) + Math.abs(b - bg[2]) > 54;
+  };
+  const rows = new Array(h).fill(0), cols = new Array(w).fill(0), pts = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (isMark(x, y)) { rows[y]++; cols[x]++; pts.push(x, y); }
+  if (pts.length < 20) return { mode: "cover", meta };
+  const first = (arr) => arr.findIndex((v) => v >= 2);
+  const last = (arr) => arr.length - 1 - [...arr].reverse().findIndex((v) => v >= 2);
+  const x0 = first(cols), x1 = last(cols), y0 = first(rows), y1 = last(rows);
+  const cx = (x0 + x1 + 1) / 2, cy = (y0 + y1 + 1) / 2;
+  const ds = [];
+  for (let i = 0; i < pts.length; i += 2) ds.push(Math.hypot(pts[i] + 0.5 - cx, pts[i + 1] + 0.5 - cy));
+  ds.sort((a, b) => a - b);
+  const dmax = ds[Math.floor(ds.length * 0.998)] + 0.5;
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  const fill = pts.length / 2 / (bw * bh);
+  const cornerEmpty = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].every(([x, y]) => !isMark(x, y));
+  const disc = Math.abs(bw / bh - 1) < 0.06 && fill > 0.68 && fill < 0.86 && cornerEmpty;
+  // A tile (a rounded square that fills the picture): take its inside, where its own colour is the background
+  if (bw / w > 0.9 && bh / h > 0.9 && fill > 0.85) return { mode: "tile", meta };
+  const k = meta.width / w; // analysis px -> original px
+  return { mode: "fit", meta, bg, cx: cx * k, cy: cy * k, dmax: dmax * k, disc };
+}
+
+async function roundOne(src, out, depth = 0) {
+  const r = await analyse(src);
+  if (r.mode === "tile" && depth === 0) {
+    const m = Math.round(Math.min(r.meta.width, r.meta.height) * 0.1);
+    const inner = await sharp(src).extract({ left: m, top: m, width: r.meta.width - 2 * m, height: r.meta.height - 2 * m }).png().toBuffer();
+    return roundOne(inner, out, 1);
+  }
+  if (r.mode === "tile") r.mode = "cover";
+  if (r.mode === "cover") {
+    await sharp(src).flatten({ background: "#ffffff" }).resize(SIZE, SIZE, { fit: "cover", position: "centre" }).webp({ quality: 88 }).toFile(out);
     return;
   }
-  const meta = await trimmed.metadata();
-  const w = meta.width || 1, h = meta.height || 1;
-  // largest size whose corners stay inside the circle (radius 0.43 * SIZE), capped so thin marks don't touch the rim
-  const k = Math.min((0.86 * SIZE) / Math.hypot(w, h), (0.8 * SIZE) / w, (0.8 * SIZE) / h);
-  const rw = Math.max(1, Math.round(w * k)), rh = Math.max(1, Math.round(h * k));
-  const mark = await trimmed.resize(rw, rh).png().toBuffer();
-  await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: bg } })
-    .composite([{ input: mark, left: Math.round((SIZE - rw) / 2), top: Math.round((SIZE - rh) / 2) }])
-    .flatten({ background: bg })
-    .webp({ quality: 88 })
-    .toFile(out);
+  const target = r.disc ? SIZE * 0.505 : SIZE * 0.43;
+  const k = target / r.dmax;
+  const W = Math.max(1, Math.round(r.meta.width * k)), H = Math.max(1, Math.round(r.meta.height * k));
+  const bg = hex(r.bg);
+  const scaled = await sharp(src).flatten({ background: bg }).resize(W, H, { kernel: "lanczos3" }).png().toBuffer();
+  const C = Math.max(W, H) + SIZE * 2;
+  const left = Math.round(C / 2 - r.cx * k), top = Math.round(C / 2 - r.cy * k);
+  const big = await sharp({ create: { width: C, height: C, channels: 3, background: bg } }).composite([{ input: scaled, left, top }]).png().toBuffer();
+  await sharp(big).extract({ left: Math.round((C - SIZE) / 2), top: Math.round((C - SIZE) / 2), width: SIZE, height: SIZE }).webp({ quality: 90 }).toFile(out);
 }
 
 export async function roundLogos(root, logos) {
@@ -78,11 +98,11 @@ export async function roundLogos(root, logos) {
   for (const p of logos) {
     if (!p || !p.startsWith("/logos/")) continue;
     const src = join(root, "public", p);
-    const name = basename(p).replace(/\.\w+$/, "") + ".webp";
-    const out = join(outDir, name);
     try {
-      const [a, b] = await Promise.all([stat(src), stat(out).catch(() => null)]);
-      if (!b || b.mtimeMs < a.mtimeMs) await roundOne(src, out);
+      const h = createHash("sha1").update(VERSION).update(await readFile(src)).digest("hex").slice(0, 8);
+      const name = basename(p).replace(/\.\w+$/, "") + "-" + h + ".webp";
+      const out = join(outDir, name);
+      if (!(await stat(out).catch(() => null))) await roundOne(src, out);
       map.set(p, "/logos-round/" + name);
     } catch (e) {
       console.warn("round-logos: kept original for", p, e.message);
