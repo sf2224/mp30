@@ -6,8 +6,8 @@ import { site, stats } from "@/lib/site";
 import { WhiteListMark } from "@/components/icons";
 import { fmt, plural } from "@/lib/text";
 
-/** Four-pointed sparkles around the IMI mark: x %, y %, size px, delay s */
-const SPARKS: [number, number, number, number][] = [[18, 22, 40, 0.0], [80, 16, 26, 0.6], [86, 62, 48, 1.2], [12, 70, 24, 1.8], [66, 88, 31, 0.9], [30, 92, 19, 2.4], [73, 30, 17, 2.0], [24, 48, 14, 1.5], [92, 40, 19, 0.3], [50, 6, 22, 2.7], [71, 26, 36, 0.45]];
+/** Sparkles on a ring around the IMI mark: cos, sin, edge factor of the square, distance (0..1 of the free ring), size px, delay s */
+const SPARKS: [number, number, number, number, number, number][] = [[-0.866, -0.5, 1.1547, 0.55, 34, 0.0], [-0.2588, -0.9659, 1.0353, 0.85, 22, 3.1], [0.4695, -0.8829, 1.1326, 0.35, 40, 1.4], [0.9397, -0.342, 1.0642, 0.9, 20, 5.0], [0.9511, 0.309, 1.0515, 0.5, 30, 2.2], [0.5736, 0.8192, 1.2208, 0.8, 24, 6.1], [-0.1736, 0.9848, 1.0154, 0.4, 36, 0.7], [-0.766, 0.6428, 1.3054, 0.95, 18, 4.3], [-0.9962, -0.0872, 1.0038, 0.45, 28, 3.7], [-0.7431, -0.6691, 1.3456, 0.75, 24, 5.6]];
 
 /** Home: two large pills, nothing else. Each pill is one link. */
 export default function Home() {
@@ -47,8 +47,8 @@ export default function Home() {
         <a href={site.config.whiteListUrl} className="duo__pill duo__pill--white" target="_blank" rel="noopener">
           <span className="duo__visual duo__visual--white" aria-hidden="true">
             <span className="sparkles" data-motion>
-              {SPARKS.map(([x, y, s, d], i) => (
-                <i key={i} className="sparkle" style={{ left: `${x}%`, top: `${y}%`, ["--s" as string]: `${s}px`, ["--d" as string]: `${d}s` }}>
+              {SPARKS.map(([c, sn, f, t, size, d], i) => (
+                <i key={i} className="sparkle" style={{ ["--c" as string]: c, ["--sn" as string]: sn, ["--f" as string]: f, ["--t" as string]: t, ["--s" as string]: `${size}px`, ["--d" as string]: `${d}s` }}>
                   <svg viewBox="0 0 24 24"><path d="M12 0C12.7 7.6 16.4 11.3 24 12 16.4 12.7 12.7 16.4 12 24 11.3 16.4 7.6 12.7 0 12 7.6 11.3 11.3 7.6 12 0Z" /></svg>
                 </i>
               ))}
