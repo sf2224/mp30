@@ -12,6 +12,8 @@ img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+/* Containers that only receive focus from script never show a ring */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 ::selection { background: var(--accent-tint-2); }
 .num { font-variant-numeric: tabular-nums; }
 .display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }

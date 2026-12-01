@@ -18,7 +18,7 @@ export default function Home() {
     .join("");
 
   return (
-    <div className="home">
+    <div className="home home--full">
       <h1 className="sr-only">Мапа рекомендованих медіа та Білий список ІМІ</h1>
       <style>{css}</style>
       <div className="duo">
