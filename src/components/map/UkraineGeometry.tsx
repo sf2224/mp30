@@ -16,8 +16,23 @@ const ORDER = new Map(
  */
 export function UkraineGeometry({ idPrefix = "r", interactive = true }: { idPrefix?: string; interactive?: boolean }) {
   const s = geo.style;
+  const outlineId = `${idPrefix}-outline`;
   return (
+    <>
+    {/* White glow under the country: rings fade out as they pass beneath the map.
+        Its own layer, painted once; the outline geometry is shared through <use>. */}
+    <svg className="ua-map__halo" viewBox={geo.viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <filter id={`${idPrefix}-halo`} x="-30%" y="-40%" width="160%" height="180%">
+        <feMorphology operator="dilate" radius="10" />
+        <feGaussianBlur stdDeviation="30" />
+      </filter>
+      <use href={`#${outlineId}`} fill="#fff" filter={`url(#${idPrefix}-halo)`} />
+      <use href={`#${outlineId}`} fill="#fff" stroke="#fff" strokeWidth="8" strokeLinejoin="round" />
+    </svg>
     <svg className="ua-map__svg" viewBox={geo.viewBox} preserveAspectRatio="xMidYMid meet" role={interactive ? "group" : undefined} aria-label={interactive ? "Мапа областей України" : undefined} aria-hidden={interactive ? undefined : true}>
+      <defs>
+        <path id={outlineId} d={geo.outline} pathLength={1} />
+      </defs>
       <g className="ua-map__regions">
         {geo.regions.map((r) => (
           <path
@@ -36,8 +51,9 @@ export function UkraineGeometry({ idPrefix = "r", interactive = true }: { idPref
           />
         ))}
       </g>
-      <path className="ua-map__outline" d={geo.outline} pathLength={1} fill="none" stroke={s.outlineStroke} strokeWidth={s.outlineStrokeWidth} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" />
+      <use className="ua-map__outline" href={`#${outlineId}`} fill="none" stroke={s.outlineStroke} strokeWidth={s.outlineStrokeWidth} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" />
     </svg>
+    </>
   );
 }
 

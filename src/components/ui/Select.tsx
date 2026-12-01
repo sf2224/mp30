@@ -77,7 +77,8 @@ export function Select({ label, value, options, onChange, hideLabel = false, cla
         <CaretDown size={16} aria-hidden className="select__caret" />
       </button>
       {open ? (
-        <ul ref={list} id={`${id}-lb`} role="listbox" aria-labelledby={`${id}-l`} className="select__list scroll-y" tabIndex={-1}>
+        <div className="select__pop">
+        <ul ref={list} id={`${id}-lb`} role="listbox" aria-labelledby={`${id}-l`} className="select__list" tabIndex={-1}>
           {options.map((o, i) => (
             <li
               key={o.value}
@@ -96,6 +97,7 @@ export function Select({ label, value, options, onChange, hideLabel = false, cla
             </li>
           ))}
         </ul>
+        </div>
       ) : null}
     </div>
   );

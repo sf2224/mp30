@@ -6,14 +6,17 @@
  * Motion pauses off-screen (data-paused) and is off with reduced motion.
  */
 export function RingLayers() {
+  const vb = "-220 -380 1440 1440";
   return (
     <div className="ua-rings" aria-hidden="true">
-      <svg className="ua-rings__layer ua-rings__layer--a" viewBox="-40 -200 1080 1080">
-        <circle cx="500" cy="340" r="300" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="280 56 72 56 420 56 140 56 560 189" />
-        <circle cx="500" cy="340" r="520" fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="0.1 18.05" />
+      <svg className="ua-rings__layer ua-rings__layer--a" viewBox={vb}>
+        <circle cx="500" cy="340" r="360" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="300 60 80 60 480 60 160 60 640 362" />
       </svg>
-      <svg className="ua-rings__layer ua-rings__layer--b" viewBox="-40 -200 1080 1080">
-        <circle cx="500" cy="340" r="410" fill="none" stroke="currentColor" strokeOpacity=".8" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="460 70 120 70 640 90 300 90 620 116" />
+      <svg className="ua-rings__layer ua-rings__layer--b" viewBox={vb}>
+        <circle cx="500" cy="340" r="520" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="520 80 140 80 760 100 380 100 900 207" />
+      </svg>
+      <svg className="ua-rings__layer ua-rings__layer--c" viewBox={vb}>
+        <circle cx="500" cy="340" r="690" fill="none" stroke="currentColor" strokeOpacity=".75" strokeWidth="3" strokeLinecap="round" strokeDasharray="700 110 180 110 1000 120 460 120 1100 535" />
       </svg>
     </div>
   );
