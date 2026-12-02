@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LinkSimple, Check, EnvelopeSimple, Laptop, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, LinkSimple, Check, Laptop, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
 import { WhiteListMark } from "@/components/icons";
 import type { Assessment, Media, Membership, Region, Wave } from "@/lib/schema";
 import { domainOf, formatDate, formatPeriod, INDICATOR, LEVEL_LABEL, MEDIA_TYPE_LABEL, plural, shortPeriod } from "@/lib/text";
 import { BASE } from "@/lib/paths";
 import { MediaLogo } from "./MediaLogo";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Gauge, LevelBar } from "./Metric";
 import { INDICATOR_ICON } from "@/components/icons";
 import { WaveHistory } from "./WaveHistory";
@@ -217,9 +218,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
             <div><dt>Методологія</dt><dd>{method ? <a className="link" href={method.sourceUrl} target="_blank" rel="noopener">ІМІ, {method.version}</a> : "Уточнюється"}</dd></div>
             <div><dt>Профіль оновлено</dt><dd>{formatDate(m.updatedAt)}</dd></div>
           </dl>
-          <a className="btn-line btn-line--sm" href={`mailto:${ctx.reportEmail}?subject=${encodeURIComponent("Неточність у профілі: " + m.name)}&body=${encodeURIComponent(url + "\n\n")}`}>
-            <EnvelopeSimple size={16} weight="bold" aria-hidden /> Повідомити про неточність
-          </a>
+          <CopyEmail className="btn-line btn-line--sm" email={ctx.reportEmail} label="Повідомити про неточність" />
         </section>
       </div>
     </div>

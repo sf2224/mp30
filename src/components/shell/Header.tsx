@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import config from "@data/config.json";
 import { LogoMark } from "./LogoMark";
 import { asset } from "@/lib/paths";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 const NAV: { href: string; label: string; external?: boolean }[] = [
   { href: "/map/", label: "Мапа" },
@@ -165,7 +166,7 @@ export function Header() {
               <a className="mmenu__wl" href={config.whiteListUrl} target="_blank" rel="noopener">Білий список ІМІ <ArrowUpRight size={16} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
               <a className="btn-glass" href={config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
             </div>
-            <a className="mmenu__mail" href={`mailto:${config.reportEmail}`}><EnvelopeSimple size={18} weight="bold" aria-hidden /> {config.reportEmail}</a>
+            <CopyEmail className="mmenu__mail" email={config.reportEmail} icon={18} />
             <span className="mmenu__eu">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/brand/eu.svg")!} alt="Фінансується Європейським Союзом" width={204} height={36} />

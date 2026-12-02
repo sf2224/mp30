@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { IconEthics, IconStandards, IconTransparency } from "@/components/icons";
 import { site } from "@/lib/site";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export const metadata: Metadata = { title: "Методологія", description: "Як аналітики Інституту масової інформації оцінюють медіа для Мапи рекомендованих медіа." };
 
@@ -54,7 +55,7 @@ export default function MethodologyPage() {
         </p>
         <div className="prose-page__links">
           <a className="btn-ink" href={v.sourceUrl} target="_blank" rel="noopener">Повна методологія на imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
-          <a className="btn-line" href={`mailto:${site.config.reportEmail}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {site.config.reportEmail}</a>
+          <CopyEmail className="btn-line" email={site.config.reportEmail} />
         </div>
       </header>
 

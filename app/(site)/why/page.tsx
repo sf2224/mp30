@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, EnvelopeSimple, ClipboardText, Prohibit, ChartBar, CalendarDots, Television, ArrowsClockwise } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, ClipboardText, Prohibit, ChartBar, CalendarDots, Television, ArrowsClockwise } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/lib/site";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export const metadata: Metadata = {
   title: "Чому медіа немає на Мапі",
@@ -90,10 +91,10 @@ export default function WhyPage() {
             </details>
           ))}
         </div>
-        <p className="callout">Не знайшли відповіді або бачите помилку? Напишіть ІМІ на <a className="link" href={`mailto:${email}`}>{email}</a></p>
+        <p className="callout">Не знайшли відповіді або бачите помилку? Напишіть ІМІ на <CopyEmail inline icon={false} email={email} /></p>
         <div className="prose-page__links">
           <Link className="btn-line" href="/methodology/">Методологія Мапи</Link>
-          <a className="btn-line" href={`mailto:${email}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {email}</a>
+          <CopyEmail className="btn-line" email={email} />
         </div>
       </section>
     </article>

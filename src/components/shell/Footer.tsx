@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Copyright, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Copyright } from "@phosphor-icons/react/dist/ssr";
 import config from "@data/config.json";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export function Footer() {
   return (
@@ -12,9 +13,7 @@ export function Footer() {
           </p>
           <div className="site-footer__contact">
             <p>З усіх питань пишіть нам на пошту</p>
-            <a className="btn-white" href={`mailto:${config.reportEmail}`}>
-              <EnvelopeSimple size={20} weight="bold" aria-hidden /> {config.reportEmail}
-            </a>
+            <CopyEmail className="btn-white" email={config.reportEmail} icon={20} />
           </div>
         </div>
         <div className="site-footer__bottom">

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { WaveMedal } from "@/components/WaveMedal";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/text";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export const metadata: Metadata = { title: "Про проєкт", description: "Мапа рекомендованих медіа — проєкт Інституту масової інформації: мета, історія та відбір медіа." };
 
@@ -19,7 +20,7 @@ export default function AboutPage() {
           Мапа рекомендованих медіа — проєкт Інституту масової інформації. На ній зібрані регіональні та загальнонаціональні редакції, які пройшли експертне оцінювання ІМІ. Мапа допомагає знайти надійні джерела новин у своїй громаді й робить помітними незалежні місцеві медіа.
         </p>
         <div className="prose-page__links">
-          <a className="btn-ink" href={`mailto:${site.config.reportEmail}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {site.config.reportEmail}</a>
+          <CopyEmail className="btn-ink" email={site.config.reportEmail} />
           <a className="btn-line" href={site.config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
         </div>
       </header>
@@ -86,14 +87,14 @@ export default function AboutPage() {
           <div className="apply__side">
             <p>Щоб не пропустити набір, стежте за новинами ІМІ або напишіть нам</p>
             <a className="btn-white" href={site.config.imiUrl} target="_blank" rel="noopener">imi.org.ua <ArrowUpRight size={16} weight="bold" aria-hidden /></a>
-            <a className="btn-glass" href={`mailto:${site.config.reportEmail}`}><EnvelopeSimple size={16} weight="bold" aria-hidden /> {site.config.reportEmail}</a>
+            <CopyEmail className="btn-glass" email={site.config.reportEmail} />
           </div>
         </div>
       </section>
 
       <section className="prose-section" aria-labelledby="report" id="report">
         <h2 className="display" id="report-h">Повідомити про неточність</h2>
-        <p>Якщо на сторінці медіа неправильне посилання, логотип, назва чи інші дані, напишіть ІМІ на <a className="link" href={`mailto:${site.config.reportEmail}`}>{site.config.reportEmail}</a>. Вкажіть назву медіа і що саме потрібно виправити.</p>
+        <p>Якщо на сторінці медіа неправильне посилання, логотип, назва чи інші дані, напишіть ІМІ на <CopyEmail inline icon={false} email={site.config.reportEmail} />. Вкажіть назву медіа і що саме потрібно виправити.</p>
       </section>
 
       <section className="prose-section" aria-labelledby="limits">
