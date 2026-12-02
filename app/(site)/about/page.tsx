@@ -46,8 +46,8 @@ export default function AboutPage() {
           {waves.map((w) => {
             const docs = [
               ...(w.sourceUrl ? [{ date: w.publishedAt, precision: w.publishedAtPrecision, title: "", url: w.sourceUrl, kind: "results" as const }] : []),
-              ...[...w.materials].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).map((m) => ({ ...m, precision: "day" as const })),
-            ];
+              ...w.materials.map((m) => ({ ...m, precision: "day" as const })),
+            ].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? "")); // oldest first; undated calls open the wave
             return (
               <li key={w.id} className={w.status === "planned" ? "is-planned" : undefined}>
                 <div className="about-waves__head">
@@ -58,19 +58,19 @@ export default function AboutPage() {
                     </p>
                     <p className="about-waves__period">{w.periodLabel}</p>
                     <p className="about-waves__meta">
-                      {w.status === "planned" ? <span className="tag tag--soft">Заплановано</span> : <span className="tag tag--ink num">{w.officialCount} медіа</span>}
+                      {w.status === "planned" ? <span className="about-waves__plan">Заплановано</span> : <span className="tag tag--ink num">{w.officialCount} медіа</span>}
                     </p>
                   </div>
                 </div>
                 {docs.length ? (
-                  <ul className="about-waves__docs" aria-label={`Публікації ІМІ: ${w.title}`}>
+                  <ol className="about-waves__docs" aria-label={`Публікації ІМІ про хвилю ${w.number}, від першої до останньої`}>
                     {docs.map((d) => (
                       <li key={d.url} className={d.kind === "results" ? "is-main" : undefined}>
                         <span className="about-waves__kind"><span>{DOC_KIND[d.kind]}</span>{d.date ? <time dateTime={d.date}>{formatDate(d.date, d.precision)}</time> : null}</span>
-                        <a href={d.url} target="_blank" rel="noopener">{d.kind === "results" ? `Результати: ${w.officialCount} медіа увійшли до Мапи` : d.title}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
+                        <a href={d.url} target="_blank" rel="noopener">{d.kind === "results" ? `${w.officialCount} медіа увійшли до Мапи` : d.title}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 ) : null}
               </li>
             );
