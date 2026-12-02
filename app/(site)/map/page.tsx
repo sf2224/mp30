@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 export default function MapPage() {
   const s = stats();
   const period = formatPeriod(currentWave.periodStart, currentWave.periodEnd);
+  const periodRaw = period ?? currentWave.periodLabel;
+  const periodText = periodRaw.charAt(0).toUpperCase() + periodRaw.slice(1);
   return (
     <div className="map-page">
       <header className="map-head">
@@ -23,8 +25,8 @@ export default function MapPage() {
           <li><b className="display num">{s.regionsCovered}</b> {plural(s.regionsCovered, "регіон", "регіони", "регіонів")}</li>
           <li className="map-head__wave">
             {currentWave.sourceUrl ? (
-              <a href={currentWave.sourceUrl} target="_blank" rel="noopener" title="Результати хвилі на сайті ІМІ"><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(результати на сайті ІМІ, нова вкладка)</span></a>
-            ) : (<><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}</>)}
+              <a href={currentWave.sourceUrl} target="_blank" rel="noopener" title="Результати хвилі на сайті ІМІ"><span className="map-head__wn"><span className="num">{currentWave.number}</span> хвиля</span>{periodText}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(результати на сайті ІМІ, нова вкладка)</span></a>
+            ) : (<><span className="map-head__wn"><span className="num">{currentWave.number}</span> хвиля</span>{periodText}</>)}
           </li>
         </ul>
       </header>
