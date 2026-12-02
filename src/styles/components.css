@@ -58,7 +58,8 @@
 .tag--link:hover { background: #ffe07a; }
 .tags--light .tag, .tag--wave { background: rgb(255 255 255 / 0.16); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); }
 .tag--wave { padding-left: 4px; height: 32px; }
-.tag__n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--r-pill); background: #fff; color: var(--ink); font-family: var(--font-display); font-size: var(--fs-13); }
+.tag--wave .tag__n { background: var(--grad-gold); color: var(--gold-ink); }
+.tag__n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 8px; background: #fff; color: var(--ink); font-family: var(--font-display); font-size: var(--fs-13); }
 .count-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--map-deep); color: #fff; font-size: var(--fs-13); font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .demo-tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--gold-soft); color: var(--gold-ink); font-size: var(--fs-12); font-weight: 600; }
@@ -225,7 +226,7 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 .map-head__facts li:nth-child(2) { animation-delay: 60ms; } .map-head__facts li:nth-child(3) { animation-delay: 120ms; }
 .map-head__facts b { font-size: var(--fs-24); color: var(--ink); }
 .map-head__wave { padding-left: 6px !important; }
-.map-head__wn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: var(--fs-16); }
+.map-head__wn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--grad-gold); box-shadow: inset 0 0 0 1px rgb(168 121 18 / 0.25); color: var(--gold-ink); font-family: var(--font-display); font-size: var(--fs-16); }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: clamp(12px, 1.6vw, 24px); border-radius: clamp(28px, 3vw, 44px); background: #fff; box-shadow: var(--shadow-sm); }
@@ -612,9 +613,9 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 .history__item:nth-child(5) { animation-delay: 160ms; } .history__item:nth-child(6) { animation-delay: 200ms; } .history__item:nth-child(7) { animation-delay: 240ms; }
 .history__link { position: absolute; top: 33px; left: calc(50% + 32px); right: calc(-50% + 32px); height: 0; border-top: 2px dashed #e0cf9c; z-index: 0; }
 .history__link.is-gold { border-top: 3px solid var(--gold); }
-.history__medal { position: relative; z-index: 1; padding: 0; border: 0; background: none; border-radius: 50%; transition: transform var(--d-2) var(--spring); }
+.history__medal { position: relative; z-index: 1; padding: 0; border: 0; background: none; border-radius: 18px; transition: transform var(--d-2) var(--spring); }
 .history__medal:hover { transform: translateY(-3px) scale(1.04); }
-.history__item.is-current .history__medal::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--ink); }
+.history__item.is-current .history__medal::after { content: ""; position: absolute; inset: -6px; border-radius: 23px; border: 2px solid var(--ink); }
 .history__year { margin-top: 8px; font-family: var(--font-display); font-size: var(--fs-16); }
 .history__period { font-size: var(--fs-12); color: #7a5f17; }
 .history__item--unknown .history__year, .history__item--not_assessed .history__year, .history__item--not_selected .history__year { color: var(--text-3); }
@@ -722,7 +723,22 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 @media (max-width: 760px) { .apply { grid-template-columns: 1fr; } }
 
 .wl-mark { flex: none; }
-.wave-medal { display: block; }
+.wave-medal { position: relative; overflow: hidden; display: grid; place-items: center; flex: none; width: var(--wm); height: var(--wm); border-radius: calc(var(--wm) * 0.28); font-family: var(--font-display); font-weight: 700; font-size: calc(var(--wm) * 0.4); line-height: 1; }
+.wave-medal__n { position: relative; z-index: 1; transform: translateY(0.04em); }
+.wave-medal--gold { background: var(--grad-gold); color: var(--gold-ink); box-shadow: inset 0 0 0 1px rgb(168 121 18 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 14px -8px rgb(150 100 0 / 0.55); }
+/* the light runs across the gold now and then, like on the White List card */
+.wave-medal--gold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.6) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0; animation: wm-sheen 7s var(--ease) infinite; }
+.history__item:nth-child(2) .wave-medal--gold::after, .about-waves > li:nth-child(2) .wave-medal--gold::after { animation-delay: 0.25s; }
+.history__item:nth-child(3) .wave-medal--gold::after, .about-waves > li:nth-child(3) .wave-medal--gold::after { animation-delay: 0.5s; }
+.history__item:nth-child(4) .wave-medal--gold::after, .about-waves > li:nth-child(4) .wave-medal--gold::after { animation-delay: 0.75s; }
+.history__item:nth-child(5) .wave-medal--gold::after, .about-waves > li:nth-child(5) .wave-medal--gold::after { animation-delay: 1s; }
+.history__item:nth-child(6) .wave-medal--gold::after, .about-waves > li:nth-child(6) .wave-medal--gold::after { animation-delay: 1.25s; }
+@keyframes wm-sheen { 0% { background-position: 160% 0; } 22%, 100% { background-position: -60% 0; } }
+@media (prefers-reduced-motion: reduce) { .wave-medal--gold::after { animation: none; display: none; } }
+html.lowfx .wave-medal--gold::after { animation: none; display: none; }
+.wave-medal--pending { background: #fffbef; color: var(--gold-deep); box-shadow: inset 0 0 0 1.5px var(--gold-line); }
+.wave-medal--empty { background: #fff; color: #a9a6b6; outline: 1.5px dashed #d6d3e0; outline-offset: -2px; }
+.wave-medal--pending { outline: 1.5px dashed var(--gold-line); outline-offset: -2px; box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
