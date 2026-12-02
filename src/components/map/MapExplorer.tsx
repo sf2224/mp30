@@ -78,7 +78,6 @@ export function MapExplorer(props: {
   ctx: ProfileContext;
   waveNumber: number;
   waveLabel: string;
-  dataDate: string;
   children: React.ReactNode;
 }) {
   const { items, whiteOnly, regions, anchors, ctx } = props;
@@ -368,11 +367,6 @@ export function MapExplorer(props: {
                 <button type="button" className="btn-line btn-line--sm" onClick={() => setS(DEFAULT)}>Скинути всі фільтри</button>
               </div>
             ))}
-            {results.length ? (
-              <div className="explorer__foot">
-                <p>Дані станом на {props.dataDate}</p>
-              </div>
-            ) : null}
           </div>
         </section>
       </div>

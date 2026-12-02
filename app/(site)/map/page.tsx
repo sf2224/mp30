@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { MapExplorer } from "@/components/map/MapExplorer";
 import { UkraineGeometry, REGION_ANCHORS } from "@/components/map/UkraineGeometry";
-import { currentWave, mediaIndex, regions, site, stats, whiteListOnly } from "@/lib/site";
-import { fmt, formatDate, formatPeriod, plural, shortPeriod } from "@/lib/text";
+import { currentWave, mediaIndex, regions, stats, whiteListOnly } from "@/lib/site";
+import { fmt, formatPeriod, plural, shortPeriod } from "@/lib/text";
 import { profileContext } from "@/lib/profile";
 
 export const metadata: Metadata = {
@@ -31,7 +31,6 @@ export default function MapPage() {
         ctx={profileContext()}
         waveNumber={currentWave.number}
         waveLabel={shortPeriod(currentWave.periodLabel)}
-        dataDate={formatDate(site.generatedAt.slice(0, 10))}
       >
         <UkraineGeometry />
       </MapExplorer>
