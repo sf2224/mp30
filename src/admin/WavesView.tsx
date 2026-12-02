@@ -8,6 +8,19 @@ import { formatDate } from "@/lib/text";
 
 export const WAVE_LABEL: Record<string, string> = { planned: "Запланована", monitoring: "Триває моніторинг", preparing: "Результати готуються", published: "Опублікована", archived: "Архівна" };
 
+type Material = Wave["materials"][number];
+/** One material per line: "2026-09-22 | Назва | https://…" (the date may be left empty). */
+const materialsToText = (list: Material[]) => list.map((m) => `${m.date ?? ""} | ${m.title} | ${m.url}`).join("\n");
+const kindOf = (title: string): Material["kind"] => (/заявк|вебінар/i.test(title) ? "call" : /методолог/i.test(title) ? "method" : /промоніт|оцінять/i.test(title) ? "progress" : "news");
+function textToMaterials(text: string): Material[] {
+  const out: Material[] = [];
+  for (const line of text.split("\n")) {
+    const [date = "", title = "", url = ""] = line.split("|").map((x) => x.trim());
+    if (title && /^https?:\/\//.test(url)) out.push({ date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null, title, url, kind: kindOf(title) });
+  }
+  return out;
+}
+
 export function WavesView() {
   const { data, save, can, busy } = useAdmin();
   const [edit, setEdit] = useState<Wave | null>(null);
@@ -19,7 +32,7 @@ export function WavesView() {
   const startNew = () => {
     const n = Math.max(...data.waves.waves.map((w) => w.number)) + 1;
     const existing = data.waves.waves.find((w) => w.number === n);
-    setEdit(existing ?? { id: `wave-${n}`, number: n, title: `Хвиля №${n}`, periodLabel: "", year: new Date().getFullYear(), periodStart: null, periodEnd: null, publishedAt: null, publishedAtPrecision: "day", officialCount: null, methodologyVersionId: null, status: "planned", sourceUrl: null, notes: null });
+    setEdit(existing ?? { id: `wave-${n}`, number: n, title: `Хвиля №${n}`, periodLabel: "", year: new Date().getFullYear(), periodStart: null, periodEnd: null, publishedAt: null, publishedAtPrecision: "day", officialCount: null, methodologyVersionId: null, status: "planned", sourceUrl: null, notes: null, materials: [] });
   };
   const persist = async (w: Wave) => {
     if (w.status === "published" && data.waves.waves.find((x) => x.id === w.id)?.status !== "published") {
@@ -80,6 +93,9 @@ export function WavesView() {
             <label className="adm-field"><span>Офіційна кількість</span><input type="number" value={edit.officialCount ?? ""} onChange={(e) => setEdit({ ...edit, officialCount: e.target.value ? +e.target.value : null })} /></label>
             <label className="adm-field"><span>Статус</span><select value={edit.status} onChange={(e) => setEdit({ ...edit, status: e.target.value as Wave["status"] })}>{WAVE_STATUS.map((s) => <option key={s} value={s}>{WAVE_LABEL[s]}</option>)}</select></label>
           </div>
+          <label className="adm-field adm-field--grow"><span>Інші матеріали ІМІ про хвилю: один рядок — «дата | назва | посилання», дату можна лишити порожньою</span>
+            <textarea rows={5} defaultValue={materialsToText(edit.materials ?? [])} key={edit.id} onBlur={(e) => setEdit({ ...edit, materials: textToMaterials(e.target.value) })} placeholder="2026-09-22 | ІМІ та ДМ промоніторять 362 редакції | https://imi.org.ua/news/…" />
+          </label>
           <div className="adm-actions">
             <button type="button" className="btn btn--primary" disabled={busy || !edit.title} onClick={() => persist(edit)}>Зберегти</button>
             <button type="button" className="btn btn--ghost" onClick={() => setEdit(null)}>Скасувати</button>

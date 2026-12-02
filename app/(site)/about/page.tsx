@@ -6,6 +6,8 @@ import { site } from "@/lib/site";
 import { formatDate } from "@/lib/text";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 
+const DOC_KIND = { results: "Результати", call: "Набір заявок", progress: "Моніторинг", method: "Методологія", news: "Новина" } as const;
+
 export const metadata: Metadata = { title: "Про проєкт", description: "Мапа рекомендованих медіа — проєкт Інституту масової інформації: мета, історія та відбір медіа." };
 
 export default function AboutPage() {
@@ -39,20 +41,40 @@ export default function AboutPage() {
 
       <section className="prose-section" aria-labelledby="history">
         <h2 id="history" className="display">Хвилі моніторингу</h2>
+        <p>Результати кожної хвилі ІМІ публікує на своєму сайті. Тут зібрано ці публікації, а також оголошення про набір заявок і новини про хід моніторингу.</p>
         <ol className="about-waves">
-          {waves.map((w) => (
-            <li key={w.id} className={w.status === "planned" ? "is-planned" : undefined}>
-              <WaveMedal number={w.number} status={w.status === "planned" ? "pending" : "included"} size={48} />
-              <div>
-                <p className="about-waves__title display">{w.title}</p>
-                <p className="about-waves__period">{w.periodLabel}</p>
-                <p className="about-waves__meta">
-                  {w.status === "planned" ? <span className="tag tag--soft">Заплановано</span> : <><span className="tag tag--ink num">{w.officialCount} медіа</span><span className="tag tag--soft">Результати {formatDate(w.publishedAt, w.publishedAtPrecision)}</span></>}
-                </p>
-                {w.sourceUrl ? <a className="link about-waves__src" href={w.sourceUrl} target="_blank" rel="noopener">Офіційна публікація</a> : null}
-              </div>
-            </li>
-          ))}
+          {waves.map((w) => {
+            const docs = [
+              ...(w.sourceUrl ? [{ date: w.publishedAt, precision: w.publishedAtPrecision, title: "", url: w.sourceUrl, kind: "results" as const }] : []),
+              ...[...w.materials].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).map((m) => ({ ...m, precision: "day" as const })),
+            ];
+            return (
+              <li key={w.id} className={w.status === "planned" ? "is-planned" : undefined}>
+                <div className="about-waves__head">
+                  <WaveMedal number={w.number} status={w.status === "planned" ? "pending" : "included"} size={48} />
+                  <div>
+                    <p className="about-waves__title display">
+                      {w.sourceUrl ? <a href={w.sourceUrl} target="_blank" rel="noopener">{w.title} <ArrowUpRight size={16} weight="bold" aria-hidden /><span className="sr-only">(результати на сайті ІМІ, нова вкладка)</span></a> : w.title}
+                    </p>
+                    <p className="about-waves__period">{w.periodLabel}</p>
+                    <p className="about-waves__meta">
+                      {w.status === "planned" ? <span className="tag tag--soft">Заплановано</span> : <span className="tag tag--ink num">{w.officialCount} медіа</span>}
+                    </p>
+                  </div>
+                </div>
+                {docs.length ? (
+                  <ul className="about-waves__docs" aria-label={`Публікації ІМІ: ${w.title}`}>
+                    {docs.map((d) => (
+                      <li key={d.url} className={d.kind === "results" ? "is-main" : undefined}>
+                        <span className="about-waves__kind">{DOC_KIND[d.kind]}{d.date ? <>{" · "}<time dateTime={d.date}>{formatDate(d.date, d.precision)}</time></> : null}</span>
+                        <a href={d.url} target="_blank" rel="noopener">{d.kind === "results" ? `Результати: ${w.officialCount} медіа увійшли до Мапи` : d.title}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
         </ol>
       </section>
 

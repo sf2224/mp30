@@ -75,10 +75,18 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
         </div>
         <div className="pblock__badges">
           {m.mapStatus === "active" ? (
-            <span className="tag tag--wave">
-              <span className="tag__n num">{wave.number}</span>
-              Хвиля {wave.number}, {shortPeriod(wave.periodLabel)}
-            </span>
+            wave.sourceUrl ? (
+              <a className="tag tag--wave tag--link" href={wave.sourceUrl} target="_blank" rel="noopener" title="Результати хвилі на сайті ІМІ">
+                <span className="tag__n num">{wave.number}</span>
+                Хвиля {wave.number}, {shortPeriod(wave.periodLabel)}
+                <ArrowUpRight size={12} weight="bold" aria-hidden /><span className="sr-only">(результати на сайті ІМІ, нова вкладка)</span>
+              </a>
+            ) : (
+              <span className="tag tag--wave">
+                <span className="tag__n num">{wave.number}</span>
+                Хвиля {wave.number}, {shortPeriod(wave.periodLabel)}
+              </span>
+            )
           ) : null}
           {data.whiteList ? (
             <a className="tag tag--gold tag--link" href={ctx.whiteListUrl} target="_blank" rel="noopener" title="Медіа також входить до актуального Білого списку ІМІ">
@@ -213,7 +221,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
         <section className="pblock pblock--paper" aria-labelledby={`${headingId}-m`}>
           <h3 id={`${headingId}-m`} className="pblock__title display">Про моніторинг</h3>
           <dl className="minifacts">
-            <div><dt>Хвиля</dt><dd>{(assessedWave ?? wave).title}, {(assessedWave ?? wave).periodLabel}</dd></div>
+            <div><dt>Хвиля</dt><dd>{(assessedWave ?? wave).sourceUrl ? <a className="link" href={(assessedWave ?? wave).sourceUrl!} target="_blank" rel="noopener">{(assessedWave ?? wave).title}, {(assessedWave ?? wave).periodLabel}</a> : <>{(assessedWave ?? wave).title}, {(assessedWave ?? wave).periodLabel}</>}</dd></div>
             <div><dt>Період оцінювання</dt><dd>{formatPeriod((assessedWave ?? wave).periodStart, (assessedWave ?? wave).periodEnd) ?? "Уточнюється"}</dd></div>
             <div><dt>Методологія</dt><dd>{method ? <a className="link" href={method.sourceUrl} target="_blank" rel="noopener">ІМІ, {method.version}</a> : "Уточнюється"}</dd></div>
             <div><dt>Профіль оновлено</dt><dd>{formatDate(m.updatedAt)}</dd></div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { MapExplorer } from "@/components/map/MapExplorer";
 import { UkraineGeometry, REGION_ANCHORS } from "@/components/map/UkraineGeometry";
 import { currentWave, mediaIndex, regions, stats, whiteListOnly } from "@/lib/site";
@@ -20,7 +21,11 @@ export default function MapPage() {
         <ul className="map-head__facts" aria-label="Коротко про Мапу">
           <li><b className="display num">{fmt(s.total)}</b> {plural(s.total, "медіа", "медіа", "медіа")}</li>
           <li><b className="display num">{s.regionsCovered}</b> {plural(s.regionsCovered, "регіон", "регіони", "регіонів")}</li>
-          <li className="map-head__wave"><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}</li>
+          <li className="map-head__wave">
+            {currentWave.sourceUrl ? (
+              <a href={currentWave.sourceUrl} target="_blank" rel="noopener" title="Результати хвилі на сайті ІМІ"><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(результати на сайті ІМІ, нова вкладка)</span></a>
+            ) : (<><span className="map-head__wn num">{currentWave.number}</span>хвиля, {period ?? currentWave.periodLabel}</>)}
+          </li>
         </ul>
       </header>
       <MapExplorer

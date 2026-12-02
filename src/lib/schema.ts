@@ -68,6 +68,13 @@ export const WaveSchema = z.object({
   status: z.enum(WAVE_STATUS),
   sourceUrl: z.string().url().nullable(),
   notes: z.string().nullable(),
+  /** Other IMI publications about this wave: calls for applications, progress, methodology. */
+  materials: z.array(z.object({
+    date: z.string().nullable(),
+    title: z.string(),
+    url: z.string().url(),
+    kind: z.enum(["call", "progress", "method", "news"]),
+  })).default([]),
 });
 export type Wave = z.infer<typeof WaveSchema>;
 export const WavesFileSchema = z.object({ currentWaveId: z.string(), waves: z.array(WaveSchema) });
