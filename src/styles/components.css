@@ -946,3 +946,5 @@ h1, h2, h3, .display { hyphens: manual; -webkit-hyphens: manual; text-wrap: bala
 .map-head__wave a:hover svg { transform: translate(2px, -2px); }
 .tag--wave.tag--link { text-decoration: none; transition: background var(--d-1) var(--ease); }
 .tag--wave.tag--link:hover { background: rgb(255 255 255 / 0.28); }
+.about-waves__kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.about-waves__kind > span { font-weight: 600; color: var(--text-2); }

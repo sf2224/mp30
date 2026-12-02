@@ -111,7 +111,7 @@ export function MediaEditor({ id, go }: { id: string | null; go: (v: View) => vo
           <p className="adm-muted">
             <span className={`adm-pill adm-pill--${m.publicationStatus}`}>{PUB_LABEL[m.publicationStatus]}</span>{" "}
             <span className={`adm-pill adm-pill--${m.mapStatus}`}>{MAP_LABEL[m.mapStatus]}</span>
-            {original && m.publicationStatus === "published" ? <> · <a className="link" href={`${BASE}/media/${m.slug}/`} target="_blank" rel="noopener">Публічна сторінка <ArrowUpRight size={12} aria-hidden style={{ display: "inline" }} /></a></> : null}
+            {original && m.publicationStatus === "published" ? <>. <a className="link" href={`${BASE}/media/${m.slug}/`} target="_blank" rel="noopener">Публічна сторінка <ArrowUpRight size={12} aria-hidden style={{ display: "inline" }} /></a></> : null}
           </p>
         </div>
         {editable ? (
@@ -236,7 +236,7 @@ export function MediaEditor({ id, go }: { id: string | null; go: (v: View) => vo
           <>
             <div className="adm-history-preview">
               {preview.cells.map((c) => <WaveMedal key={c.wave.id} number={c.wave.number} status={c.status} size={44} />)}
-              <p className="adm-muted adm-small">{preview.phrases.join(" · ") || "Підтвердженої участі ще немає"}</p>
+              <p className="adm-muted adm-small">{preview.phrases.join("; ") || "Підтвердженої участі ще немає"}</p>
             </div>
             <div className="adm-quick">
               <span className="adm-muted adm-small">Швидко позначити як «Включено»:</span>

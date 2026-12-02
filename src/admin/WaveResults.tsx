@@ -102,7 +102,7 @@ export function WaveResults() {
       </header>
       <div className="adm-filters">
         <select className="adm-input" value={waveId} onChange={(e) => { setWaveId(e.target.value); setDraft({}); setSel(new Set()); }} aria-label="Хвиля">
-          {candidates.map((w) => <option key={w.id} value={w.id}>{w.title} · {w.periodLabel}{w.id === data.waves.currentWaveId ? " (актуальна)" : ""}</option>)}
+          {candidates.map((w) => <option key={w.id} value={w.id}>{w.title}, {w.periodLabel}{w.id === data.waves.currentWaveId ? " (актуальна)" : ""}</option>)}
         </select>
         <input className="adm-input" placeholder="Назва" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label="Пошук" />
         <select className="adm-input" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} aria-label="Область"><option value="">Усі області</option>{data.regions.map((r) => <option key={r.id} value={r.id}>{r.shortName}</option>)}</select>

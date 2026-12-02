@@ -66,7 +66,7 @@ export default function AboutPage() {
                   <ul className="about-waves__docs" aria-label={`Публікації ІМІ: ${w.title}`}>
                     {docs.map((d) => (
                       <li key={d.url} className={d.kind === "results" ? "is-main" : undefined}>
-                        <span className="about-waves__kind">{DOC_KIND[d.kind]}{d.date ? <>{" · "}<time dateTime={d.date}>{formatDate(d.date, d.precision)}</time></> : null}</span>
+                        <span className="about-waves__kind"><span>{DOC_KIND[d.kind]}</span>{d.date ? <time dateTime={d.date}>{formatDate(d.date, d.precision)}</time> : null}</span>
                         <a href={d.url} target="_blank" rel="noopener">{d.kind === "results" ? `Результати: ${w.officialCount} медіа увійшли до Мапи` : d.title}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
                       </li>
                     ))}

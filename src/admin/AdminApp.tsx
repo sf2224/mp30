@@ -80,7 +80,7 @@ function Shell() {
           <img src={session.avatar} alt="" width={28} height={28} />
           <div>
             <p className="adm-side__login">{session.login}</p>
-            <p className="adm-side__role">{session.role ? ROLE[session.role] : "Без ролі (лише перегляд)"}{!session.canPush ? " · немає права запису в репозиторій" : ""}</p>
+            <p className="adm-side__role">{session.role ? ROLE[session.role] : "Без ролі (лише перегляд)"}{!session.canPush ? ". Немає права запису в репозиторій" : ""}</p>
           </div>
           <button type="button" className="icon-btn icon-btn--sm" onClick={signOut} title="Вийти"><SignOut size={16} aria-hidden /><span className="sr-only">Вийти</span></button>
         </div>
