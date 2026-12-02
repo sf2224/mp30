@@ -116,7 +116,7 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
 
       <dl className="stats">
         {m.foundedYear ? (
-          <div className="stat stat--violet">
+          <div className="stat stat--plain">
             <dt>Рік заснування</dt>
             <dd><span className="stat__big display num">{m.foundedYear}</span>{years && years > 0 ? <span className="stat__sub">{years} {plural(years, "рік", "роки", "років")} роботи</span> : null}</dd>
           </div>
@@ -128,11 +128,11 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
             <span className="stat__dots" aria-hidden="true">{published.map((w) => <i key={w.id} className={inWaves.has(w.id) ? "is-on" : undefined} />)}</span>
           </dd>
         </div>
-        <div className="stat stat--blue">
+        <div className="stat stat--plain">
           <dt>Тип медіа</dt>
           <dd><span className="stat__icon"><TypeIcon size={26} weight="duotone" aria-hidden /></span><span className="stat__text">{MEDIA_TYPE_LABEL[m.mediaType]}</span></dd>
         </div>
-        <div className="stat stat--peach">
+        <div className="stat stat--plain">
           <dt>{m.coverage === "national" ? "Масштаб" : "Регіон"}</dt>
           <dd>
             <span className="stat__icon">{m.coverage === "national" ? <GlobeHemisphereEast size={26} weight="duotone" aria-hidden /> : <MapPin size={26} weight="duotone" aria-hidden />}</span>

@@ -8,6 +8,12 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 
 const DOC_KIND = { results: "Результати", call: "Набір заявок", progress: "Моніторинг", method: "Методологія", news: "Новина" } as const;
 
+/** Keeps the arrow on the same line as the last word, so it never wraps alone. */
+function WithArrow({ text }: { text: string }) {
+  const i = text.lastIndexOf(" ");
+  return <>{text.slice(0, i + 1)}<span className="nowrap">{text.slice(i + 1)}<ArrowUpRight size={14} weight="bold" aria-hidden /></span></>;
+}
+
 export const metadata: Metadata = { title: "Про проєкт", description: "Мапа рекомендованих медіа — проєкт Інституту масової інформації: мета, історія та відбір медіа." };
 
 export default function AboutPage() {
@@ -67,7 +73,7 @@ export default function AboutPage() {
                     {docs.map((d) => (
                       <li key={d.url} className={d.kind === "results" ? "is-main" : undefined}>
                         <span className="about-waves__kind"><span>{DOC_KIND[d.kind]}</span>{d.date ? <time dateTime={d.date}>{formatDate(d.date, d.precision)}</time> : null}</span>
-                        <a href={d.url} target="_blank" rel="noopener">{d.kind === "results" ? `${w.officialCount} медіа увійшли до Мапи` : d.title}<ArrowUpRight size={14} weight="bold" aria-hidden /><span className="sr-only">(нова вкладка)</span></a>
+                        <a href={d.url} target="_blank" rel="noopener"><WithArrow text={d.kind === "results" ? `${w.officialCount} медіа увійшли до Мапи` : d.title} /><span className="sr-only">(нова вкладка)</span></a>
                       </li>
                     ))}
                   </ol>
