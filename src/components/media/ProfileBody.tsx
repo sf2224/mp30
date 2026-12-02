@@ -96,16 +96,16 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
           ) : null}
         </div>
         <div className="profile__actions">
+          {!asPage ? (
+            <Link className="btn-white profile__page" href={`/media/${m.slug}/`}>
+              <ArrowsOutSimple size={18} weight="bold" aria-hidden /> Сторінка медіа
+            </Link>
+          ) : null}
           {m.websiteUrl ? (
-            <a className="btn-white" href={m.websiteUrl} target="_blank" rel="noopener nofollow">
+            <a className={asPage ? "btn-white" : "btn-glass"} href={m.websiteUrl} target="_blank" rel="noopener nofollow">
               {domain ?? "Перейти на сайт"} <ArrowUpRight size={18} weight="bold" aria-hidden />
               <span className="sr-only">(нова вкладка)</span>
             </a>
-          ) : null}
-          {!asPage ? (
-            <Link className="btn-glass profile__page" href={`/media/${m.slug}/`}>
-              <ArrowsOutSimple size={18} weight="bold" aria-hidden /> Сторінка медіа
-            </Link>
           ) : null}
           <button type="button" className={`profile__copy${copied ? " is-copied" : ""}`} onClick={copy} aria-label="Скопіювати посилання на профіль" title="Скопіювати посилання">
             {copied ? <Check size={20} weight="bold" aria-hidden /> : <LinkSimple size={20} weight="bold" aria-hidden />}
