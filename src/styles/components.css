@@ -476,10 +476,22 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 @keyframes sheet-out { to { transform: translateY(100%); } }
 .dialog--sheet .dialog__close { top: 16px; right: 16px; }
 .dialog--sheet .dialog__scroll { padding-right: 0; }
+.dialog__grab { display: none; }
+/* Phones: the profile is a full-height sheet. It covers the page to the very
+   bottom edge, has its own top bar (handle + close) so nothing sits on the
+   content, and the backdrop is a plain tint: iOS paints blurred backdrops
+   behind fixed layers as a stale snapshot of the page. */
 @media (max-width: 640px) {
-  .dialog--modal { padding: 0; place-items: end center; }
-  .dialog--modal .dialog__close { top: 18px; right: 18px; }
-  .dialog--modal .dialog__panel { max-height: calc(100% - 24px); border-radius: 32px 32px 0 0; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) 8px; animation: sheet-in 0.5s var(--spring); }
+  .dialog--modal { padding: max(10px, env(safe-area-inset-top)) 0 0; place-items: stretch; }
+  html .dialog--modal .dialog__backdrop { background: rgb(22 18 40 / 0.55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dialog--modal .dialog__panel { width: 100%; height: 100%; max-height: none; border-radius: 28px 28px 0 0; padding: 60px 4px 0 8px; box-shadow: 0 -12px 40px -20px rgb(22 18 40 / 0.5); animation: sheet-in 0.45s var(--ease); }
+  .dialog--modal .dialog__scroll { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .dialog--modal .dialog__scroll::-webkit-scrollbar-track { margin: 4px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .dialog--modal .dialog__close { top: 8px; right: 10px; width: 44px; height: 44px; background: #fff; box-shadow: 0 2px 10px -4px rgb(24 15 42 / 0.3); }
+  .dialog--modal .dialog__grab { display: block; position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 60px; touch-action: none; cursor: grab; }
+  .dialog--modal .dialog__grab::before { content: ""; position: absolute; top: 10px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: rgb(22 18 40 / 0.18); }
+  .dialog--modal.is-dragging .dialog__panel { transition: none; }
+  .dialog--modal .dialog__panel.is-settling { transition: transform 0.25s var(--ease); }
   .dialog--modal.is-closing .dialog__panel { animation: sheet-out 0.2s var(--ease) forwards; }
 }
 .sheet { display: grid; gap: 20px; }

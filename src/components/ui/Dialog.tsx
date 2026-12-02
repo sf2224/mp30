@@ -35,6 +35,13 @@ export function Dialog({ open, onClose, title, children, variant = "modal", labe
     opener.current = document.activeElement;
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    // iOS ignores overflow:hidden on the root for touch scrolling, so on touch
+    // screens the body is pinned in place and the scroll position restored on close.
+    const pin = window.matchMedia("(pointer: coarse)").matches;
+    const scrollY = window.scrollY;
+    const body = document.body.style;
+    const prevBody = { position: body.position, top: body.top, left: body.left, right: body.right };
+    if (pin) Object.assign(body, { position: "fixed", top: `-${scrollY}px`, left: "0", right: "0" });
     const t = window.setTimeout(() => panel.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus() ?? panel.current?.focus(), 20);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.stopPropagation(); closeRef.current(); return; }
@@ -50,15 +57,43 @@ export function Dialog({ open, onClose, title, children, variant = "modal", labe
       window.clearTimeout(t);
       document.removeEventListener("keydown", onKey, true);
       document.documentElement.style.overflow = prevOverflow;
+      if (pin) { Object.assign(body, prevBody); window.scrollTo({ top: scrollY, behavior: "instant" }); }
       (opener.current as HTMLElement | null)?.focus?.();
     };
   }, [open]);
 
+  // Phones: pull the top bar down to close the sheet.
+  const drag = useRef<{ y: number; dy: number; id: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const onGrabDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    drag.current = { y: e.clientY, dy: 0, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    panel.current?.classList.remove("is-settling");
+    setDragging(true);
+  };
+  const onGrabMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId || !panel.current) return;
+    d.dy = Math.max(0, e.clientY - d.y);
+    panel.current.style.transform = d.dy ? `translateY(${d.dy}px)` : "";
+  };
+  const onGrabUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    setDragging(false);
+    if (!d || !panel.current) return;
+    if (d.dy > Math.min(120, panel.current.offsetHeight * 0.2)) { onClose(); return; }
+    panel.current.classList.add("is-settling");
+    panel.current.style.transform = "";
+  };
+  useEffect(() => { if (!mounted && panel.current) panel.current.style.transform = ""; }, [mounted]);
+
   if (!mounted || typeof document === "undefined") return null;
   return createPortal(
-    <div className={`dialog dialog--${variant}${closing ? " is-closing" : ""}`} role="presentation">
+    <div className={`dialog dialog--${variant}${closing ? " is-closing" : ""}${dragging ? " is-dragging" : ""}`} role="presentation">
       <div className="dialog__backdrop" onClick={onClose} />
       <div ref={panel} className="dialog__panel" role="dialog" aria-modal="true" aria-label={labelledBy ? undefined : title} aria-labelledby={labelledBy} tabIndex={-1}>
+        <div className="dialog__grab" aria-hidden onPointerDown={onGrabDown} onPointerMove={onGrabMove} onPointerUp={onGrabUp} onPointerCancel={onGrabUp} />
         <button type="button" className="round dialog__close" onClick={onClose} data-autofocus>
           <X size={20} weight="bold" aria-hidden />
           <span className="sr-only">Закрити</span>
