@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LinkSimple, Check, Laptop, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, ArrowsOutSimple, LinkSimple, Check, Laptop, Television, Radio, Detective, MapPin, GlobeHemisphereEast } from "@phosphor-icons/react/dist/ssr";
 import { WhiteListMark } from "@/components/icons";
 import type { Assessment, Media, Membership, Region, Wave } from "@/lib/schema";
 import { domainOf, formatDate, formatPeriod, INDICATOR, LEVEL_LABEL, MEDIA_TYPE_LABEL, plural, shortPeriod } from "@/lib/text";
@@ -102,11 +102,16 @@ export function ProfileBody({ data, ctx, headingId, asPage = false }: { data: Pr
               <span className="sr-only">(нова вкладка)</span>
             </a>
           ) : null}
-          <button type="button" className="btn-glass" onClick={copy}>
-            {copied ? <Check size={18} weight="bold" aria-hidden /> : <LinkSimple size={18} weight="bold" aria-hidden />}
-            {copied ? "Посилання скопійовано" : "Скопіювати посилання"}
+          {!asPage ? (
+            <Link className="btn-glass profile__page" href={`/media/${m.slug}/`}>
+              <ArrowsOutSimple size={18} weight="bold" aria-hidden /> Сторінка медіа
+            </Link>
+          ) : null}
+          <button type="button" className={`profile__copy${copied ? " is-copied" : ""}`} onClick={copy} aria-label="Скопіювати посилання на профіль" title="Скопіювати посилання">
+            {copied ? <Check size={20} weight="bold" aria-hidden /> : <LinkSimple size={20} weight="bold" aria-hidden />}
+            <span className="profile__copy-tip" aria-hidden="true">Посилання скопійовано</span>
+            <span className="sr-only" role="status">{copied ? "Посилання скопійовано" : ""}</span>
           </button>
-          {!asPage ? <Link className="btn-glass" href={`/media/${m.slug}/`}>Сторінка медіа</Link> : null}
         </div>
       </header>
 
