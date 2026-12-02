@@ -120,7 +120,7 @@ export function Header() {
                         <span className="sr-only">(відкриється в новій вкладці)</span>
                       </a>
                     ) : (
-                      <Link href={n.href} className="nav__link" aria-current={isActive(n.href) ? "page" : undefined} onPointerEnter={(e) => place("hov", e.currentTarget)}>
+                      <Link href={n.href} className="nav__link" aria-current={isActive(n.href) ? "page" : undefined} onPointerEnter={(e) => place("hov", isActive(n.href) ? null : e.currentTarget)}>
                         {n.label}
                       </Link>
                     )}
