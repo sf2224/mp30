@@ -49,9 +49,9 @@ export function WhiteListMark({ size = 20, title, color = "#ffffff", className =
 
 /**
  * The White List's own logo: an open shield with a leaf-shaped tick, drawn without its square tile.
- * On a coloured surface the dark part turns white and the tick keeps the site's blue.
+ * Its own colours by default, with the site's blue for the tick (the logo file has #3d6bff, almost the same).
  */
-export function WhiteListLogo({ className = "", shield = "#ffffff", tick = "#405bff" }: { className?: string; shield?: string; tick?: string }) {
+export function WhiteListLogo({ className = "", shield = "#222222", tick = "#405bff" }: { className?: string; shield?: string; tick?: string }) {
   return (
     <svg viewBox="86.76 86.76 575.16 575.16" aria-hidden="true" className={`wl-logo ${className}`.trim()}>
       <path fill={shield} d="M380.68,86.76v56.11l-193.07,80.33v167.97s-4.23,62.01,73.28,139.52l-24.66,36.64s-39.64-17.44-71.05-85.61c-18.15-39.4-26.9-82.47-26.9-125.85v-169.75l242.4-99.35Z" />

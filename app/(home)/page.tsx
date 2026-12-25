@@ -63,7 +63,7 @@ export default function Home() {
                 <span className="duo__num display num">{wl.count}</span>
                 <span className="duo__cap">{plural(wl.count, "загальнонаціональне онлайн-медіа", "загальнонаціональні онлайн-медіа", "загальнонаціональних онлайн-медіа")}</span>
               </span>
-              <span className="go go--ink"><ArrowUpRight size={24} weight="bold" aria-hidden /></span>
+              <span className="go go--blue"><ArrowUpRight size={24} weight="bold" aria-hidden /></span>
             </span>
           </span>
           <span className="sr-only">(відкриється в новій вкладці)</span>

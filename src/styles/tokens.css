@@ -63,6 +63,11 @@
   --map-ink: #0e1640;
   --map-select: #1b2a8c;
 
+  /* White List: the palette of its own site and logo, one step deeper than the logo's tile (#edf3ff),
+     which would melt into the page background */
+  --wl-card: #e1eaff;
+  --wl-ink: #222222;
+
   /* Gold */
   --gold: #f8c828;
   --gold-soft: #ffe9a3;

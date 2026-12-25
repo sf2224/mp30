@@ -23,6 +23,7 @@
 .go { flex: none; display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; transition: transform var(--d-3) var(--spring), background-color var(--d-1); }
 .go--light { background: #fff; color: var(--map-deep); }
 .go--ink { background: var(--ink); color: #fff; }
+.go--blue { background: var(--accent); color: #fff; }
 .go--sm { width: 36px; height: 36px; background: var(--accent-tint); color: var(--accent); }
 .go--sm.go--ink { background: var(--ink); color: #fff; }
 .round { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); transition: background-color var(--d-1), transform var(--d-2) var(--spring); }
@@ -185,9 +186,9 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 .duo__pill--white { animation-delay: 0.08s; }
 @keyframes pill-in { from { opacity: 0; transform: translateY(28px) scale(0.97); } }
 .duo__pill--map { background: var(--grad-map); color: #fff; }
-.duo__pill--white { background: var(--grad-gold); color: #2a1f00; }
+.duo__pill--white { background: var(--wl-card); color: var(--wl-ink); }
 .duo__pill:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgb(30 50 200 / 0.5); }
-.duo__pill--white:hover { box-shadow: 0 30px 60px -30px rgb(150 100 0 / 0.55); }
+.duo__pill--white:hover { box-shadow: 0 30px 60px -30px rgb(30 50 200 / 0.35); }
 .duo__pill:hover .go { transform: rotate(-45deg) scale(1.06); }
 .duo__pill--white:hover .go { transform: rotate(45deg) scale(1.06); }
 @media (hover: hover) { .duo:has(.duo__pill:hover) .duo__pill:not(:hover) { opacity: 0.78; transform: scale(0.985); } }
@@ -931,7 +932,6 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
 }
 
 /* Home pills: flat deep gold, pointer-following 3D tilt */
-.duo__pill--white { background: var(--imi-yellow); }
 .duo { perspective: 1600px; }
 .duo__pill { transform: translateY(var(--ty, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); transition: transform 0.7s var(--spring), opacity 0.4s var(--ease), box-shadow 0.4s var(--ease); will-change: transform; }
 .duo__pill:hover { --ty: -6px; transform: translateY(var(--ty, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); }
@@ -952,10 +952,10 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
 .prose-page__head .tags { gap: 10px; }
 .prose-page__head .tag { min-height: 34px; padding: 7px 16px; font-size: var(--fs-14); }
 
-/* Gold pill: the White List's shield in the colours of the map beside it, white and the site's blue.
+/* White List pill: its shield in its own colours, black with a blue tick, flat like on its own site.
    The leaf-shaped tick grows out of its lowest point once, when the page loads, and leans a little after the pointer. */
 .wl-logo { display: block; overflow: visible; }
-.duo__logo { position: relative; z-index: 0; width: 100%; height: auto; filter: drop-shadow(0 1px 1px rgb(130 80 0 / 0.26)) drop-shadow(0 calc(var(--m) * 0.035) calc(var(--m) * 0.055) rgb(150 95 0 / 0.26)); }
+.duo__logo { position: relative; z-index: 0; width: 100%; height: auto; }
 .duo__logo .wl-logo__tick { transform-box: fill-box; transform-origin: 27.9% 100%; transform: rotate(calc(var(--px, 0) * 5deg)) scale(1); transition: transform 0.6s var(--spring); animation: tick-grow 0.75s var(--spring) 0.45s backwards; }
 .duo__pill.is-tilting .wl-logo__tick { transition: transform 0.15s linear; }
 /* same functions in the same order as the resting state: scale(0) has no matrix to blend from, the tick would jump */
@@ -967,8 +967,9 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
 .sparkles { --m: min(80cqh, 88cqw); --gap: clamp(8px, calc(var(--m) * 0.05), 26px); --reach: clamp(24px, calc(var(--m) * 0.18), 100px); --room-y: min(var(--reach), max(0px, calc((100cqh - var(--m)) / 2 - 6px))); --room-x: min(var(--reach), max(0px, calc((100cqw - var(--m) * 0.82) / 2 - 6px))); position: relative; width: var(--m); aspect-ratio: 1; }
 .sparkle { position: absolute; z-index: 1; --room: var(--room-y); --sz: clamp(11px, calc(var(--m) * var(--s) / 100), 52px); --off: min(calc(var(--sz) / 2 + var(--gap) + var(--t) * max(0px, var(--room) - var(--sz) - var(--gap))), max(calc(var(--sz) / 2 + 6px), calc(var(--room) - var(--sz) / 2))); left: calc(50% + var(--c) * (var(--f) * 50% + var(--off))); top: calc(50% + var(--sn) * (var(--f) * 50% + var(--off))); width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); opacity: 0; transform: scale(0) rotate(-30deg); animation: twinkle 7.2s ease-in-out infinite; animation-delay: var(--d); will-change: transform, opacity; pointer-events: none; }
 .sparkle--side { --room: var(--room-x); }
-.sparkle svg { display: block; width: 100%; height: 100%; fill: #fff; filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.8)); }
-.sparkle:nth-child(3n) svg { fill: #fff6cf; }
+.sparkle svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
+.sparkle:nth-child(3n) svg { fill: var(--map-2); }
+.sparkle:nth-child(3n + 1) svg { fill: var(--map-3); }
 @keyframes twinkle { 0% { opacity: 0; transform: scale(0) rotate(-30deg); } 25% { opacity: 1; transform: scale(1) rotate(0deg); } 45% { opacity: 1; transform: scale(0.92) rotate(12deg); } 70%, 100% { opacity: 0; transform: scale(0) rotate(35deg); } }
 [data-paused="true"] .sparkle { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .sparkle { animation: none !important; opacity: 0.9; transform: scale(0.8); } .sparkle:nth-child(n+5) { display: none; } }
