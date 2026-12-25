@@ -3,11 +3,12 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { UkraineGeometry } from "@/components/map/UkraineGeometry";
 import { RingLayers } from "@/components/map/RingLayers";
 import { site, stats } from "@/lib/site";
-import { WhiteListMark } from "@/components/icons";
+import { WhiteListLogo } from "@/components/icons";
 import { fmt, plural } from "@/lib/text";
 
-/** Sparkles on a ring around the IMI mark: cos, sin, edge factor of the square, distance (0..1 of the free ring), size px, delay s */
-const SPARKS: [number, number, number, number, number, number][] = [[-0.866, -0.5, 1.1547, 0.55, 34, 0.0], [-0.2588, -0.9659, 1.0353, 0.85, 22, 3.1], [0.4695, -0.8829, 1.1326, 0.35, 40, 1.4], [0.9397, -0.342, 1.0642, 0.9, 20, 5.0], [0.9511, 0.309, 1.0515, 0.5, 30, 2.2], [0.5736, 0.8192, 1.2208, 0.8, 24, 6.1], [-0.1736, 0.9848, 1.0154, 0.4, 36, 0.7], [-0.766, 0.6428, 1.3054, 0.95, 18, 4.3], [-0.9962, -0.0872, 1.0038, 0.45, 28, 3.7], [-0.7431, -0.6691, 1.3456, 0.75, 24, 5.6]];
+/** Sparkles around the White List shield: cos, sin, the shield's outline in that direction (1 = half its height),
+ *  distance (0..1 of the free space), size in % of the shield, delay s, 1 if it sits at the side */
+const SPARKS: [number, number, number, number, number, number, 0 | 1][] = [[-0.9063, -0.4226, 0.9057, 0.35, 8.5, 0, 1], [0.2419, -0.9703, 0.9461, 0.6, 5.5, 3.1, 0], [0.7431, -0.6691, 1.0466, 0.25, 10, 1.4, 1], [0.9816, -0.1908, 0.8362, 0.9, 5, 5, 1], [0.9563, 0.2924, 0.8165, 0.4, 7.5, 2.2, 1], [0.6820, 0.7314, 0.8259, 0.75, 6, 6.1, 1], [-0.2756, 0.9613, 0.8689, 0.6, 5.5, 0.7, 0], [-0.7660, 0.6428, 0.8274, 0.8, 5, 4.3, 1], [-0.9877, 0.1564, 0.8141, 0.65, 7, 3.7, 1], [-0.6561, -0.7547, 0.9681, 0.7, 6, 5.6, 1]];
 
 /** Home: two large pills, nothing else. Each pill is one link. */
 export default function Home() {
@@ -47,12 +48,12 @@ export default function Home() {
         <a href={site.config.whiteListUrl} className="duo__pill duo__pill--white" target="_blank" rel="noopener">
           <span className="duo__visual duo__visual--white" aria-hidden="true">
             <span className="sparkles" data-motion>
-              {SPARKS.map(([c, sn, f, t, size, d], i) => (
-                <i key={i} className="sparkle" style={{ ["--c" as string]: c, ["--sn" as string]: sn, ["--f" as string]: f, ["--t" as string]: t, ["--s" as string]: `${size}px`, ["--d" as string]: `${d}s` }}>
+              {SPARKS.map(([c, sn, f, t, size, d, side], i) => (
+                <i key={i} className={`sparkle${side ? " sparkle--side" : ""}`} style={{ ["--c" as string]: c, ["--sn" as string]: sn, ["--f" as string]: f, ["--t" as string]: t, ["--s" as string]: size, ["--d" as string]: `${d}s` }}>
                   <svg viewBox="0 0 24 24"><path d="M12 0C12.7 7.6 16.4 11.3 24 12 16.4 12.7 12.7 16.4 12 24 11.3 16.4 7.6 12.7 0 12 7.6 11.3 11.3 7.6 12 0Z" /></svg>
                 </i>
               ))}
-              <WhiteListMark size={480} className="duo__imi" />
+              <WhiteListLogo className="duo__logo" />
             </span>
           </span>
           <span className="duo__body">
