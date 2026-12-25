@@ -25,7 +25,7 @@
 .go--ink { background: var(--ink); color: #fff; }
 .go--blue { background: var(--accent); color: #fff; }
 .go--sm { width: 36px; height: 36px; background: var(--accent-tint); color: var(--accent); }
-.go--sm.go--ink { background: var(--ink); color: #fff; }
+.go--sm.go--blue { background: var(--accent); color: #fff; }
 .round { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); transition: background-color var(--d-1), transform var(--d-2) var(--spring); }
 .round:hover { background: var(--paper-2); }
 .round:active { transform: scale(0.94); }
@@ -55,7 +55,7 @@
 .tag--tv { background: #efeafd; color: #4f33c0; }
 .tag--radio { background: #def2ea; color: #016a4f; }
 .tag--investigative { background: #ffe3d6; color: #a8361f; }
-.tag--gold { background: var(--gold-soft); color: var(--gold-ink); padding-left: 6px; }
+.tag--wl { background: var(--wl-card); color: var(--wl-ink); }
 .tag--link:hover { background: #ffe07a; }
 .tags--light .tag, .tag--wave { background: rgb(255 255 255 / 0.16); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); }
 .tag--wave { padding: 0 11px 0 5px; height: 32px; }
@@ -180,6 +180,8 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 /* ───────── Home: two pills ───────── */
 .home { padding: 16px var(--gutter) 0; }
 .home--full { padding: clamp(8px, 1.2vw, 16px); }
+/* The home page is white so both pills have a clear edge */
+html:has(.home--full), body:has(.home--full) { background: #fff; }
 .home--full .duo { max-width: none; height: calc(100svh - 2 * clamp(8px, 1.2vw, 16px)); min-height: 560px; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); max-width: 1504px; margin: 0 auto; height: clamp(600px, calc(100svh - 128px), 940px); }
 .duo__pill { container-type: inline-size; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 0; padding: clamp(28px, 3.6vw, 56px); border-radius: clamp(40px, 5vw, 80px); text-decoration: none; transition: transform 0.6s var(--spring), opacity 0.4s var(--ease), box-shadow 0.4s var(--ease); animation: pill-in 0.9s var(--spring) backwards; }
@@ -318,10 +320,10 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
 .cards > li:not(.is-cascade) { content-visibility: auto; contain-intrinsic-size: auto 196px; }
 .white-hits { display: grid; gap: 8px; margin-bottom: 10px; }
-.white-hit { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 24px; background: var(--grad-gold); text-decoration: none; color: #2a1f00; animation: card-in 0.5s var(--ease) backwards; }
+.white-hit { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 24px; background: var(--wl-card); text-decoration: none; color: var(--wl-ink); animation: card-in 0.5s var(--ease) backwards; }
 .white-hit > span:not(.go) { display: grid; flex: 1; font-size: var(--fs-13); }
 .white-hit strong { font-size: var(--fs-16); }
-.white-hit__mark { flex: none; filter: drop-shadow(0 6px 10px rgb(150 100 0 / 0.35)); }
+.white-hit__mark { margin: 0 2px; }
 .empty { display: grid; justify-items: start; gap: 10px; padding: 28px 12px; color: var(--text-2); font-size: var(--fs-15); }
 .empty__title { font-size: var(--fs-24); line-height: 1.15; color: var(--ink); }
 .explorer__mobile-switch { display: none; }
@@ -530,7 +532,7 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 .profile__name { font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); line-height: 1.02; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .pblock__badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .pblock__badges:empty { display: none; }
-.pblock--hero .tag--gold { height: 32px; }
+.pblock--hero .tag--wl { height: 32px; }
 .profile__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 /* Copy link: a round icon button on the right edge, with a short note above it once copied */
 .profile__copy { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32); color: #fff; cursor: pointer; transition: background var(--d-1) var(--ease); }
@@ -747,7 +749,6 @@ html.lowfx .ua-rings__layer { animation-duration: 140s; }
 .apply :focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px #fff; }
 @media (max-width: 760px) { .apply { grid-template-columns: 1fr; } }
 
-.wl-mark { flex: none; }
 .wave-medal { position: relative; overflow: hidden; display: grid; place-items: center; flex: none; width: var(--wm); height: var(--wm); border-radius: calc(var(--wm) * 0.28); font-family: var(--font-display); font-weight: 700; font-size: calc(var(--wm) * 0.4); line-height: 1; }
 .wave-medal__n { position: relative; z-index: 1; transform: translateY(0.04em); }
 .wave-medal--gold { background: var(--grad-gold); color: var(--gold-ink); box-shadow: inset 0 0 0 1px rgb(168 121 18 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 14px -8px rgb(150 100 0 / 0.55); }
@@ -781,7 +782,7 @@ html.lowfx .wave-medal--gold::after { animation: none; display: none; }
 .duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .duel__card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px, 3vw, 32px); border-radius: 32px; }
 .duel__card--map { background: var(--grad-map); color: #fff; }
-.duel__card--white { background: var(--grad-gold); color: #2a1f00; }
+.duel__card--white { background: var(--wl-card); color: var(--wl-ink); }
 .duel__kicker { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: var(--r-pill); font-size: var(--fs-13); font-weight: 600; background: rgb(255 255 255 / 0.18); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
 .duel__card--white .duel__kicker { background: rgb(255 255 255 / 0.5); box-shadow: none; }
 .duel__card h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem); line-height: 1.05; }
@@ -916,7 +917,7 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
 .mmenu.is-open .mmenu__nav li, .mmenu.is-open .mmenu__foot { opacity: 1; transform: none; transition: opacity 0.5s var(--ease), transform 0.6s var(--spring); transition-delay: calc(0.18s + var(--i) * 0.06s); }
 .mmenu__foot { display: grid; gap: 12px; padding: 20px 16px 0; border-top: 1px solid rgb(255 255 255 / 0.25); margin: 0 8px; }
 .mmenu__links { display: flex; flex-wrap: wrap; gap: 8px; }
-.mmenu__wl { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: var(--r-pill); background: var(--imi-yellow); color: #2a1f00; font-weight: 600; font-size: var(--fs-15); text-decoration: none; }
+.mmenu__wl { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: var(--r-pill); background: var(--wl-card); color: var(--wl-ink); font-weight: 600; font-size: var(--fs-15); text-decoration: none; }
 .mmenu__mail { display: inline-flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; color: #fff; font-weight: 600; text-decoration: none; padding: 6px 0; }
 .mmenu__eu { display: inline-flex; width: max-content; max-width: 100%; padding: 10px 14px; border-radius: 16px; background: #fff; }
 .mmenu__eu img { display: block; height: 32px; width: auto; max-width: 100%; }
@@ -947,14 +948,14 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
   .home--full .duo__num { line-height: 0.82; }
   .home--full .duo__cap { max-width: none; padding-bottom: 0; font-size: var(--fs-14); line-height: 1.3; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
 }
-.tag--gold { padding: 5px 16px 5px 10px; gap: 8px; }
-.pblock--hero .tag--gold { min-height: 34px; }
+.tag--wl { padding: 5px 12px; gap: 6px; }
+.pblock--hero .tag--wl { min-height: 34px; }
 .prose-page__head .tags { gap: 10px; }
 .prose-page__head .tag { min-height: 34px; padding: 7px 16px; font-size: var(--fs-14); }
 
 /* White List pill: its shield in its own colours, black with a blue tick, flat like on its own site.
    The leaf-shaped tick grows out of its lowest point once, when the page loads, and leans a little after the pointer. */
-.wl-logo { display: block; overflow: visible; }
+.wl-logo { display: block; flex: none; overflow: visible; }
 .duo__logo { position: relative; z-index: 0; width: 100%; height: auto; }
 .duo__logo .wl-logo__tick { transform-box: fill-box; transform-origin: 27.9% 100%; transform: rotate(calc(var(--px, 0) * 5deg)) scale(1); transition: transform 0.6s var(--spring); animation: tick-grow 0.75s var(--spring) 0.45s backwards; }
 .duo__pill.is-tilting .wl-logo__tick { transition: transform 0.15s linear; }
@@ -979,7 +980,6 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
   .duo__figure { align-items: last baseline; }
   .duo__cap { padding-bottom: 0; }
 }
-.tag--gold { padding-inline: 12px; }
 
 /* ───────── Email as a copy button ───────── */
 .copy-mail { position: relative; cursor: pointer; }
@@ -1020,3 +1020,5 @@ h1, h2, h3, h4, p, li, dd, dt, .display { text-wrap: wrap; }
 .explorer__count-v { align-items: center; gap: 14px; width: fit-content; max-width: 100%; padding: 8px 22px 8px 8px; border-radius: var(--r-pill); background: #fff; box-shadow: 0 6px 18px -12px rgb(30 40 120 / 0.35); }
 .explorer__count-n { display: inline-grid; place-items: center; flex: none; min-width: 1.7em; height: 1.45em; padding: 0 0.34em; border-radius: var(--r-pill); background: var(--accent-tint); color: var(--accent); font-size: clamp(2rem, 1.5rem + 1.2vw, 2.75rem) !important; line-height: 1; }
 .explorer__count-t { padding: 0; font-size: var(--fs-15); color: var(--ink); }
+/* The email is a button now: drop the browser's own button look */
+button.mmenu__mail { padding: 0; border: 0; background: none; font-family: inherit; color: #fff; }

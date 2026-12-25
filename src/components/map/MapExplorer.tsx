@@ -11,7 +11,7 @@ import type { MediaType } from "@/lib/schema";
 import { Select } from "@/components/ui/Select";
 import { Segmented } from "@/components/ui/Segmented";
 import { Dialog } from "@/components/ui/Dialog";
-import { WhiteListMark } from "@/components/icons";
+import { WhiteListLogo } from "@/components/icons";
 import { MediaCard } from "@/components/media/MediaCard";
 import { ProfileBody, type ProfileContext, type ProfileData } from "@/components/media/ProfileBody";
 import type { ClientItem } from "@/components/media/types";
@@ -344,12 +344,12 @@ export function MapExplorer(props: {
               <div className="white-hits">
                 {whiteHits.map((w) => (
                   <a key={w.id} className="white-hit" href={ctx.whiteListUrl} target="_blank" rel="noopener">
-                    <WhiteListMark size={44} className="white-hit__mark" />
+                    <WhiteListLogo size={44} className="white-hit__mark" />
                     <span>
                       <strong>{w.name}</strong>
                       <span>Це медіа представлене в Білому списку ІМІ</span>
                     </span>
-                    <span className="go go--sm go--ink"><ArrowUpRight size={16} weight="bold" aria-hidden /></span>
+                    <span className="go go--sm go--blue"><ArrowUpRight size={16} weight="bold" aria-hidden /></span>
                   </a>
                 ))}
               </div>

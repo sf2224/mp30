@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { WhiteListMark } from "@/components/icons";
+import { WhiteListLogo } from "@/components/icons";
 import { MEDIA_TYPE_SHORT } from "@/lib/text";
 import { MediaLogo } from "./MediaLogo";
 import { MetricsRow } from "./Metric";
@@ -20,8 +20,8 @@ export function MediaCard({ m, regionName, onOpen }: { m: ClientItem; regionName
             <li className={`tag tag--${m.type}`}>{MEDIA_TYPE_SHORT[m.type]}</li>
             {where ? <li className="tag tag--soft">{where}</li> : null}
             {m.wl ? (
-              <li className="tag tag--gold" title="Медіа також входить до актуального Білого списку ІМІ">
-                <WhiteListMark size={16} color="#a87912" /> Білий список
+              <li className="tag tag--wl" title="Медіа також входить до актуального Білого списку ІМІ">
+                <WhiteListLogo size={16} /> Білий список
               </li>
             ) : null}
           </ul>
