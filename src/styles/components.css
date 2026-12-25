@@ -55,7 +55,7 @@
 .tag--tv { background: #efeafd; color: #4f33c0; }
 .tag--radio { background: #def2ea; color: #016a4f; }
 .tag--investigative { background: #ffe3d6; color: #a8361f; }
-.tag--wl { background: var(--wl-card); color: var(--wl-ink); }
+.tag--wl { background: var(--grad-gold); color: var(--wl-ink); box-shadow: inset 0 0 0 1px rgb(168 121 18 / 0.25); }
 .tag--link:hover { background: #ffe07a; }
 .tags--light .tag, .tag--wave { background: rgb(255 255 255 / 0.16); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); }
 .tag--wave { padding: 0 11px 0 5px; height: 32px; }
